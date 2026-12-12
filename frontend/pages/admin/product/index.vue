@@ -122,7 +122,7 @@
     <div
       v-if="modalOpen"
       class="fixed inset-0 bg-[#0F172A]/75 z-[80] flex items-center justify-center p-4"
-      @click.self="modalOpen = false"
+      @click.self="closeModal"
     >
       <div class="nb-card nb-modal-panel max-w-lg w-full p-4 sm:p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
@@ -131,7 +131,8 @@
           </h3>
           <button
             type="button"
-            @click="modalOpen = false"
+            @click="closeModal"
+            :disabled="busy"
             class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
             aria-label="Close merch form"
           >
@@ -168,12 +169,29 @@
           </div>
 
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Image URL</label>
-            <input v-model="formData.image_url" type="text" placeholder="/images/merch/blackshirt-front.jpg" required class="nb-input py-2 text-xs" />
+            <label for="merch-image" class="block font-mono font-bold uppercase mb-1">Image URL</label>
+            <input id="merch-image" v-model="formData.image_url" type="text" placeholder="/images/merch/blackshirt-front.jpg or https://..." required :disabled="busy" class="nb-input py-2 text-xs" />
+            <button type="button" :disabled="busy" @click="mainFileInput?.click()" class="nb-btn-cyan px-3 py-2 mt-2 text-xs disabled:opacity-50">
+              {{ uploadingMain ? 'UPLOADING…' : 'UPLOAD FOTO' }}
+            </button>
+            <input ref="mainFileInput" type="file" accept="image/*" class="sr-only" tabindex="-1" :disabled="busy" aria-label="Upload foto utama" @change="uploadMain" />
+            <p class="mt-2 text-[var(--text-muted)]">JPG, JPEG, PNG, WEBP · Maks. 5MB/foto. Path lokal dan URL tetap didukung.</p>
+            <img v-if="formData.image_url" :key="formData.image_url" :src="formData.image_url" alt="Preview gambar utama" class="mt-2 w-24 h-24 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]" />
           </div>
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Gallery images (one path per line)</label>
-            <textarea v-model="galleryPaths" rows="3" class="nb-input py-2 text-xs" placeholder="/images/merch/blackshirt-back.jpg"></textarea>
+            <label for="merch-gallery" class="block font-mono font-bold uppercase mb-1">Gallery images (one path per line)</label>
+            <textarea id="merch-gallery" v-model="galleryPaths" rows="3" :disabled="busy" class="nb-input py-2 text-xs" placeholder="/images/merch/blackshirt-back.jpg"></textarea>
+            <button type="button" :disabled="busy" @click="galleryFileInput?.click()" class="nb-btn-cyan px-3 py-2 mt-2 text-xs disabled:opacity-50">
+              {{ uploadingGallery ? 'UPLOADING GALLERY…' : '+ UPLOAD GALLERY PHOTOS' }}
+            </button>
+            <input ref="galleryFileInput" type="file" accept="image/*" multiple class="sr-only" tabindex="-1" :disabled="busy" aria-label="Upload foto galeri" @change="uploadGallery" />
+            <p v-if="uploadStatus" role="status" aria-live="polite" class="mt-2 font-mono">{{ uploadStatus }}</p>
+            <div v-if="galleryImages.length" class="flex flex-wrap gap-3 mt-3">
+              <div v-for="(image, index) in galleryImages" :key="`${index}-${image}`" class="w-24">
+                <img :src="image" :alt="`Preview galeri ${index + 1}`" class="w-24 h-24 object-cover border-2 border-[var(--border-main)] bg-[var(--bg-muted)]" />
+                <button type="button" :disabled="busy" @click="removeGalleryImage(index)" :aria-label="`Hapus foto galeri ${index + 1}`" class="nb-btn-danger w-full min-h-11 mt-1 text-[10px] disabled:opacity-50">HAPUS {{ index + 1 }}</button>
+              </div>
+            </div>
           </div>
 
           <div>
@@ -187,11 +205,11 @@
           </label>
 
           <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
-            <button type="button" @click="modalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
+            <button type="button" @click="closeModal" :disabled="busy" class="nb-btn-white px-4 py-2 text-xs disabled:opacity-50">
               CANCEL
             </button>
-            <button type="submit" class="nb-btn-yellow px-6 py-2 text-xs">
-              {{ isEdit ? "UPDATE MERCH" : "CREATE MERCH" }}
+            <button type="submit" :disabled="busy" class="nb-btn-yellow px-6 py-2 text-xs disabled:opacity-50">
+              {{ saving ? 'SAVING…' : isEdit ? "UPDATE MERCH" : "CREATE MERCH" }}
             </button>
           </div>
         </form>
@@ -219,6 +237,67 @@ const modalOpen = ref(false);
 const isEdit = ref(false);
 const editId = ref<number | null>(null);
 const galleryPaths = ref("");
+const mainFileInput = ref<HTMLInputElement | null>(null);
+const galleryFileInput = ref<HTMLInputElement | null>(null);
+const uploadingMain = ref(false);
+const uploadingGallery = ref(false);
+const saving = ref(false);
+const uploadStatus = ref("");
+const busy = computed(() => uploadingMain.value || uploadingGallery.value || saving.value);
+const galleryImages = computed(() => galleryPaths.value.split(/\r?\n/).map(path => path.trim()).filter(Boolean));
+
+const closeModal = () => { if (!busy.value) modalOpen.value = false; };
+const removeGalleryImage = (index: number) => {
+  galleryPaths.value = galleryImages.value.filter((_, i) => i !== index).join("\n");
+};
+const uploadImage = async (file: File) => {
+  if (!/\.(jpe?g|png|webp)$/i.test(file.name)) throw new Error("Gunakan gambar JPG, JPEG, PNG, atau WEBP");
+  if (!file.size || file.size > 5 * 1024 * 1024) throw new Error("Gambar harus berukuran maksimal 5MB dan tidak boleh kosong");
+  const body = new FormData();
+  body.append("file", file);
+  const result = await apiFetch<{ url: string }>("/admin/upload", { method: "POST", body });
+  return result.url;
+};
+const uploadMain = async (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file || busy.value) return;
+  uploadingMain.value = true;
+  uploadStatus.value = "Mengunggah gambar utama…";
+  try {
+    formData.value.image_url = await uploadImage(file);
+    uploadStatus.value = "Gambar utama berhasil diunggah.";
+  } catch (err: any) {
+    uploadStatus.value = "Upload gambar utama gagal.";
+    toast.error(err.data?.error || err.message || "Upload gagal", "Upload Foto");
+  } finally {
+    uploadingMain.value = false;
+    input.value = "";
+  }
+};
+const uploadGallery = async (event: Event) => {
+  const input = event.target as HTMLInputElement;
+  const files = Array.from(input.files || []);
+  if (!files.length || busy.value) return;
+  uploadingGallery.value = true;
+  let uploaded = 0;
+  try {
+    for (const [index, file] of files.entries()) {
+      uploadStatus.value = `Mengunggah galeri ${index + 1}/${files.length}…`;
+      try {
+        const url = await uploadImage(file);
+        galleryPaths.value = [...galleryImages.value, url].join("\n");
+        uploaded++;
+      } catch (err: any) {
+        toast.error(`${file.name}: ${err.data?.error || err.message || 'Upload gagal'}`, "Upload Galeri");
+      }
+    }
+    uploadStatus.value = `${uploaded}/${files.length} foto galeri berhasil diunggah.`;
+  } finally {
+    uploadingGallery.value = false;
+    input.value = "";
+  }
+};
 
 const formData = ref({
   category_id: 1,
@@ -252,6 +331,8 @@ const fetchCategories = async () => {
 };
 
 const openCreateModal = () => {
+  if (busy.value) return;
+  uploadStatus.value = "";
   galleryPaths.value = "";
   isEdit.value = false;
   editId.value = null;
@@ -269,6 +350,8 @@ const openCreateModal = () => {
 };
 
 const openEditModal = (p: any) => {
+  if (busy.value) return;
+  uploadStatus.value = "";
   galleryPaths.value = (p.images || []).join("\n");
   isEdit.value = true;
   editId.value = p.id;
@@ -286,6 +369,8 @@ const openEditModal = (p: any) => {
 };
 
 const saveProduct = async () => {
+  if (busy.value) return;
+  saving.value = true;
   try {
     if (isEdit.value && editId.value) {
       await apiFetch(`/admin/products/${editId.value}`, {
@@ -304,6 +389,8 @@ const saveProduct = async () => {
     await fetchProducts();
   } catch (err: any) {
     toast.error(err.data?.error || "Gagal menyimpan merch", "Gagal");
+  } finally {
+    saving.value = false;
   }
 };
 

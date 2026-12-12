@@ -21,9 +21,13 @@ export const useApi = () => {
       ? normalizedBase.slice(0, -4)
       : normalizedBase
     const url = `${prefix}${path}`
+    const headers = getHeaders(options.headers || {})
+    if (typeof FormData !== 'undefined' && options.body instanceof FormData) {
+      delete headers['Content-Type']
+    }
     return await $fetch<T>(url, {
       ...options,
-      headers: getHeaders(options.headers || {})
+      headers
     })
   }
 

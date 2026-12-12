@@ -29,10 +29,11 @@ func main() {
 	corsConfig.AllowMethods = []string{"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}
 	r.Use(cors.New(corsConfig))
 
-	// Static uploads (opsional)
-	if _, err := os.Stat("./uploads"); err == nil {
-		r.Static("/uploads", "./uploads")
+	// Uploaded merch images remain available across restarts.
+	if err := os.MkdirAll("./uploads", 0755); err != nil {
+		log.Fatalf("Gagal membuat folder uploads: %v", err)
 	}
+	r.Static("/uploads", "./uploads")
 
 	// Inisialisasi Handler
 	authHandler := handlers.NewAuthHandler(cfg)
@@ -89,6 +90,7 @@ func main() {
 		adminGroup := api.Group("/admin")
 		adminGroup.Use(middleware.AuthMiddleware(cfg.JWTSecret), middleware.AdminMiddleware())
 		{
+			adminGroup.POST("/upload", handlers.NewUploadHandler("./uploads"))
 			// Overview Dashboard
 			adminGroup.GET("/stats", adminHandler.GetDashboardStats)
 

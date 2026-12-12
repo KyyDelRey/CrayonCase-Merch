@@ -714,7 +714,7 @@ const _routes = [
     name: "admin-product",
     path: "/admin/product",
     meta: __nuxt_page_meta$2 || {},
-    component: () => import('./index-C0fZA7X0.mjs')
+    component: () => import('./index-DsV9KH4-.mjs')
   },
   {
     name: "admin-kategori",
@@ -1535,9 +1535,13 @@ const useApi = () => {
     const normalizedBase = baseURL2.replace(/\/$/, "");
     const prefix = normalizedBase.endsWith("/api") && /^\/api(?:\/|\?|$)/.test(path) ? normalizedBase.slice(0, -4) : normalizedBase;
     const url = `${prefix}${path}`;
+    const headers = getHeaders(options.headers || {});
+    if (typeof FormData !== "undefined" && options.body instanceof FormData) {
+      delete headers["Content-Type"];
+    }
     return await $fetch(url, {
       ...options,
-      headers: getHeaders(options.headers || {})
+      headers
     });
   };
   const get = async (endpoint, options = {}) => {
