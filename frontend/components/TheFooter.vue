@@ -76,6 +76,7 @@
           Merch Catalog
         </h4>
         <ul class="space-y-2.5 text-neutral-300 font-medium">
+          <li><NuxtLink to="/shop" class="hover:text-[#6C9CE6] transition-colors">Merch Shop</NuxtLink></li>
           <li>
             <NuxtLink
               to="/products"
@@ -152,6 +153,9 @@
           Crayon Case
         </h4>
         <ul class="space-y-2.5 text-neutral-300 font-medium">
+          <li><NuxtLink to="/" class="hover:text-[#7DD3FC]">Band Home</NuxtLink></li>
+          <li><NuxtLink to="/#music" class="hover:text-[#7DD3FC]">Music &amp; Releases</NuxtLink></li>
+          <li><NuxtLink to="/#tour" class="hover:text-[#7DD3FC]">Tour</NuxtLink></li>
           <li>
             <NuxtLink to="/login" class="hover:text-[#7DD3FC] transition-colors"
               >Sign In</NuxtLink

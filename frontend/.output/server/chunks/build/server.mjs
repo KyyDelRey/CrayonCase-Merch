@@ -642,18 +642,23 @@ const _routes = [
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-JxXWAme9.mjs')
+    component: () => import('./cart-Cq0euki-.mjs')
+  },
+  {
+    name: "shop",
+    path: "/shop",
+    component: () => import('./shop-D4R70zAt.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-BKgzd5Vn.mjs')
+    component: () => import('./index-DgCGVvsX.mjs')
   },
   {
     name: "login",
     path: "/login",
     meta: __nuxt_page_meta$6 || {},
-    component: () => import('./login-BehxHqQ3.mjs')
+    component: () => import('./login-CTswBNxS.mjs')
   },
   {
     name: "orders",
@@ -668,7 +673,7 @@ const _routes = [
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-ODqOrSC6.mjs')
+    component: () => import('./checkout-D8ImToj9.mjs')
   },
   {
     name: "register",
@@ -679,7 +684,7 @@ const _routes = [
   {
     name: "wishlist",
     path: "/wishlist",
-    component: () => import('./wishlist-eDFOCibW.mjs')
+    component: () => import('./wishlist-DTU0YVq1.mjs')
   },
   {
     name: "admin",
@@ -690,12 +695,12 @@ const _routes = [
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-CyCV4VEb.mjs')
+    component: () => import('./_id_-Cp07QjQ9.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-kA8dugYb.mjs')
+    component: () => import('./index-0UqLjkIs.mjs')
   },
   {
     name: "admin-user",
@@ -1168,7 +1173,7 @@ const plugins = [
 ];
 const layouts = {
   admin: defineAsyncComponent(() => import('./admin-D0dcoKyF.mjs').then((m) => m.default || m)),
-  default: defineAsyncComponent(() => import('./default-DiGxtxkX.mjs').then((m) => m.default || m))
+  default: defineAsyncComponent(() => import('./default-DK-V_xHH.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
 const LayoutLoader = defineComponent({

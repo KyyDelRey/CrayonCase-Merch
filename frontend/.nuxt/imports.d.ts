@@ -36,6 +36,7 @@ export { useMobileDrawer } from '../composables/useMobileDrawer';
 export { usePhoneInput } from '../composables/usePhoneInput';
 export { useTheme, ThemeMode } from '../composables/useTheme';
 export { useToast, Toast } from '../composables/useToast';
+export { getYouTubeVideoId, getYouTubeThumbnail } from '../utils/youtube';
 export { useAuthStore, User } from '../stores/auth';
 export { useCartStore, CartProduct, CartItem } from '../stores/cart';
 export { useWishlistStore, WishlistProduct } from '../stores/wishlist';

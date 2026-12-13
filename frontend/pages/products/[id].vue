@@ -10,8 +10,9 @@
         class="border-2 px-2.5 py-1 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        HOME
+        BAND HOME
       </NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
       <span>/</span>
       <NuxtLink
         to="/products"

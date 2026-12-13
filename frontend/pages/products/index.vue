@@ -11,8 +11,9 @@
             class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
-            HOME
+            BAND HOME
           </NuxtLink>
+          <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
           <span>/</span>
           <span class="bg-[#7DD3FC] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
             BAND MERCH CATALOG

@@ -1,27 +1,7 @@
 <template>
   <div class="min-h-screen bg-halftone text-[var(--text-main)] flex flex-col justify-between transition-colors duration-150">
     <!-- Mini Header -->
-    <header class="bg-[var(--bg-surface)] border-b-[3px] border-[var(--border-main)] py-3.5">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-3">
-        <NuxtLink to="/" class="flex items-center gap-3">
-          <div class="px-2.5 py-1.5 bg-[#6C9CE6] text-[#0F172A] border-[3px] border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] sm:shadow-[3px_3px_0px_var(--shadow-btn)] font-display text-base sm:text-lg uppercase leading-none">
-            CRAYON<span class="block sm:inline">//CASE</span>
-          </div>
-        </NuxtLink>
-        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            @click="toggleTheme"
-            class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-3 py-1.5 font-mono text-[11px]"
-          >
-            {{ isDark ? "☀ LIGHT" : "☾ DARK" }}
-          </button>
-          <NuxtLink to="/" class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-4 py-1.5 text-[11px] sm:text-xs">
-            ← STORE
-          </NuxtLink>
-        </div>
-      </div>
-    </header>
+    <TheHeader />
 
     <!-- Main Centered Card -->
     <main class="flex-1 min-w-0 flex items-center justify-center px-4 py-8 sm:py-12">
@@ -132,7 +112,7 @@ definePageMeta({
 });
 
 const authStore = useAuthStore();
-const { isDark, toggleTheme, initTheme } = useTheme();
+const { initTheme } = useTheme();
 
 const email = ref("");
 const password = ref("");

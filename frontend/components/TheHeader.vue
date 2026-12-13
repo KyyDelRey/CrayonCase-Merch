@@ -5,6 +5,7 @@
   >
     <!-- Top Marquee Banner (Yellow) -->
     <div
+      v-if="!isBandHome"
       class="bg-[#6C9CE6] text-[#0F172A] border-b-[3px] border-[#0F172A] overflow-hidden py-1.5"
     >
       <div
@@ -22,7 +23,20 @@
     </div>
 
     <!-- Main Header -->
-    <div class="py-3" style="background-color: var(--bg-surface);">
+    <div v-if="isBandHome" class="py-3" style="background-color: var(--bg-surface);">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
+        <NuxtLink to="/" aria-label="Crayon Case band home" class="nb-btn-yellow px-2.5 py-2 font-display text-base sm:text-xl leading-none shrink-0">CRAYON<span class="block sm:inline">//CASE</span></NuxtLink>
+        <div class="flex items-center gap-2 sm:gap-5">
+          <nav aria-label="Band navigation" class="hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs font-bold uppercase">
+            <NuxtLink v-for="link in bandLinks" :key="link.to" :to="link.to" class="inline-flex items-center min-h-11 hover:underline underline-offset-4">{{ link.label }}</NuxtLink>
+            <NuxtLink to="/shop" class="nb-btn-yellow px-4 py-3">MERCH SHOP →</NuxtLink>
+          </nav>
+          <ThemeToggle />
+          <button ref="menuTriggerRef" type="button" class="nb-btn-white md:hidden px-2.5 min-h-11 text-[11px]" aria-controls="store-mobile-menu" :aria-expanded="mobileMenuOpen" @click="mobileMenuOpen = true">☰ MENU</button>
+        </div>
+      </div>
+    </div>
+    <div v-else class="py-3" style="background-color: var(--bg-surface);">
       <div
         class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-2 md:gap-4"
       >
@@ -43,7 +57,7 @@
             class="font-mono text-[10px] uppercase tracking-widest font-bold hidden xl:block"
             style="color: var(--text-main);"
           >
-            OFFICIAL MERCH STORE
+            MUSIC / ART / MERCH
           </span>
         </NuxtLink>
 
@@ -282,6 +296,12 @@
 
     </div>
 
+    <nav v-if="!isBandHome" aria-label="Main navigation" class="border-t-2 border-[var(--border-main)]">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap gap-x-5 gap-y-1 py-2 font-mono text-[10px] sm:text-xs font-bold uppercase">
+        <NuxtLink v-for="link in shopLinks" :key="link.to" :to="link.to" class="inline-flex items-center min-h-9 hover:underline underline-offset-4">{{ link.label }}</NuxtLink>
+      </div>
+    </nav>
+
     <!-- Mobile navigation drawer -->
     <div
       v-if="mobileMenuOpen"
@@ -303,6 +323,7 @@
         </div>
 
         <form
+          v-if="!isBandHome"
           @submit.prevent="handleSearch"
           class="flex items-stretch border-[3px] shadow-[3px_3px_0px_var(--shadow-btn)]"
           style="border-color: var(--border-main); background-color: var(--bg-surface);"
@@ -324,16 +345,16 @@
           </button>
         </form>
 
-        <nav aria-label="Mobile store navigation" class="grid gap-2 text-xs font-bold uppercase">
-          <NuxtLink to="/#band-merch-catalog" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">Featured Drop</NuxtLink>
-          <NuxtLink to="/products" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">All Catalog</NuxtLink>
-          <NuxtLink to="/wishlist" class="nb-btn-white flex flex-wrap items-center justify-between gap-2 px-3 py-3" @click="closeMobileMenu">
+        <nav :aria-label="isBandHome ? 'Mobile band navigation' : 'Mobile store navigation'" class="grid gap-2 text-xs font-bold uppercase">
+          <NuxtLink v-for="link in isBandHome ? bandLinks : shopLinks" :key="link.to" :to="link.to" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">{{ link.label }}</NuxtLink>
+          <NuxtLink v-if="isBandHome" to="/shop" class="nb-btn-yellow flex items-center px-3 py-3" @click="closeMobileMenu">MERCH SHOP →</NuxtLink>
+          <NuxtLink v-if="!isBandHome" to="/wishlist" class="nb-btn-white flex flex-wrap items-center justify-between gap-2 px-3 py-3" @click="closeMobileMenu">
             <span>Saved Wishlist</span><span class="font-mono">{{ wishlistStore.totalCount }}</span>
           </NuxtLink>
-          <NuxtLink to="/orders" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">My Orders &amp; Tracking</NuxtLink>
+          <NuxtLink v-if="!isBandHome" to="/orders" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">My Orders &amp; Tracking</NuxtLink>
         </nav>
 
-        <div class="border-t-2 border-[var(--border-main)] pt-4 space-y-3">
+        <div v-if="!isBandHome" class="border-t-2 border-[var(--border-main)] pt-4 space-y-3">
           <ThemeToggle class="w-full" />
           <template v-if="authStore.isAuthenticated">
             <p class="font-mono text-xs break-words">{{ authStore.user?.name }}</p>
@@ -374,6 +395,19 @@ const authStore = useAuthStore();
 const cartStore = useCartStore();
 const wishlistStore = useWishlistStore();
 const api = useApi();
+const route = useRoute();
+const isBandHome = computed(() => route.path === '/');
+watch(() => route.fullPath, () => { closeMobileMenu(); accountMenuOpen.value = false; });
+const bandLinks = [
+  { label: 'Music', to: '/#music' },
+  { label: 'Story', to: '/#story' },
+  { label: 'Tour', to: '/#tour' },
+];
+const shopLinks = [
+  { label: 'Band Home', to: '/' },
+  { label: 'Shop Home', to: '/shop' },
+  { label: 'All Catalog', to: '/products' },
+];
 
 const searchQuery = ref("");
 const selectedCategory = ref("");

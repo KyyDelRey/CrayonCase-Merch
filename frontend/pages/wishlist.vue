@@ -3,8 +3,9 @@
     <!-- Breadcrumb -->
     <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6">
       <NuxtLink to="/" class="bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors">
-        HOME
+        BAND HOME
       </NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
       <span>/</span>
       <span class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] px-2.5 py-0.5">
         SAVED WISHLIST

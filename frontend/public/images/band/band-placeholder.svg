@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+<defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#0f172a" stroke-opacity=".15"/></pattern></defs>
+<path fill="#6c9ce6" d="M0 0h1200v900H0z"/><path fill="url(#grid)" d="M0 0h1200v900H0z"/>
+<circle cx="920" cy="270" r="195" fill="#facc15"/><path d="M0 680 1200 440v460H0Z" fill="#f5f3ec"/>
+<g fill="#0f172a"><circle cx="260" cy="430" r="64"/><path d="M180 510h160l55 295H125z"/><circle cx="510" cy="355" r="68"/><path d="M420 440h180l44 365H380z"/><circle cx="750" cy="425" r="62"/><path d="M670 505h160l65 300H625z"/><circle cx="990" cy="385" r="67"/><path d="M910 465h160l70 340H855z"/></g>
+<path d="m130 610 890-100" stroke="#fda4af" stroke-width="35"/>
+<g fill="#0f172a" font-family="monospace" font-weight="bold"><text x="50" y="80" font-size="28">CRAYON CASE / PHOTO ARCHIVE</text><text x="50" y="855" font-size="32">FOTO BAND — PLACEHOLDER</text></g>
+</svg>

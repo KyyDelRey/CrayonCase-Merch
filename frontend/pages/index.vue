@@ -1,314 +1,468 @@
 <template>
-  <div class="pb-16 space-y-10">
-    <!-- Crayon Case official merch archive -->
-    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <!-- Cassette Blue Hero Panel -->
-        <div
-          class="lg:col-span-7 nb-card bg-[#6C9CE6] p-4 sm:p-10 flex flex-col justify-between relative overflow-hidden"
-          style="color: #0F172A;"
-        >
-          <div class="space-y-4 z-10">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="nb-sticker bg-[#FDE047] -rotate-1" style="color: #0F172A;">
-                OFFICIAL BAND MERCH
-              </span>
-              <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">
-                INDIE / ALTERNATIVE
-              </span>
-            </div>
-
-            <h1
-              class="font-display text-3xl sm:text-5xl xl:text-6xl uppercase tracking-tight leading-[0.95] [overflow-wrap:anywhere]"
-              style="color: #0F172A;"
-            >
-              CRAYON//<wbr />CASE
-              <span
-                class="block border-[3px] px-2 sm:px-3 py-1 mt-2 w-fit max-w-full"
-                style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
-              >
-                LIVE DROP VOL. 01
-              </span>
-            </h1>
-
-            <p
-              class="text-sm sm:text-base font-bold max-w-xl leading-relaxed border-[3px] p-4"
-              style="color: var(--text-main); background-color: var(--bg-surface); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
-            >
-              Limited physical releases, graphic tees, and artwork from Crayon Case.
-              Explore the official indie / alternative merch archive and carry the music with you.
-            </p>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-6 mt-6 border-t-2 border-dashed border-[#0F172A] z-10">
-            <a
-              href="#band-merch-catalog"
-              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
-            >
-              <span>SHOP THE DROP</span>
-              <span>↓</span>
-            </a>
-            <NuxtLink
-              to="/products"
-              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
-            >
-              <span>FULL CATALOG</span>
-              <span>→</span>
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Live & Visual Reel (Cassette Blue) -->
-        <div
-          class="lg:col-span-5 nb-card bg-[#6C9CE6] text-[#0F172A] p-4 pt-6 sm:p-6 flex flex-col justify-between gap-4 relative"
-        >
-          <span
-            class="nb-sticker bg-[#FDA4AF] text-[#0F172A] rotate-3 absolute -top-3 right-4 sm:right-6 z-10"
-          >
-            ★ CRAYON CASE LIVE REEL
-          </span>
-
-          <h2 class="font-display text-base sm:text-lg uppercase leading-tight">
-            CRAYON CASE // LIVE & VISUAL REEL
-          </h2>
-
-          <div
-            class="aspect-video w-full bg-[#0C1118] border-[3px] border-[#0F172A] overflow-hidden relative"
-          >
-            <video
-              ref="teaserVideo"
-              src="/videos/crayon-case-reel.mp4"
-              autoplay
-              :muted="isMuted"
-              loop
-              playsinline
-              aria-label="Crayon Case live and visual reel"
-              class="w-full h-full object-cover"
-            />
-
-            <div class="absolute inset-x-2 bottom-2 flex items-end justify-between gap-2">
-              <span
-                class="min-w-0 bg-[#0F172A]/90 text-[#F1F5F9] px-1.5 py-1 font-mono text-[8px] sm:text-[10px] leading-relaxed"
-              >
-                CRAYON CASE // LIVE & VISUAL REEL
-              </span>
-              <button
-                type="button"
-                class="nb-btn-white nb-btn-hero shrink-0 px-3 py-1.5 text-xs"
-                aria-label="Teaser sound"
-                :aria-pressed="!isMuted"
-                @click="toggleTeaserSound"
-              >
-                {{ isMuted ? "🔇 MUTED" : "🔊 SOUND ON" }}
-              </button>
-            </div>
-          </div>
-
-          <div
-            class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-dashed border-[#0F172A]"
-          >
-            <div class="min-w-0">
-              <span class="font-mono text-[10px] font-bold uppercase block">HEADLINER PIECE</span>
-              <h3 class="font-display text-xl uppercase">DROP VOL. 01</h3>
-            </div>
-            <NuxtLink
-              to="/products"
-              class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 py-3 text-xs inline-flex items-center justify-center"
-            >
-              SHOP THE DROP →
-            </NuxtLink>
-          </div>
-        </div>
+  <div class="band-home">
+    <section class="band-wrap pt-6 sm:pt-10 pb-12" aria-labelledby="band-title">
+      <div
+        class="flex flex-wrap justify-between gap-3 font-mono text-[10px] sm:text-xs font-bold uppercase border-b-2 border-[var(--border-main)] pb-3 mb-6"
+      >
+        <span>Independent music / art / community</span
+        ><span>Turn it up. Stay a while. ↘</span>
       </div>
-    </section>
-
-    <!-- Official merch collections -->
-    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 [&>.nb-card]:text-[#0F172A]">
-        <div class="nb-card bg-[#FDA4AF] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] font-bold uppercase block"
-              >APPAREL & TEES</span
-            >
-            <strong class="font-display text-sm uppercase">GRAPHIC TEES</strong>
-          </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">01 // VIEW →</span>
-        </div>
-        <div class="nb-card bg-[#FDE047] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] font-bold uppercase block"
-              >MUSIC & PHYSICAL</span
-            >
-            <strong class="font-display text-sm uppercase"
-              >CASSETTE / CD</strong
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-6 relative z-10 min-w-0">
+          <span class="band-label bg-[#FACC15] -rotate-2 mb-5"
+            >SOUND OUTSIDE THE LINES</span
+          >
+          <h1
+            id="band-title"
+            class="font-display text-[clamp(3.5rem,9vw,8.5rem)] leading-[0.88] tracking-tighter uppercase"
+          >
+            CRAYON<br /><span class="text-[#6C9CE6]">CASE</span
+            ><span class="text-[#FDA4AF]">.</span>
+          </h1>
+          <p class="font-mono font-bold text-sm sm:text-base mt-7 max-w-sm">
+            {{ band.tagline }}
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="#music" class="band-button bg-[#FACC15]">PLAY IT LOUD ↘</a>
+            <NuxtLink to="/shop" class="band-button band-surface"
+              >THE MERCH SHOP →</NuxtLink
             >
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">02 // VIEW →</span>
         </div>
-        <div class="nb-card bg-[#7DD3FC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] font-bold uppercase block"
-              >ACCESSORIES</span
-            >
-            <strong class="font-display text-sm uppercase">KEYCHAINS</strong>
-          </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">03 // VIEW →</span>
-        </div>
-        <div class="nb-card bg-[#86EFAC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-          <div>
-            <span class="font-mono text-[10px] font-bold uppercase block"
-              >COLLECTIBLES & PRINT</span
-            >
-            <strong class="font-display text-sm uppercase">ART / STICKERS</strong>
-          </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">04 // VIEW →</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. BAND MERCH CATALOG with Live Category Filters -->
-    <section
-      id="band-merch-catalog"
-      class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10"
-    >
-      <div class="nb-card p-3 sm:p-8">
-        <div
-          class="flex flex-col md:flex-row md:items-center justify-between pb-5 mb-6 border-b-[3px] gap-4"
-          style="border-color: var(--border-main);"
+        <figure
+          class="lg:col-span-6 border-2 border-[var(--border-main)] shadow-[6px_6px_0_var(--shadow-btn)] lg:-rotate-2 mt-3 lg:mt-0"
         >
-          <div class="flex min-w-0 items-center gap-3">
-            <span
-              class="w-4 h-8 shrink-0 bg-[#6C9CE6] border-2 inline-block"
-              style="border-color: var(--border-main);"
-            ></span>
-            <div>
-              <h2
-                class="font-display text-xl sm:text-2xl uppercase tracking-tight"
-              >
-                BAND MERCH CATALOG
-              </h2>
-              <p class="font-mono text-[11px] font-bold" style="color: var(--text-muted);">
-                APPAREL // CASSETTE // CD // ART & ACCESSORIES
-              </p>
-            </div>
-          </div>
-
-          <!-- Category Filter Buttons -->
-          <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <button
-              type="button"
-              @click="activeCategoryId = null"
-              :class="[
-                'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
-                activeCategoryId === null
-                  ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
-              ]"
-              style="border-color: var(--border-main);"
-            >
-              All Drops
-            </button>
-            <button
-              v-for="cat in categories"
-              :key="cat.id"
-              type="button"
-              @click="activeCategoryId = cat.id"
-              :class="[
-                'min-h-11 md:min-h-0 px-3.5 py-2 border-2 uppercase transition-all',
-                activeCategoryId === cat.id
-                  ? 'bg-[#7DD3FC] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
-              ]"
-              style="border-color: var(--border-main);"
-            >
-              {{ cat.name }}
-            </button>
-          </div>
-        </div>
-
-        <!-- Product Grid -->
-        <div
-          v-if="loading"
-          class="py-16 text-center font-mono text-xs font-bold uppercase"
-        >
-          Loading Crayon Case merch drops...
-        </div>
-
-        <div
-          v-else-if="filteredProducts.length > 0"
-          class="merch-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-5"
-        >
-          <ProductCard
-            v-for="product in filteredProducts"
-            :key="product.id"
-            :product="product"
+          <img
+            :src="band.heroImage"
+            :alt="`${band.name} — band photo placeholder`"
+            width="1200"
+            height="900"
+            fetchpriority="high"
+            class="w-full aspect-[4/3] object-cover"
           />
-        </div>
+          <figcaption
+            class="band-surface p-3 border-t-2 border-[var(--border-main)] flex justify-between gap-3 font-mono text-[10px] font-bold"
+          >
+            <span>FOTO BAND / THE PEOPLE BEHIND THE NOISE</span
+            ><span>01—CC</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div
-          v-else
-          class="py-14 text-center font-mono text-xs font-bold"
-          style="color: var(--text-muted);"
+    <section
+      id="story"
+      class="band-wrap band-section grid md:grid-cols-2 gap-8 lg:gap-16 items-center"
+      aria-labelledby="story-title"
+    >
+      <div>
+        <p class="band-eyebrow">01 / OUR STORY</p>
+        <h2 id="story-title" class="band-heading">Meet<br />Crayon Case</h2>
+        <p class="leading-relaxed text-sm sm:text-base max-w-lg my-6">
+          {{ band.description }}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#music" class="band-button bg-[#FACC15]">LISTEN NOW</a>
+          <a href="#tour" class="band-button band-surface">VIEW TOUR</a>
+          <NuxtLink to="/shop" class="band-button bg-[#6C9CE6]"
+            >ENTER MERCH SHOP →</NuxtLink
+          >
+        </div>
+      </div>
+      <figure
+        class="relative border-2 border-[var(--border-main)] shadow-[6px_6px_0_var(--shadow-btn)]"
+      >
+        <img
+          :src="band.profileImage"
+          alt="Crayon Case members — photo placeholder"
+          loading="lazy"
+          width="1200"
+          height="900"
+          class="w-full aspect-[4/3] object-cover grayscale"
+        />
+        <figcaption
+          class="absolute bottom-4 left-4 band-label bg-[#FDA4AF] -rotate-2"
         >
-          No merch items found in this category yet.
-        </div>
+          MORE THAN A SETLIST.
+        </figcaption>
+      </figure>
+    </section>
 
+    <section
+      id="music"
+      class="band-stripe bg-[#6C9CE6]"
+      aria-labelledby="music-title"
+    >
+      <div class="band-wrap py-10 sm:py-14">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+          <div>
+            <p class="band-eyebrow">02 / PRESS PLAY</p>
+            <h2 id="music-title" class="band-heading">Songs &amp; sessions</h2>
+          </div>
+          <span class="font-mono text-xs font-bold"
+            >FROM THE CRAYON CASE ARCHIVE ↗</span
+          >
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <a
+            v-for="(song, index) in videoSongs"
+            :key="song.title"
+            :href="song.youtubeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="band-media-card group"
+            :aria-label="`${song.title} on YouTube (opens in a new tab)`"
+          >
+            <div class="relative overflow-hidden border-b-2 border-[#0F172A]">
+              <img
+                :src="
+                  song.videoId
+                    ? getYouTubeThumbnail(song.videoId)
+                    : song.thumbnail
+                "
+                :alt="song.title"
+                loading="lazy"
+                width="600"
+                height="600"
+                class="w-full aspect-square object-cover transition-transform duration-300 motion-safe:group-hover:scale-105"
+                @error="fallbackVideoThumbnail($event, song)"
+                @load="checkVideoThumbnail($event, song)"
+              />
+              <span
+                class="absolute left-2 top-2 bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A] px-2 py-1 font-mono text-[10px] font-bold"
+                >0{{ index + 1 }} / ▶ YOUTUBE</span
+              >
+              <span
+                v-if="song.videoId"
+                aria-hidden="true"
+                class="absolute inset-0 flex items-center justify-center pointer-events-none"
+                ><span
+                  class="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A] shadow-[4px_4px_0_#0F172A] text-2xl"
+                  >▶</span
+                ></span
+              >
+            </div>
+            <div class="p-3 sm:p-4">
+              <p class="font-mono text-[9px] font-bold mb-2">{{ song.tag }}</p>
+              <h3
+                class="font-display text-xs sm:text-base uppercase group-hover:underline"
+              >
+                {{ song.title }} ↗
+              </h3>
+            </div>
+          </a>
+        </div>
+        <p v-if="linkedVideoCount" class="font-mono text-[10px] mt-5">
+          {{ linkedVideoCount }} VIDEO{{ linkedVideoCount === 1 ? "" : "S" }}
+          CONNECTED · Watch songs &amp; sessions on YouTube ↗
+        </p>
+      </div>
+    </section>
+
+    <section class="band-wrap band-section" aria-labelledby="releases-title">
+      <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+        <div>
+          <p class="band-eyebrow">03 / THE RECORD SHELF</p>
+          <h2 id="releases-title" class="band-heading">Latest releases</h2>
+        </div>
+        <p class="font-mono text-xs max-w-xs">
+          A place for our next chapter.<br />Sample releases — details to be
+          announced.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-6 sm:gap-5 lg:gap-8">
+        <article
+          v-for="album in albums"
+          :key="album.title"
+          class="border-2 border-[var(--border-main)] band-surface shadow-[4px_4px_0_var(--shadow-btn)] min-w-0"
+        >
+          <img
+            :src="album.coverImage"
+            :alt="`${album.title} — sample artwork`"
+            loading="lazy"
+            width="600"
+            height="600"
+            class="w-full aspect-square object-cover border-b-2 border-[var(--border-main)]"
+          />
+          <div class="p-4 space-y-3">
+            <p class="font-mono text-xs">{{ album.year }} / CRAYON CASE</p>
+            <h3 class="font-display uppercase text-base">{{ album.title }}</h3>
+            <a
+              :href="album.spotifyUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="band-button bg-[#FACC15] w-full"
+              :aria-label="`Listen to ${album.title} on Spotify (opens in a new tab)`"
+              >LISTEN ON SPOTIFY ↗</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section
+      id="tour"
+      class="band-stripe bg-[#FDA4AF]"
+      aria-labelledby="tour-title"
+    >
+      <div
+        class="band-wrap py-10 sm:py-14 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-14"
+      >
+        <div>
+          <p class="band-eyebrow">04 / SEE YOU IN THE CROWD</p>
+          <h2 id="tour-title" class="band-heading">On tour</h2>
+          <p class="text-sm mt-4 max-w-xs">
+            New rooms. Familiar faces. Loud nights.<br />Dates and venues to be
+            announced.
+          </p>
+          <span class="band-label bg-[#FACC15] mt-5">UPCOMING TOUR DATES</span>
+        </div>
+        <table
+          class="w-full text-left text-xs sm:text-sm border-y-2 border-[#0F172A]"
+        >
+          <caption class="sr-only">
+            Provisional tour schedule — dates and venues are not confirmed
+          </caption>
+          <thead class="font-mono uppercase">
+            <tr>
+              <th scope="col" class="py-3 pr-3">Tanggal</th>
+              <th scope="col" class="py-3 pr-3">Kota</th>
+              <th scope="col" class="py-3">Venue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              v-for="show in tours"
+              :key="show.city"
+              class="border-t-2 border-[#0F172A]"
+            >
+              <th scope="row" class="py-5 pr-3 font-display">
+                {{ show.date }}
+              </th>
+              <td class="py-5 pr-3 font-bold">{{ show.city }}</td>
+              <td class="py-5">{{ show.venue }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section
+      id="shop"
+      class="band-wrap band-section grid lg:grid-cols-[0.8fr_1.5fr] gap-8 lg:gap-12 items-center"
+      aria-labelledby="shop-title"
+    >
+      <div>
+        <p class="band-eyebrow">05 / TAKE THE MUSIC WITH YOU</p>
+        <h2 id="shop-title" class="band-heading">Shop<br />Crayon Case</h2>
+        <p class="text-sm leading-relaxed my-6 max-w-sm">
+          Graphic apparel, cassette tapes, stickers &amp; collectibles. Physical
+          pieces of the music, straight from the official merch store.
+        </p>
+        <NuxtLink to="/shop" class="band-button bg-[#6C9CE6]"
+          >EXPLORE ALL MERCH →</NuxtLink
+        >
+      </div>
+      <div>
+        <p
+          v-if="loading"
+          role="status"
+          class="border-2 border-[var(--border-main)] p-6 font-mono text-xs"
+        >
+          LOADING THE MERCH SHELF…
+        </p>
         <div
-          class="text-center mt-8 pt-6 border-t-[3px] border-dashed"
-          style="border-color: var(--border-soft);"
+          v-else-if="merchError"
+          role="alert"
+          class="border-2 border-[var(--border-main)] p-6 space-y-4"
+        >
+          <p>Unable to load the merch shelf.</p>
+          <button class="band-button band-surface" @click="loadMerch">
+            TRY AGAIN
+          </button>
+        </div>
+        <div
+          v-else-if="products.length"
+          class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"
         >
           <NuxtLink
-            to="/products"
-            class="nb-btn-yellow inline-block w-full sm:w-auto px-3 sm:px-8 py-3 text-xs"
+            v-for="product in products"
+            :key="product.id"
+            :to="`/products/${product.id}`"
+            class="band-surface border-2 border-[var(--border-main)] shadow-[3px_3px_0_var(--shadow-btn)] group min-w-0"
           >
-            OPEN FULL MERCH ARCHIVE →
+            <img
+              :src="product.image_url || '/images/merch/blackshirt-front.jpg'"
+              :alt="product.name"
+              loading="lazy"
+              width="400"
+              height="500"
+              class="w-full aspect-[4/5] object-cover border-b-2 border-[var(--border-main)]"
+            />
+            <div class="p-3">
+              <span class="font-mono text-[9px] font-bold">OFFICIAL MERCH</span>
+              <h3
+                class="text-xs font-bold mt-2 group-hover:underline break-words"
+              >
+                {{ product.name }}
+              </h3>
+              <p class="font-mono font-bold text-xs mt-3">
+                {{
+                  formatRupiah(
+                    product.discount_price > 0
+                      ? product.discount_price
+                      : product.price,
+                  )
+                }}
+                ↗
+              </p>
+            </div>
           </NuxtLink>
         </div>
+        <p
+          v-else
+          class="font-mono text-sm border-2 border-[var(--border-main)] p-6"
+        >
+          New merch is on its way. Check back soon.
+        </p>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useApi } from "~/composables/useApi";
+import { band, songs, albums, tours } from "~/data/band";
 import type { ProductItem } from "~/components/ProductCard.vue";
-import type { CategoryItem } from "~/components/CategoryGrid.vue";
+import { getYouTubeVideoId, getYouTubeThumbnail } from "~/utils/youtube";
 
-const api = useApi();
-const teaserVideo = ref<HTMLVideoElement | null>(null);
-const isMuted = ref(true);
-
-const toggleTeaserSound = () => {
-  if (!teaserVideo.value) return;
-  isMuted.value = !isMuted.value;
-  teaserVideo.value.muted = isMuted.value;
+const videoSongs = songs.map((song) => ({
+  ...song,
+  videoId: getYouTubeVideoId(song.youtubeUrl),
+}));
+const linkedVideoCount = videoSongs.filter((song) => song.videoId).length;
+type VideoSong = (typeof videoSongs)[number];
+const fallbackVideoThumbnail = (event: Event, song: VideoSong) => {
+  const image = event.target as HTMLImageElement;
+  if (!song.videoId) return;
+  const maxres = getYouTubeThumbnail(song.videoId);
+  const hq = getYouTubeThumbnail(song.videoId, "hqdefault");
+  if (image.src === maxres) image.src = hq;
+  else if (image.src === hq) image.src = song.thumbnail;
+};
+const checkVideoThumbnail = (event: Event, song: VideoSong) => {
+  const image = event.target as HTMLImageElement;
+  // YouTube sometimes returns a 120px placeholder with HTTP 200 for missing maxres.
+  if (
+    song.videoId &&
+    image.src === getYouTubeThumbnail(song.videoId) &&
+    image.naturalWidth <= 120
+  ) {
+    fallbackVideoThumbnail(event, song);
+  }
 };
 
+useHead({
+  title: "Crayon Case — Official Band Archive & Merch Store",
+  meta: [{ name: "description", content: band.description }],
+});
+const api = useApi();
+const { formatRupiah } = useFormat();
 const products = ref<ProductItem[]>([]);
-const categories = ref<CategoryItem[]>([]);
-const activeCategoryId = ref<number | null>(null);
 const loading = ref(true);
-
-onMounted(async () => {
+const merchError = ref(false);
+const loadMerch = async () => {
+  loading.value = true;
+  merchError.value = false;
   try {
-    const [prodRes, catRes]: any = await Promise.all([
-      api.get("/products?limit=24"),
-      api.get("/categories"),
-    ]);
-
-    if (prodRes?.data) products.value = prodRes.data;
-    if (catRes?.data) categories.value = catRes.data;
-  } catch (err) {
-    console.error("Error fetching Crayon Case catalog", err);
+    const res = await api.get<{ data: ProductItem[] }>(
+      "/products?sort=popular&limit=3",
+    );
+    products.value = res.data.slice(0, 3);
+  } catch {
+    merchError.value = true;
   } finally {
     loading.value = false;
   }
-});
-
-const filteredProducts = computed(() => {
-  if (activeCategoryId.value === null) {
-    return products.value;
-  }
-  return products.value.filter((p) => p.category_id === activeCategoryId.value);
-});
+};
+onMounted(loadMerch);
 </script>
+
+<style scoped>
+.band-home {
+  background: #f5f3ec;
+  color: var(--text-main);
+}
+:global(html.dark .band-home),
+:global([data-theme="dark"] .band-home) {
+  background: var(--bg-canvas);
+}
+.band-wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+.band-section {
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.band-home section[id] {
+  scroll-margin-top: 220px;
+}
+.band-surface {
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+.band-heading {
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 3.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+}
+.band-eyebrow {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.band-label {
+  display: inline-block;
+  border: 2px solid #0f172a;
+  color: #0f172a;
+  padding: 0.5rem 0.75rem;
+  font: 700 10px monospace;
+}
+.band-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 2px solid var(--border-main);
+  box-shadow: 3px 3px 0 var(--shadow-btn);
+  padding: 0.75rem 1rem;
+  color: #0f172a;
+  font: 700 11px monospace;
+  text-align: center;
+}
+.band-button.band-surface {
+  color: var(--text-main);
+}
+.band-button:hover {
+  transform: translate(-1px, -1px);
+}
+.band-button:focus-visible,
+.band-media-card:focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 5px;
+}
+.band-stripe {
+  border-block: 2px solid var(--border-main);
+  color: #0f172a;
+}
+.band-media-card {
+  min-width: 0;
+  background: #f5f3ec;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 4px 4px 0 #0f172a;
+}
+</style>
