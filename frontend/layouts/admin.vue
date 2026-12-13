@@ -131,19 +131,6 @@
               <span class="font-mono text-[10px]">USR</span>
             </NuxtLink>
 
-            <NuxtLink
-              to="/admin/slides"
-              @click="mobileDrawerOpen = false"
-              :class="[
-                'flex items-center justify-between px-3 py-2.5 border-2 font-bold uppercase transition-all',
-                route.path.startsWith('/admin/slides')
-                  ? 'bg-[#6C9CE6] text-[#0F172A] border-[var(--border-main)] shadow-[3px_3px_0px_var(--shadow-btn)]'
-                  : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
-              ]"
-            >
-              <span>Promo Slides</span>
-              <span class="font-mono text-[10px]">IMG</span>
-            </NuxtLink>
           </div>
         </nav>
       </div>
@@ -249,7 +236,6 @@ const pageTitle = computed(() => {
   if (route.path.startsWith("/admin/product")) return "MERCH CATALOG";
   if (route.path.startsWith("/admin/kategori")) return "CATEGORIES";
   if (route.path.startsWith("/admin/user")) return "CREW & FANS";
-  if (route.path.startsWith("/admin/slides")) return "PROMO SLIDES";
   return "OVERVIEW";
 });
 

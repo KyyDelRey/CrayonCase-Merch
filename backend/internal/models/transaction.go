@@ -30,6 +30,9 @@ type TransactionItem struct {
 	ProductName   string    `gorm:"size:200;not null" json:"product_name"`
 	ProductPrice  float64   `gorm:"not null" json:"product_price"`
 	Quantity      int       `gorm:"not null" json:"quantity"`
+	Size          string    `gorm:"size:20;not null;default:''" json:"size"`
+	IsReviewed    bool      `gorm:"->;-:migration" json:"is_reviewed"`
+	ReviewRating  int       `gorm:"->;-:migration" json:"review_rating"`
 	Subtotal      float64   `gorm:"not null" json:"subtotal"`
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`

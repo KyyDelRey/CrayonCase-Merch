@@ -129,7 +129,7 @@
           :class="isOutOfStock ? 'cursor-not-allowed' : 'nb-btn-yellow hover:bg-[#6C9CE6]'"
           :style="isOutOfStock ? 'background-color: var(--bg-muted); color: var(--text-muted); border-color: var(--border-main); font-weight: 700; text-transform: uppercase;' : ''"
         >
-          <span>{{ isOutOfStock ? "SOLD OUT" : "+ BAG" }}</span>
+          <span>{{ isOutOfStock ? "SOLD OUT" : product.sizes?.length ? "SELECT SIZE" : "+ BAG" }}</span>
         </button>
       </div>
     </div>
@@ -154,8 +154,11 @@ export interface ProductItem {
   stock: number;
   image_url: string;
   images?: string[];
+  sizes?: string[];
   sold_count: number;
   rating: number;
+  average_rating: number;
+  review_count: number;
   is_flash_sale: boolean;
   category?: {
     id: number;
@@ -197,6 +200,10 @@ const discountPercent = computed(() => {
 
 const quickAddToCart = async () => {
   if (isOutOfStock.value) return;
+  if (props.product.sizes?.length) {
+    navigateTo(`/products/${props.product.id}`);
+    return;
+  }
 
   if (!authStore.isAuthenticated) {
     showToast("Sign in dulu buat masukin merch ke bag!", "warning");

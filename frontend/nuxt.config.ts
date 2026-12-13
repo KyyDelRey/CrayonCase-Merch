@@ -49,6 +49,9 @@ export default defineNuxtConfig({
   vite: {
     server: {
       allowedHosts: true,
+      hmr: {
+        clientPort: 443,
+      },
     },
   },
   routeRules: {

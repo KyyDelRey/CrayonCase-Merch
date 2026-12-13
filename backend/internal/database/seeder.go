@@ -1,7 +1,6 @@
 package database
 
 import (
-	"fmt"
 	"log"
 
 	"ecommerce-backend/internal/models"
@@ -38,9 +37,6 @@ func SeedData(db *gorm.DB) {
 		if err := tx.Where("product_id IN (?)", tx.Model(&models.Product{}).Select("id").Where("archived = ?", true)).Delete(&models.CartItem{}).Error; err != nil {
 			return err
 		}
-		if err := tx.Where("1 = 1").Delete(&models.Slide{}).Error; err != nil {
-			return err
-		}
 		categories := []models.Category{
 			{Name: "Apparel & Tees", Slug: "apparel-tees", IconURL: "/images/merch/blackshirt-front.jpg", Description: "Official Crayon Case graphic tees, front and back artwork."},
 			{Name: "Music & Physical", Slug: "music-physical", IconURL: "/images/merch/Cassette-Digital-Album.jpg", Description: "Crayon Case cassette, digital album bundles and compact discs."},
@@ -67,15 +63,13 @@ func SeedData(db *gorm.DB) {
 			{CategoryID: categories[3].ID, Name: "Crayon Case — Exclusive Art Postcard Set", Slug: "crayon-case-art-postcard-set", Description: "Exclusive Crayon Case art postcards for your collection, wall or a handwritten note.", Price: 45000, Stock: 40, ImageURL: "/images/merch/Postcard-1.jpg", Images: []string{"/images/merch/Postcard-2.jpg"}},
 			{CategoryID: categories[3].ID, Name: "Crayon Case — Die-Cut Sticker Pack", Slug: "crayon-case-sticker-pack", Description: "Crayon Case die-cut stickers to make your everyday essentials your own.", Price: 25000, Stock: 80, ImageURL: "/images/merch/stiker.jpg", Images: []string{}},
 		}
+		for index := range products {
+			products[index].Sizes = []string{}
+			if products[index].CategoryID == categories[0].ID {
+				products[index].Sizes = models.DefaultSizes(categories[0])
+			}
+		}
 		if err := tx.Create(&products).Error; err != nil {
-			return err
-		}
-		slides := []models.Slide{
-			{Title: "CRAYON CASE // LIMITED PHYSICAL & APPAREL DROP", ImageURL: "/images/merch/blackshirt-front.jpg", LinkURL: "/products", OrderNum: 1, IsActive: true},
-			{Title: "CRAYON CASE // CASSETTE + DIGITAL ALBUM", ImageURL: "/images/merch/Cassette-Digital-Album.jpg", LinkURL: fmt.Sprintf("/products/%d", products[2].ID), OrderNum: 2, IsActive: true},
-			{Title: "CRAYON CASE // ART & COLLECTIBLES", ImageURL: "/images/merch/Postcard-1.jpg", LinkURL: fmt.Sprintf("/products/%d", products[5].ID), OrderNum: 3, IsActive: true},
-		}
-		if err := tx.Create(&slides).Error; err != nil {
 			return err
 		}
 		for _, account := range []struct{ email, name, role string }{{"admin@crayoncase.id", "Crayon Case Admin", "admin"}, {"demo@crayoncase.id", "Crayon Case Crew", "user"}} {
@@ -106,5 +100,81 @@ func SeedData(db *gorm.DB) {
 	if err != nil {
 		log.Fatalf("Crayon Case catalog migration failed: %v", err)
 	}
+	if err := migrateProductSizes(db); err != nil {
+		log.Fatalf("Crayon Case sizes migration failed: %v", err)
+	}
+	if err := seedReviews(db); err != nil {
+		log.Fatalf("Crayon Case reviews migration failed: %v", err)
+	}
 	log.Println("CRAYON CASE // official merch catalog ready")
+}
+
+// Sample community reviews do not imply a verified purchase. Run once so deleted
+// reviews stay deleted and user comments are never replaced on restart.
+func seedReviews(db *gorm.DB) error {
+	return db.Transaction(func(tx *gorm.DB) error {
+		const version = "crayon-case-reviews-v2"
+		var count int64
+		if err := tx.Model(&CatalogMigration{}).Where("`key` = ?", version).Count(&count).Error; err != nil {
+			return err
+		}
+		if count > 0 {
+			return nil
+		}
+		var user models.User
+		if err := tx.Where("email = ?", "demo@crayoncase.id").First(&user).Error; err != nil {
+			return err
+		}
+		for _, sample := range []struct {
+			slug    string
+			image   string
+			rating  int
+			comment string
+		}{
+			{"crayon-case-black-graphic-tee", "/images/merch/blackshirt-front.jpg", 5, "Bahan kaosnya nyaman dan detail artwork depan-belakangnya rapi. Ukuran M pas buat dipakai ke gigs."},
+			{"crayon-case-cassette-digital-album", "/images/merch/Cassette-Digital-Album.jpg", 4, "Artwork kasetnya cantik buat koleksi. Senang ada versi digital untuk didengarkan sehari-hari."},
+			{"crayon-case-acrylic-keychain", "/images/merch/keychain-1.jpg", 5, "Cetakan akriliknya jelas dan ukurannya pas buat tas. Warna artwork sesuai foto produk."},
+		} {
+			var product models.Product
+			if err := tx.Where("(slug = ? OR image_url = ?) AND archived = ?", sample.slug, sample.image, false).Order("id").Limit(1).Find(&product).Error; err != nil {
+				return err
+			}
+			if product.ID == 0 {
+				continue
+			}
+			review := models.Review{ProductID: product.ID, UserID: user.ID, Rating: sample.rating, Comment: sample.comment}
+			if err := tx.Where("product_id = ? AND user_id = ?", product.ID, user.ID).FirstOrCreate(&review).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Create(&CatalogMigration{Key: version}).Error
+	})
+}
+
+// Runs once so manual admin overrides survive later restarts.
+func migrateProductSizes(db *gorm.DB) error {
+	return db.Transaction(func(tx *gorm.DB) error {
+		const version = "crayon-case-sizes-v1"
+		var count int64
+		if err := tx.Model(&CatalogMigration{}).Where("`key` = ?", version).Count(&count).Error; err != nil {
+			return err
+		}
+		if count > 0 {
+			return nil
+		}
+		var products []models.Product
+		if err := tx.Preload("Category").Find(&products).Error; err != nil {
+			return err
+		}
+		for _, product := range products {
+			product.Sizes = []string{}
+			if product.Category != nil {
+				product.Sizes = models.DefaultSizes(*product.Category)
+			}
+			if err := tx.Model(&product).Select("Sizes").Updates(&product).Error; err != nil {
+				return err
+			}
+		}
+		return tx.Create(&CatalogMigration{Key: version}).Error
+	})
 }

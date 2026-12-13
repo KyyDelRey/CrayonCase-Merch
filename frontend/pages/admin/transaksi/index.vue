@@ -82,6 +82,7 @@
                 <button
                   type="button"
                   @click="openStatusModal(t)"
+                  :disabled="t.status === 'cancelled'"
                   class="nb-btn-yellow px-3 py-1.5 text-[11px]"
                 >
                   STATUS
@@ -183,6 +184,7 @@
           >
             <div>
               <p class="font-bold">{{ item.product_name }}</p>
+              <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
               <p class="font-mono text-[10px] text-[var(--text-muted)]">
                 {{ item.quantity }} × {{ formatRupiah(item.product_price) }}
               </p>
@@ -257,6 +259,7 @@ const fetchTransactions = async () => {
 };
 
 const openStatusModal = (t: any) => {
+  if (t.status === 'cancelled') return;
   activeTransaction.value = t;
   newStatus.value = t.status;
   statusModalOpen.value = true;
@@ -268,7 +271,9 @@ const openDetail = (t: any) => {
 };
 
 const saveStatus = async () => {
-  if (!activeTransaction.value) return;
+  if (!activeTransaction.value || savingStatus.value) return;
+  if (newStatus.value === 'cancelled' && !window.confirm('Batalkan pesanan ini dan kembalikan stok produk?')) return;
+  savingStatus.value = true;
   try {
     await apiFetch(`/admin/transactions/${activeTransaction.value.id}/status`, {
       method: "PUT",
@@ -279,8 +284,11 @@ const saveStatus = async () => {
     toast.success("Status transaksi berhasil diperbarui!", "Status Transaksi");
   } catch (err: any) {
     toast.error(err.data?.error || "Gagal mengubah status transaksi", "Gagal");
+  } finally {
+    savingStatus.value = false;
   }
 };
+const savingStatus = ref(false);
 
 onMounted(() => {
   if (!authStore.isAuthenticated || !authStore.isAdmin) {

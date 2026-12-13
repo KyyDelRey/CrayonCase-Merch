@@ -74,23 +74,21 @@ type UpdateStatusInput struct {
 
 // UpdateTransactionStatus memperbarui status suatu transaksi oleh admin
 func (h *AdminHandler) UpdateTransactionStatus(c *gin.Context) {
-	id := c.Param("id")
-
-	var transaction models.Transaction
-	if err := database.DB.First(&transaction, id).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Transaksi tidak ditemukan"})
-		return
-	}
-
 	var input UpdateStatusInput
 	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Status transaksi wajib diisi"})
 		return
 	}
 
-	transaction.Status = input.Status
-	if err := database.DB.Save(&transaction).Error; err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memperbarui status transaksi"})
+	switch input.Status {
+	case "pending", "processing", "shipped", "completed", "cancelled":
+	default:
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Status transaksi tidak valid"})
+		return
+	}
+	transaction, err := changeOrderStatus(c.Param("id"), nil, input.Status)
+	if err != nil {
+		respondOrderStatusError(c, err)
 		return
 	}
 

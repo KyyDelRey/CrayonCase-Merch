@@ -27,9 +27,9 @@ func ConnectDB(cfg *config.Config) *gorm.DB {
 	// Auto Migrate Tabel
 	err = db.AutoMigrate(
 		&models.User{},
-		&models.Slide{},
 		&models.Category{},
 		&models.Product{},
+		&models.Review{},
 		&models.CartItem{},
 		&models.Transaction{},
 		&models.TransactionItem{},

@@ -39,6 +39,7 @@
               <th class="p-4 whitespace-nowrap">Price</th>
               <th class="p-4 whitespace-nowrap">Promo</th>
               <th class="p-4">Stock</th>
+              <th class="p-4">Sizes</th>
               <th class="p-4">Sold</th>
               <th class="p-4">Featured</th>
               <th class="p-4 text-right whitespace-nowrap">Actions</th>
@@ -81,6 +82,7 @@
                   {{ p.stock }}
                 </span>
               </td>
+              <td class="p-4 font-mono whitespace-nowrap">{{ p.sizes?.length ? p.sizes.join(' / ') : '—' }}</td>
               <td class="p-4 font-mono font-bold">{{ p.sold_count }}</td>
               <td class="p-4">
                 <span
@@ -109,7 +111,7 @@
             </tr>
 
             <tr v-if="products.length === 0">
-              <td colspan="10" class="p-12 text-center font-mono text-[var(--text-muted)]">
+              <td colspan="11" class="p-12 text-center font-mono text-[var(--text-muted)]">
                 No merch products found.
               </td>
             </tr>
@@ -143,9 +145,21 @@
         <form @submit.prevent="saveProduct" class="space-y-3.5">
           <div>
             <label class="block font-mono font-bold uppercase mb-1">Category</label>
-            <select v-model.number="formData.category_id" required class="nb-input py-2 text-xs">
+            <select v-model.number="formData.category_id" @change="applyCategorySizes" required class="nb-input py-2 text-xs">
               <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.name }}</option>
             </select>
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 min-h-11 font-mono font-bold cursor-pointer">
+              <input v-model="hasSizeVariants" type="checkbox" class="w-5 h-5 accent-[#6C9CE6]" @change="toggleSizeVariants" />
+              Has Size Variants
+            </label>
+            <div v-if="hasSizeVariants" class="flex flex-wrap gap-4 py-2">
+              <label v-for="size in ['S', 'M', 'L', 'XL']" :key="size" class="flex items-center gap-2 min-h-11 font-mono font-bold cursor-pointer">
+                <input v-model="formData.sizes" type="checkbox" :value="size" class="w-5 h-5 accent-[#6C9CE6]" /> {{ size }}
+              </label>
+            </div>
           </div>
 
           <div>
@@ -237,6 +251,15 @@ const modalOpen = ref(false);
 const isEdit = ref(false);
 const editId = ref<number | null>(null);
 const galleryPaths = ref("");
+const hasSizeVariants = ref(false);
+const toggleSizeVariants = () => {
+  formData.value.sizes = hasSizeVariants.value ? ['S', 'M', 'L', 'XL'] : [];
+};
+const applyCategorySizes = () => {
+  const category = categories.value.find(c => c.id === formData.value.category_id);
+  hasSizeVariants.value = category?.slug === 'apparel-tees' || category?.name === 'Apparel & Tees';
+  toggleSizeVariants();
+};
 const mainFileInput = ref<HTMLInputElement | null>(null);
 const galleryFileInput = ref<HTMLInputElement | null>(null);
 const uploadingMain = ref(false);
@@ -300,6 +323,7 @@ const uploadGallery = async (event: Event) => {
 };
 
 const formData = ref({
+  sizes: [] as string[],
   category_id: 1,
   name: "",
   price: 0,
@@ -337,6 +361,7 @@ const openCreateModal = () => {
   isEdit.value = false;
   editId.value = null;
   formData.value = {
+    sizes: [],
     category_id: categories.value[0]?.id || 1,
     name: "",
     price: 250000,
@@ -346,6 +371,7 @@ const openCreateModal = () => {
     description: "",
     is_flash_sale: false,
   };
+  applyCategorySizes();
   modalOpen.value = true;
 };
 
@@ -356,6 +382,7 @@ const openEditModal = (p: any) => {
   isEdit.value = true;
   editId.value = p.id;
   formData.value = {
+    sizes: [...(p.sizes || [])],
     category_id: p.category_id,
     name: p.name,
     price: p.price,
@@ -365,11 +392,17 @@ const openEditModal = (p: any) => {
     description: p.description,
     is_flash_sale: p.is_flash_sale,
   };
+  hasSizeVariants.value = formData.value.sizes.length > 0;
   modalOpen.value = true;
 };
 
 const saveProduct = async () => {
   if (busy.value) return;
+  if (hasSizeVariants.value && !formData.value.sizes.length) {
+    toast.error('Pilih minimal satu ukuran atau nonaktifkan Has Size Variants', 'Ukuran Merch');
+    return;
+  }
+  if (!hasSizeVariants.value) formData.value.sizes = [];
   saving.value = true;
   try {
     if (isEdit.value && editId.value) {

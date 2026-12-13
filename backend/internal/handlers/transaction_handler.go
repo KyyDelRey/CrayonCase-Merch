@@ -4,12 +4,14 @@ import (
 	"fmt"
 	"math/rand"
 	"net/http"
+	"strings"
 	"time"
 
 	"ecommerce-backend/internal/database"
 	"ecommerce-backend/internal/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 type TransactionHandler struct{}
@@ -20,7 +22,7 @@ func NewTransactionHandler() *TransactionHandler {
 
 type CheckoutInput struct {
 	CustomerName    string `json:"customer_name" binding:"required"`
-	CustomerPhone   string `json:"customer_phone" binding:"required"`
+	CustomerPhone   string `json:"customer_phone"`
 	ShippingAddress string `json:"shipping_address" binding:"required"`
 	ShippingMethod  string `json:"shipping_method"`
 	PaymentMethod   string `json:"payment_method" binding:"required"`
@@ -37,6 +39,18 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 		return
 	}
 
+	input.CustomerPhone = strings.TrimSpace(input.CustomerPhone)
+	if !phonePattern.MatchString(input.CustomerPhone) {
+		c.JSON(http.StatusBadRequest, gin.H{"error": phoneValidationMessage})
+		return
+	}
+	input.CustomerName = strings.TrimSpace(input.CustomerName)
+	input.ShippingAddress = strings.TrimSpace(input.ShippingAddress)
+	if input.CustomerName == "" || input.ShippingAddress == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Nama dan alamat pengiriman wajib diisi"})
+		return
+	}
+
 	// Ambil semua item keranjang belanja user
 	var cartItems []models.CartItem
 	if err := database.DB.Where("user_id = ?", userID).Preload("Product").Find(&cartItems).Error; err != nil || len(cartItems) == 0 {
@@ -46,8 +60,17 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 
 	// Hitung total harga produk dan periksa stok
 	var totalProductPrice float64
-	for _, item := range cartItems {
-		if item.Product.Stock < item.Quantity {
+	quantities := map[uint]int{}
+	for index := range cartItems {
+		item := &cartItems[index]
+		size, valid := item.Product.CartSize(item.Size)
+		if !valid {
+			c.JSON(http.StatusBadRequest, gin.H{"error": fmt.Sprintf("Pilih ulang ukuran '%s' dari halaman produk", item.Product.Name)})
+			return
+		}
+		item.Size = size
+		quantities[item.ProductID] += item.Quantity
+		if item.Product.Stock < quantities[item.ProductID] {
 			c.JSON(http.StatusBadRequest, gin.H{
 				"error": fmt.Sprintf("Stok produk '%s' tidak mencukupi (sisa %d)", item.Product.Name, item.Product.Stock),
 			})
@@ -121,6 +144,7 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 			ProductName:   item.Product.Name,
 			ProductPrice:  itemPrice,
 			Quantity:      item.Quantity,
+			Size:          item.Size,
 			Subtotal:      subtotal,
 		}
 
@@ -131,11 +155,12 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 		}
 
 		// Kurangi stok produk & update sold_count
-		if err := tx.Model(&models.Product{}).Where("id = ?", item.ProductID).
+		result := tx.Model(&models.Product{}).Where("id = ? AND stock >= ?", item.ProductID, item.Quantity).
 			Updates(map[string]interface{}{
-				"stock":      item.Product.Stock - item.Quantity,
-				"sold_count": item.Product.SoldCount + item.Quantity,
-			}).Error; err != nil {
+				"stock":      gorm.Expr("stock - ?", item.Quantity),
+				"sold_count": gorm.Expr("sold_count + ?", item.Quantity),
+			})
+		if result.Error != nil || result.RowsAffected != 1 {
 			tx.Rollback()
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memperbarui stok produk"})
 			return
@@ -149,7 +174,10 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 		return
 	}
 
-	tx.Commit()
+	if err := tx.Commit().Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal menyelesaikan transaksi"})
+		return
+	}
 
 	// Ambil data transaksi lengkap
 	database.DB.Preload("Items").Preload("Items.Product").First(&transaction, transaction.ID)
@@ -161,11 +189,19 @@ func (h *TransactionHandler) Checkout(c *gin.Context) {
 }
 
 // GetUserTransactions mengambil daftar pesanan milik pengguna
+func orderItemsWithReviews(userID uint) func(*gorm.DB) *gorm.DB {
+	return func(db *gorm.DB) *gorm.DB {
+		return db.Select(`transaction_items.*,
+		 EXISTS (SELECT 1 FROM reviews r WHERE r.product_id = transaction_items.product_id AND r.user_id = ?) AS is_reviewed,
+		 COALESCE((SELECT r.rating FROM reviews r WHERE r.product_id = transaction_items.product_id AND r.user_id = ?), 0) AS review_rating`, userID, userID)
+	}
+}
+
 func (h *TransactionHandler) GetUserTransactions(c *gin.Context) {
 	userID := c.MustGet("userID").(uint)
 
 	var transactions []models.Transaction
-	query := database.DB.Where("user_id = ?", userID).Preload("Items").Preload("Items.Product").Order("id desc")
+	query := database.DB.Where("user_id = ?", userID).Preload("Items", orderItemsWithReviews(userID)).Preload("Items.Product").Order("id desc")
 
 	if status := c.Query("status"); status != "" && status != "all" {
 		query = query.Where("status = ?", status)
@@ -185,7 +221,7 @@ func (h *TransactionHandler) GetTransactionDetail(c *gin.Context) {
 	id := c.Param("id")
 
 	var transaction models.Transaction
-	if err := database.DB.Where("id = ? AND user_id = ?", id, userID).Preload("Items").Preload("Items.Product").First(&transaction).Error; err != nil {
+	if err := database.DB.Where("id = ? AND user_id = ?", id, userID).Preload("Items", orderItemsWithReviews(userID)).Preload("Items.Product").First(&transaction).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Transaksi tidak ditemukan"})
 		return
 	}

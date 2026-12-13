@@ -113,10 +113,12 @@
                 <h3 class="font-bold text-sm truncate">
                   {{ item.product_name }}
                 </h3>
+                <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
                 <p class="font-mono text-[11px] mt-0.5" style="color: var(--text-muted);">
                   QTY: {{ item.quantity }} ×
                   {{ formatRupiah(item.product_price) }}
                 </p>
+                <OrderReviewAction :status="order.status" :item="item" @write="reviewItem = item" />
               </div>
             </div>
             <div class="font-mono font-bold text-sm flex-shrink-0">
@@ -161,6 +163,9 @@
               class="nb-btn-white px-4 py-2 text-xs"
             >
               VIEW TICKET
+            </button>
+            <button v-if="order.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white bg-[#FDA4AF] px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(order)">
+              {{ cancelling === order.id ? 'MEMBATALKAN…' : 'BATALKAN PESANAN' }}
             </button>
           </div>
         </div>
@@ -251,9 +256,11 @@
               >
                 <div>
                   <p class="font-bold">{{ item.product_name }}</p>
+                  <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
                   <p class="font-mono text-[10px]" style="color: var(--text-muted);">
                     {{ item.quantity }} × {{ formatRupiah(item.product_price) }}
                   </p>
+                  <OrderReviewAction :status="selectedOrder.status" :item="item" @write="reviewItem = item" />
                 </div>
                 <span class="font-mono font-bold" style="color: var(--text-main);">{{
                   formatRupiah(item.subtotal)
@@ -292,6 +299,7 @@
         </div>
 
         <div class="pt-2 flex justify-end">
+          <button v-if="selectedOrder.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white mr-3 px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(selectedOrder)">BATALKAN PESANAN</button>
           <button
             type="button"
             @click="selectedOrder = null"
@@ -302,6 +310,7 @@
         </div>
       </div>
     </div>
+    <OrderReviewModal v-if="reviewItem" :item="reviewItem" @close="reviewItem = null" @posted="markReviewed" @refresh="fetchOrders" />
   </div>
 </template>
 
@@ -317,6 +326,36 @@ const orders = ref<any[]>([]);
 const loading = ref(false);
 const activeTab = ref("all");
 const selectedOrder = ref<any>(null);
+const cancelling = ref<number | null>(null);
+const { showToast } = useToast();
+const cancelOrder = async (order: any) => {
+  if (cancelling.value !== null || order.status !== 'pending') return;
+  if (!window.confirm('Batalkan pesanan ini? Stok produk akan dikembalikan.')) return;
+  cancelling.value = order.id;
+  try {
+    await apiFetch(`/orders/${order.id}/cancel`, { method: 'POST' });
+    order.status = 'cancelled';
+    if (selectedOrder.value?.id === order.id) selectedOrder.value.status = 'cancelled';
+    await fetchOrders();
+    showToast('Pesanan dibatalkan dan stok produk dikembalikan.', 'success');
+  } catch (err: any) {
+    showToast(err.data?.error || 'Gagal membatalkan pesanan', 'error');
+    await fetchOrders();
+  } finally { cancelling.value = null; }
+};
+const reviewItem = ref<any>(null);
+const markReviewed = (review: { product_id: number; rating: number }) => {
+  // The same product may occur in several orders or size variants.
+  for (const order of [...orders.value, selectedOrder.value].filter(Boolean)) {
+    for (const item of order.items) {
+      if (item.product_id === review.product_id) {
+        item.is_reviewed = true;
+        item.review_rating = review.rating;
+      }
+    }
+  }
+  reviewItem.value = null;
+};
 
 const tabs = [
   { label: "Semua", value: "all" },
@@ -340,6 +379,10 @@ const fetchOrders = async () => {
         : `/orders?status=${activeTab.value}`;
     const res: any = await apiFetch(url);
     orders.value = res.data || [];
+    if (selectedOrder.value) {
+      const updated = orders.value.find(order => order.id === selectedOrder.value.id);
+      if (updated) selectedOrder.value = updated;
+    }
   } catch (err) {
     console.error("Error orders:", err);
   } finally {

@@ -627,13 +627,12 @@ const generateRouteKey = (routeProps, override) => {
 function toArray(value) {
   return Array.isArray(value) ? value : [value];
 }
-const __nuxt_page_meta$7 = {
-  layout: false
-};
 const __nuxt_page_meta$6 = {
   layout: false
 };
-const __nuxt_page_meta$5 = { layout: "admin" };
+const __nuxt_page_meta$5 = {
+  layout: false
+};
 const __nuxt_page_meta$4 = { layout: "admin" };
 const __nuxt_page_meta$3 = { layout: "admin" };
 const __nuxt_page_meta$2 = { layout: "admin" };
@@ -643,23 +642,23 @@ const _routes = [
   {
     name: "cart",
     path: "/cart",
-    component: () => import('./cart-C8JmKzRf.mjs')
+    component: () => import('./cart-JxXWAme9.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-C16lwWt7.mjs')
+    component: () => import('./index-BKgzd5Vn.mjs')
   },
   {
     name: "login",
     path: "/login",
-    meta: __nuxt_page_meta$7 || {},
+    meta: __nuxt_page_meta$6 || {},
     component: () => import('./login-BehxHqQ3.mjs')
   },
   {
     name: "orders",
     path: "/orders",
-    component: () => import('./orders-Bdlhb6hA.mjs')
+    component: () => import('./orders-CG4SJWZd.mjs')
   },
   {
     name: "profile",
@@ -669,13 +668,13 @@ const _routes = [
   {
     name: "checkout",
     path: "/checkout",
-    component: () => import('./checkout-BtEA5joC.mjs')
+    component: () => import('./checkout-ODqOrSC6.mjs')
   },
   {
     name: "register",
     path: "/register",
-    meta: __nuxt_page_meta$6 || {},
-    component: () => import('./register-O5loJ5c7.mjs')
+    meta: __nuxt_page_meta$5 || {},
+    component: () => import('./register-CNLIMKP5.mjs')
   },
   {
     name: "wishlist",
@@ -685,36 +684,30 @@ const _routes = [
   {
     name: "admin",
     path: "/admin",
-    meta: __nuxt_page_meta$5 || {},
+    meta: __nuxt_page_meta$4 || {},
     component: () => import('./index-Bz3Rwe4g.mjs')
   },
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-CVsxzuEd.mjs')
+    component: () => import('./_id_-CyCV4VEb.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-ob5bpkkQ.mjs')
+    component: () => import('./index-kA8dugYb.mjs')
   },
   {
     name: "admin-user",
     path: "/admin/user",
-    meta: __nuxt_page_meta$4 || {},
-    component: () => import('./index-CBngMaaF.mjs')
-  },
-  {
-    name: "admin-slides",
-    path: "/admin/slides",
     meta: __nuxt_page_meta$3 || {},
-    component: () => import('./index-dF0AqSBD.mjs')
+    component: () => import('./index-CBngMaaF.mjs')
   },
   {
     name: "admin-product",
     path: "/admin/product",
     meta: __nuxt_page_meta$2 || {},
-    component: () => import('./index-DsV9KH4-.mjs')
+    component: () => import('./index-C79cwUA3.mjs')
   },
   {
     name: "admin-kategori",
@@ -726,7 +719,7 @@ const _routes = [
     name: "admin-transaksi",
     path: "/admin/transaksi",
     meta: __nuxt_page_meta || {},
-    component: () => import('./index-v5u2WrOR.mjs')
+    component: () => import('./index-CRsdNZ-C.mjs')
   }
 ];
 const validate = /* @__PURE__ */ defineNuxtRouteMiddleware(async (to) => {
@@ -1174,7 +1167,7 @@ const plugins = [
   components_plugin_z4hgvsiddfKkfXTP6M8M4zG5Cb7sGnDhcryKVM45Di4
 ];
 const layouts = {
-  admin: defineAsyncComponent(() => import('./admin-CePqvGBv.mjs').then((m) => m.default || m)),
+  admin: defineAsyncComponent(() => import('./admin-D0dcoKyF.mjs').then((m) => m.default || m)),
   default: defineAsyncComponent(() => import('./default-DiGxtxkX.mjs').then((m) => m.default || m))
 };
 const routeRulesMatcher = _routeRulesMatcher;
@@ -1684,7 +1677,7 @@ const useCartStore = defineStore("cart", () => {
       loading.value = false;
     }
   };
-  const addToCart = async (productId, quantity = 1) => {
+  const addToCart = async (productId, quantity = 1, size = "") => {
     if (!authStore.isAuthenticated) {
       navigateTo("/login");
       return { success: false, message: "Silakan login terlebih dahulu untuk belanja" };
@@ -1693,7 +1686,7 @@ const useCartStore = defineStore("cart", () => {
     try {
       const res = await apiFetch("/cart", {
         method: "POST",
-        body: { product_id: productId, quantity }
+        body: { product_id: productId, quantity, size }
       });
       await fetchCart();
       return { success: true, message: res.message || "Berhasil ditambahkan ke keranjang!" };

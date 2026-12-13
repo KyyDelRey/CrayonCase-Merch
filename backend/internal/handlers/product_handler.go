@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -8,6 +9,7 @@ import (
 	"ecommerce-backend/internal/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
 )
 
 type ProductHandler struct{}
@@ -16,10 +18,15 @@ func NewProductHandler() *ProductHandler {
 	return &ProductHandler{}
 }
 
+func productsWithReviews() *gorm.DB {
+	stats := database.DB.Model(&models.Review{}).Select("product_id, ROUND(AVG(rating), 1) AS average_rating, COUNT(*) AS review_count").Group("product_id")
+	return database.DB.Model(&models.Product{}).Select("products.*, COALESCE(review_stats.average_rating, 0) AS average_rating, COALESCE(review_stats.review_count, 0) AS review_count").Joins("LEFT JOIN (?) AS review_stats ON review_stats.product_id = products.id", stats)
+}
+
 // GetProducts untuk publik dengan filter pencarian, kategori, flash sale, dan sorting
 func (h *ProductHandler) GetProducts(c *gin.Context) {
 	var products []models.Product
-	query := database.DB.Preload("Category").Where("archived = ?", false)
+	query := productsWithReviews().Preload("Category").Where("archived = ?", false)
 
 	// Filter Kategori
 	if categoryID := c.Query("category_id"); categoryID != "" {
@@ -55,7 +62,7 @@ func (h *ProductHandler) GetProducts(c *gin.Context) {
 	case "popular":
 		query = query.Order("sold_count desc")
 	case "rating":
-		query = query.Order("rating desc")
+		query = query.Order("average_rating desc")
 	default:
 		query = query.Order("id desc")
 	}
@@ -73,7 +80,7 @@ func (h *ProductHandler) GetProductDetail(c *gin.Context) {
 	id := c.Param("id")
 	var product models.Product
 
-	if err := database.DB.Preload("Category").Where("archived = ?", false).First(&product, id).Error; err != nil {
+	if err := productsWithReviews().Preload("Category").Where("archived = ?", false).First(&product, id).Error; err != nil {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Produk tidak ditemukan"})
 		return
 	}
@@ -82,16 +89,46 @@ func (h *ProductHandler) GetProductDetail(c *gin.Context) {
 }
 
 type ProductInput struct {
-	CategoryID    uint     `json:"category_id" binding:"required"`
-	Name          string   `json:"name" binding:"required"`
-	Slug          string   `json:"slug"`
-	Description   string   `json:"description"`
-	Price         float64  `json:"price" binding:"required"`
-	DiscountPrice float64  `json:"discount_price"`
-	Stock         int      `json:"stock"`
-	ImageURL      string   `json:"image_url" binding:"required"`
-	Images        []string `json:"images"`
-	IsFlashSale   bool     `json:"is_flash_sale"`
+	CategoryID    uint      `json:"category_id" binding:"required"`
+	Name          string    `json:"name" binding:"required"`
+	Slug          string    `json:"slug"`
+	Description   string    `json:"description"`
+	Price         float64   `json:"price" binding:"required"`
+	DiscountPrice float64   `json:"discount_price"`
+	Stock         int       `json:"stock"`
+	ImageURL      string    `json:"image_url" binding:"required"`
+	Images        []string  `json:"images"`
+	Sizes         *[]string `json:"sizes"`
+	IsFlashSale   bool      `json:"is_flash_sale"`
+}
+
+func productSizes(input ProductInput, existing *models.Product) ([]string, error) {
+	if input.Sizes == nil {
+		if existing != nil && existing.CategoryID == input.CategoryID {
+			if existing.Sizes == nil {
+				return []string{}, nil
+			}
+			return existing.Sizes, nil
+		}
+		var category models.Category
+		if err := database.DB.First(&category, input.CategoryID).Error; err != nil {
+			return nil, err
+		}
+		return models.DefaultSizes(category), nil
+	}
+	sizes := []string{}
+	seen := map[string]bool{}
+	for _, size := range *input.Sizes {
+		size = strings.ToUpper(strings.TrimSpace(size))
+		if size != "S" && size != "M" && size != "L" && size != "XL" {
+			return nil, fmt.Errorf("Ukuran harus S, M, L, atau XL")
+		}
+		if !seen[size] {
+			sizes = append(sizes, size)
+			seen[size] = true
+		}
+	}
+	return sizes, nil
 }
 
 // AdminCreateProduct menambahkan produk baru oleh admin
@@ -107,6 +144,11 @@ func (h *ProductHandler) AdminCreateProduct(c *gin.Context) {
 		slug = strings.ToLower(strings.ReplaceAll(input.Name, " ", "-"))
 	}
 
+	sizes, err := productSizes(input, nil)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Kategori atau ukuran produk tidak valid"})
+		return
+	}
 	product := models.Product{
 		CategoryID:    input.CategoryID,
 		Name:          input.Name,
@@ -117,6 +159,7 @@ func (h *ProductHandler) AdminCreateProduct(c *gin.Context) {
 		Stock:         input.Stock,
 		ImageURL:      input.ImageURL,
 		Images:        input.Images,
+		Sizes:         sizes,
 		IsFlashSale:   input.IsFlashSale,
 		Rating:        5.0,
 		SoldCount:     0,
@@ -153,6 +196,12 @@ func (h *ProductHandler) AdminUpdateProduct(c *gin.Context) {
 		slug = strings.ToLower(strings.ReplaceAll(input.Name, " ", "-"))
 	}
 
+	sizes, err := productSizes(input, &product)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Kategori atau ukuran produk tidak valid"})
+		return
+	}
+	product.Sizes = sizes
 	product.CategoryID = input.CategoryID
 	product.Name = input.Name
 	product.Slug = slug

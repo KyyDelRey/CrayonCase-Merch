@@ -118,6 +118,7 @@
               >
                 {{ item.product.name }}
               </NuxtLink>
+              <p v-if="item.size" class="font-mono text-xs font-bold mt-1">Size: {{ item.size }}</p>
               <div class="font-mono text-xs text-neutral-600">
                 SKU: CC-{{ String(item.product.id).padStart(3, "0") }} •
                 {{

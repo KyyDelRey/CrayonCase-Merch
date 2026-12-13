@@ -40,6 +40,7 @@
         <div class="p-4 sm:p-8 space-y-4">
           <div
             v-if="errorMessage"
+            role="alert"
             class="bg-[#FDA4AF] text-[#0F172A] border-[3px] border-[var(--border-main)] p-3 text-xs font-bold"
           >
             {{ errorMessage }}
@@ -80,11 +81,18 @@
               </label>
               <input
                 id="reg-phone"
-                v-model="phone"
-                type="text"
+                :value="phone"
+                @input="filterPhone"
+                @blur="validatePhone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                :aria-invalid="!!phoneError"
+                :aria-describedby="phoneError ? 'reg-phone-error' : undefined"
                 placeholder="08xxxxxxxxxx"
                 class="nb-input text-sm font-mono"
               />
+              <p v-if="phoneError" id="reg-phone-error" role="alert" class="mt-2 border-2 border-[var(--border-main)] bg-[#FDA4AF] text-[#0F172A] p-2 font-bold shadow-[2px_2px_0px_var(--shadow-btn)]">{{ phoneError }}</p>
             </div>
 
             <div>
@@ -108,6 +116,7 @@
                 id="reg-password"
                 v-model="password"
                 type="password"
+                minlength="6"
                 required
                 placeholder="Minimum 6 characters"
                 class="nb-input text-sm"
@@ -168,6 +177,7 @@ const { isDark, toggleTheme, initTheme } = useTheme();
 const name = ref("");
 const email = ref("");
 const phone = ref("");
+const { phoneError, filterPhone, validatePhone } = usePhoneInput(phone);
 const address = ref("");
 const password = ref("");
 const confirmPassword = ref("");
@@ -179,6 +189,15 @@ onMounted(() => {
 });
 
 const handleRegister = async () => {
+  if (loading.value) return;
+  name.value = name.value.trim();
+  email.value = email.value.trim();
+  errorMessage.value = '';
+  if (!validatePhone()) return;
+  if (!name.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || Array.from(password.value).length < 6) {
+    errorMessage.value = 'Nama wajib diisi, email harus valid, dan password minimal 6 karakter';
+    return;
+  }
   if (password.value !== confirmPassword.value) {
     errorMessage.value = "Password confirmation does not match";
     return;

@@ -16,9 +16,11 @@ type LazyComponent<T> = DefineComponent<HydrationStrategies, {}, {}, {}, {}, {},
 interface _GlobalComponents {
   AdminSidebar: typeof import("../../components/AdminSidebar.vue")['default']
   CategoryGrid: typeof import("../../components/CategoryGrid.vue")['default']
+  FanReviews: typeof import("../../components/FanReviews.vue")['default']
   FlashSaleSection: typeof import("../../components/FlashSaleSection.vue")['default']
+  OrderReviewAction: typeof import("../../components/OrderReviewAction.vue")['default']
+  OrderReviewModal: typeof import("../../components/OrderReviewModal.vue")['default']
   ProductCard: typeof import("../../components/ProductCard.vue")['default']
-  SlideCarousel: typeof import("../../components/SlideCarousel.vue")['default']
   TheFooter: typeof import("../../components/TheFooter.vue")['default']
   TheHeader: typeof import("../../components/TheHeader.vue")['default']
   TheToast: typeof import("../../components/TheToast.vue")['default']
@@ -48,9 +50,11 @@ interface _GlobalComponents {
   NuxtIsland: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-island")['default']
   LazyAdminSidebar: LazyComponent<typeof import("../../components/AdminSidebar.vue")['default']>
   LazyCategoryGrid: LazyComponent<typeof import("../../components/CategoryGrid.vue")['default']>
+  LazyFanReviews: LazyComponent<typeof import("../../components/FanReviews.vue")['default']>
   LazyFlashSaleSection: LazyComponent<typeof import("../../components/FlashSaleSection.vue")['default']>
+  LazyOrderReviewAction: LazyComponent<typeof import("../../components/OrderReviewAction.vue")['default']>
+  LazyOrderReviewModal: LazyComponent<typeof import("../../components/OrderReviewModal.vue")['default']>
   LazyProductCard: LazyComponent<typeof import("../../components/ProductCard.vue")['default']>
-  LazySlideCarousel: LazyComponent<typeof import("../../components/SlideCarousel.vue")['default']>
   LazyTheFooter: LazyComponent<typeof import("../../components/TheFooter.vue")['default']>
   LazyTheHeader: LazyComponent<typeof import("../../components/TheHeader.vue")['default']>
   LazyTheToast: LazyComponent<typeof import("../../components/TheToast.vue")['default']>

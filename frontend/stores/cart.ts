@@ -8,6 +8,7 @@ export interface CartProduct {
   discount_price: number
   stock: number
   image_url: string
+  sizes?: string[]
   category?: {
     id: number
     name: string
@@ -19,6 +20,7 @@ export interface CartItem {
   user_id: number
   product_id: number
   quantity: number
+  size: string
   product: CartProduct
 }
 
@@ -61,7 +63,7 @@ export const useCartStore = defineStore('cart', () => {
     }
   }
 
-  const addToCart = async (productId: number, quantity: number = 1) => {
+  const addToCart = async (productId: number, quantity: number = 1, size: string = '') => {
     if (!authStore.isAuthenticated) {
       navigateTo('/login')
       return { success: false, message: 'Silakan login terlebih dahulu untuk belanja' }
@@ -71,7 +73,7 @@ export const useCartStore = defineStore('cart', () => {
     try {
       const res: any = await apiFetch('/cart', {
         method: 'POST',
-        body: { product_id: productId, quantity }
+        body: { product_id: productId, quantity, size }
       })
       await fetchCart()
       return { success: true, message: res.message || 'Berhasil ditambahkan ke keranjang!' }

@@ -71,6 +71,19 @@ func AuthMiddleware(secret string) gin.HandlerFunc {
 	}
 }
 
+// Public endpoints may personalize responses when a valid token is supplied.
+// Invalid tokens still fail authentication instead of silently becoming guests.
+func OptionalAuthMiddleware(secret string) gin.HandlerFunc {
+	auth := AuthMiddleware(secret)
+	return func(c *gin.Context) {
+		if c.GetHeader("Authorization") == "" {
+			c.Next()
+			return
+		}
+		auth(c)
+	}
+}
+
 func AdminMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		roleVal, exists := c.Get("userRole")

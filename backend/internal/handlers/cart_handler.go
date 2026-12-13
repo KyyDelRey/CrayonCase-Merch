@@ -1,12 +1,15 @@
 package handlers
 
 import (
+	"errors"
 	"net/http"
 
 	"ecommerce-backend/internal/database"
 	"ecommerce-backend/internal/models"
 
 	"github.com/gin-gonic/gin"
+	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 type CartHandler struct{}
@@ -42,8 +45,9 @@ func (h *CartHandler) GetCart(c *gin.Context) {
 }
 
 type AddToCartInput struct {
-	ProductID uint `json:"product_id" binding:"required"`
-	Quantity  int  `json:"quantity"`
+	ProductID uint   `json:"product_id" binding:"required"`
+	Quantity  int    `json:"quantity"`
+	Size      string `json:"size"`
 }
 
 // AddToCart menambahkan produk ke keranjang
@@ -61,41 +65,48 @@ func (h *CartHandler) AddToCart(c *gin.Context) {
 		qty = 1
 	}
 
-	// Cek apakah produk valid & stok cukup
-	var product models.Product
-	if err := database.DB.Where("archived = ?", false).First(&product, input.ProductID).Error; err != nil {
-		c.JSON(http.StatusNotFound, gin.H{"error": "Produk tidak ditemukan"})
-		return
-	}
-
-	if product.Stock < qty {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "Stok produk tidak mencukupi"})
-		return
-	}
-
-	// Cek apakah produk sudah ada di keranjang user
 	var cartItem models.CartItem
-	err := database.DB.Where("user_id = ? AND product_id = ?", userID, input.ProductID).First(&cartItem).Error
-	if err == nil {
-		// Update kuantitas
-		newQty := cartItem.Quantity + qty
-		if product.Stock < newQty {
-			c.JSON(http.StatusBadRequest, gin.H{"error": "Total kuantitas melebihi stok yang tersedia"})
-			return
+	status := http.StatusInternalServerError
+	err := database.DB.Transaction(func(tx *gorm.DB) error {
+		var product models.Product
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("archived = ?", false).First(&product, input.ProductID).Error; err != nil {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				status = http.StatusNotFound
+				return errors.New("Produk tidak ditemukan")
+			}
+			return err
 		}
-		cartItem.Quantity = newQty
-		database.DB.Save(&cartItem)
-	} else {
-		// Buat item baru
-		cartItem = models.CartItem{
-			UserID:    userID,
-			ProductID: input.ProductID,
-			Quantity:  qty,
+		size, valid := product.CartSize(input.Size)
+		if !valid {
+			status = http.StatusBadRequest
+			return errors.New("Pilih ukuran produk yang tersedia")
 		}
-		if err := database.DB.Create(&cartItem).Error; err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal menambahkan produk ke keranjang"})
-			return
+		var total int64
+		if err := tx.Model(&models.CartItem{}).Where("user_id = ? AND product_id = ?", userID, input.ProductID).Select("COALESCE(SUM(quantity), 0)").Scan(&total).Error; err != nil {
+			return err
 		}
+		if total+int64(qty) > int64(product.Stock) {
+			status = http.StatusBadRequest
+			return errors.New("Total kuantitas melebihi stok yang tersedia")
+		}
+		err := tx.Where("user_id = ? AND product_id = ? AND size = ?", userID, input.ProductID, size).First(&cartItem).Error
+		if err == nil {
+			cartItem.Quantity += qty
+			return tx.Save(&cartItem).Error
+		}
+		if !errors.Is(err, gorm.ErrRecordNotFound) {
+			return err
+		}
+		cartItem = models.CartItem{UserID: userID, ProductID: input.ProductID, Quantity: qty, Size: size}
+		return tx.Create(&cartItem).Error
+	})
+	if err != nil {
+		message := "Gagal menambahkan produk ke keranjang"
+		if status != http.StatusInternalServerError {
+			message = err.Error()
+		}
+		c.JSON(status, gin.H{"error": message})
+		return
 	}
 
 	// Ambil kembali data lengkap dengan relasi produk
@@ -128,7 +139,12 @@ func (h *CartHandler) UpdateQuantity(c *gin.Context) {
 		return
 	}
 
-	if cartItem.Product.Stock < input.Quantity {
+	var otherQuantity int64
+	if err := database.DB.Model(&models.CartItem{}).Where("user_id = ? AND product_id = ? AND id <> ?", userID, cartItem.ProductID, cartItem.ID).Select("COALESCE(SUM(quantity), 0)").Scan(&otherQuantity).Error; err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memeriksa stok"})
+		return
+	}
+	if int64(cartItem.Product.Stock) < int64(input.Quantity)+otherQuantity {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Kuantitas melebihi stok yang tersedia"})
 		return
 	}

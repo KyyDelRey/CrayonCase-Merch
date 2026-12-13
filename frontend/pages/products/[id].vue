@@ -101,7 +101,7 @@
                 {{ product.category?.name || "OFFICIAL MERCH" }}
               </span>
               <span
-                class="font-mono text-xs font-bold bg-[#0F172A] text-[#6C9CE6] px-2.5 py-0.5"
+                class="nb-sticker nb-sku"
               >
                 SKU: CC-{{ String(product.id).padStart(3, "0") }}
               </span>
@@ -114,11 +114,12 @@
             </h1>
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs font-bold">
-              <div class="flex">
+              <div class="flex" :aria-label="`${averageRating.toFixed(1)} out of 5 stars`">
                 <svg
                   v-for="i in 5"
                   :key="i"
-                  class="w-4 h-4 fill-[#6C9CE6] stroke-[#0F172A] stroke-[1.5]"
+                  class="w-4 h-4 stroke-[var(--border-main)] stroke-[1.5]"
+                  :class="i <= Math.round(averageRating) ? 'fill-[#FACC15]' : 'fill-transparent'"
                   viewBox="0 0 20 20"
                 >
                   <path
@@ -126,7 +127,7 @@
                   ></path>
                 </svg>
               </div>
-              <span>({{ (product.sold_count || 1) * 2 }} REVIEWS)</span>
+              <span>{{ averageRating.toFixed(1) }} ({{ totalReviews }} REVIEWS)</span>
               <span>•</span>
               <span>{{ product.sold_count || 0 }} SOLD</span>
             </div>
@@ -150,15 +151,14 @@
                   product.discount_price > 0 &&
                   product.price > product.discount_price
                 "
-                class="font-mono text-base line-through"
-                style="opacity: 0.6;"
+                 class="font-mono text-base line-through text-[#0F172A] bg-white/90 px-1.5"
               >
                 {{ formatRupiah(product.price) }}
               </span>
             </div>
 
             <!-- Size Selector (S / M / L / XL) -->
-            <div class="pt-1">
+            <div v-if="sizeOptions.length > 0" class="pt-1">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs font-bold uppercase" style="color: var(--text-main);"
                   >SELECT SIZE / EDITION</span
@@ -176,8 +176,9 @@
                   :key="size"
                   type="button"
                   @click="selectedSize = size"
+                  :disabled="product.stock <= 0"
                   :class="[
-                    'min-h-11 py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all',
+                    'min-h-11 py-2.5 border-[3px] font-mono text-xs font-bold uppercase transition-all disabled:pointer-events-none disabled:opacity-50',
                     selectedSize === size
                       ? 'bg-[#6C9CE6] text-[#0F172A] shadow-[3px_3px_0px_var(--shadow-btn)]'
                       : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#6C9CE6] hover:text-[#0F172A]',
@@ -249,7 +250,8 @@
               type="button"
                   @click="quantity > 1 ? quantity-- : null"
                   aria-label="Decrease quantity"
-                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold transition-colors"
+                  :disabled="product.stock <= 0 || quantity <= 1"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold transition-colors disabled:pointer-events-none disabled:opacity-50"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   -
@@ -259,6 +261,7 @@
                   type="number"
                   min="1"
                   :max="product.stock"
+                  :disabled="product.stock <= 0"
                   aria-label="Quantity"
                   class="w-16 min-h-11 text-center py-2.5 font-mono text-sm font-bold focus:outline-none"
                   style="color: var(--text-main); background-color: var(--bg-surface);"
@@ -267,7 +270,8 @@
                   type="button"
                   @click="quantity < product.stock ? quantity++ : null"
                   aria-label="Increase quantity"
-                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold transition-colors"
+                  :disabled="product.stock <= 0 || quantity >= product.stock"
+                  class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold transition-colors disabled:pointer-events-none disabled:opacity-50"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
                   +
@@ -277,7 +281,7 @@
               <button
                 type="button"
                 @click="handleAddToCart"
-                :disabled="product.stock <= 0"
+                :disabled="product.stock <= 0 || cartStore.loading || (sizeOptions.length > 0 && !selectedSize)"
                 class="nb-btn-yellow min-h-11 w-full sm:w-auto px-8 py-3 text-xs flex items-center justify-center gap-2"
               >
                 <span>{{ product.stock <= 0 ? "SOLD OUT" : "ADD TO BAG" }}</span>
@@ -345,7 +349,7 @@
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
-            Fan Reviews ({{ (product.sold_count || 1) * 2 }})
+            Fan Reviews ({{ totalReviews }})
           </button>
         </div>
 
@@ -373,7 +377,7 @@
                     CC-{{ String(product.id).padStart(3, "0") }}
                   </td>
                 </tr>
-                <tr class="border-b-2 border-[#0F172A]/20">
+                <tr v-if="sizeOptions.length > 0" class="border-b-2 border-[#0F172A]/20">
                   <td class="py-2 font-bold">SELECTED SIZE</td>
                   <td class="py-2">{{ selectedSize }}</td>
                 </tr>
@@ -389,30 +393,7 @@
             </table>
           </div>
 
-          <div v-else-if="activeTab === 'reviews'" class="space-y-4">
-            <div class="bg-[var(--bg-surface)] text-[var(--text-main)] border-[3px] border-[var(--border-main)] p-3 sm:p-4 space-y-2">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex min-w-0 items-center gap-2.5">
-                  <div
-                    class="w-8 h-8 shrink-0 bg-[#6C9CE6] border-2 border-[#0F172A] text-[#0F172A] flex items-center justify-center font-mono font-bold text-xs"
-                  >
-                    K
-                  </div>
-                  <div>
-                     <strong class="block uppercase">Crayon Case Crew</strong>
-                    <span class="font-mono text-[10px] text-neutral-500"
-                      >CRAYON CASE COMMUNITY</span
-                    >
-                  </div>
-                </div>
-                <span class="nb-sticker bg-[#FDE047]">★ 5.0</span>
-              </div>
-              <p class="text-xs font-medium">
-                Physical releases, wearable artwork, and little collectibles —
-                made for the Crayon Case community.
-              </p>
-            </div>
-          </div>
+          <FanReviews v-show="activeTab === 'reviews'" :key="product.id" :product-id="product.id" @summary="updateReviewSummary" />
         </div>
       </div>
     </div>
@@ -441,12 +422,20 @@ const isWishlisted = computed(() => {
 });
 
 const product = ref<ProductItem | null>(null);
+const averageRating = computed(() => product.value?.average_rating || 0);
+const totalReviews = computed(() => product.value?.review_count || 0);
+const updateReviewSummary = (summary: { average_rating: number; total_reviews: number }) => {
+  if (!product.value) return;
+  product.value.average_rating = summary.average_rating;
+  product.value.review_count = summary.total_reviews;
+};
 useHead(() => ({ title: product.value ? `${product.value.name} // CRAYON CASE` : "CRAYON CASE // OFFICIAL MERCH STORE" }));
 const quantity = ref(1);
 const activeTab = ref("desc");
 const selectedImage = ref("");
-const sizeOptions = ["S", "M", "L", "XL"];
-const selectedSize = ref("L");
+const sizeOptions = computed(() => product.value?.sizes || []);
+const selectedSize = ref("");
+watch(sizeOptions, sizes => { selectedSize.value = sizes[0] || ""; });
 
 const galleryImages = computed(() => {
   if (!product.value) return [];
@@ -472,17 +461,18 @@ const discountPercent = computed(() => {
 });
 
 const handleAddToCart = async () => {
-  if (!product.value) return;
+   if (!product.value || product.value.stock <= 0 || cartStore.loading) return;
   if (!authStore.isAuthenticated) {
     showToast("Sign in dulu buat masukin merch ke bag!", "warning");
     navigateTo("/login");
     return;
   }
 
-  const res = await cartStore.addToCart(product.value.id, quantity.value);
+   const size = sizeOptions.value.length ? selectedSize.value : "";
+   const res = await cartStore.addToCart(product.value.id, quantity.value, size);
   if (res.success) {
     showToast(
-      `${quantity.value}x ${product.value.name} (${selectedSize.value}) masuk ke bag!`,
+      `${quantity.value}x ${product.value.name}${size ? ` (${size})` : ''} masuk ke bag!`,
       "success",
     );
   } else {

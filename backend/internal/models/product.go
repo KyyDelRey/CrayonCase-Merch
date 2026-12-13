@@ -14,9 +14,12 @@ type Product struct {
 	Stock         int       `gorm:"default:0" json:"stock"`
 	ImageURL      string    `gorm:"type:text;not null" json:"image_url"`
 	Images        []string  `gorm:"serializer:json;type:text" json:"images"`
+	Sizes         []string  `gorm:"serializer:json;type:text" json:"sizes"`
 	Archived      bool      `gorm:"default:false;index" json:"-"`
 	SoldCount     int       `gorm:"default:0" json:"sold_count"`
 	Rating        float64   `gorm:"default:5.0" json:"rating"`
+	AverageRating float64   `gorm:"->;-:migration" json:"average_rating"`
+	ReviewCount   int64     `gorm:"->;-:migration" json:"review_count"`
 	IsFlashSale   bool      `gorm:"default:false" json:"is_flash_sale"`
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`

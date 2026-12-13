@@ -37,9 +37,9 @@ func main() {
 
 	// Inisialisasi Handler
 	authHandler := handlers.NewAuthHandler(cfg)
-	slideHandler := handlers.NewSlideHandler()
 	categoryHandler := handlers.NewCategoryHandler()
 	productHandler := handlers.NewProductHandler()
+	reviewHandler := handlers.NewReviewHandler()
 	cartHandler := handlers.NewCartHandler()
 	transactionHandler := handlers.NewTransactionHandler()
 	adminHandler := handlers.NewAdminHandler()
@@ -58,21 +58,21 @@ func main() {
 		api.POST("/auth/register", authHandler.Register)
 		api.POST("/auth/login", authHandler.Login)
 
-		// 2. Banner Slide Publik
-		api.GET("/slides", slideHandler.GetSlides)
-
 		// 3. Kategori Publik
 		api.GET("/categories", categoryHandler.GetCategories)
 
 		// 4. Produk Publik
 		api.GET("/products", productHandler.GetProducts)
 		api.GET("/products/:id", productHandler.GetProductDetail)
+		api.GET("/products/:id/reviews", middleware.OptionalAuthMiddleware(cfg.JWTSecret), reviewHandler.List)
 
 		// 5. Route User Terotentikasi
 		userGroup := api.Group("")
 		userGroup.Use(middleware.AuthMiddleware(cfg.JWTSecret))
 		{
 			userGroup.GET("/auth/me", authHandler.Me)
+			userGroup.POST("/products/:id/reviews", reviewHandler.Create)
+			userGroup.DELETE("/reviews/:id", reviewHandler.Delete)
 
 			// Keranjang Belanja (Cart)
 			userGroup.GET("/cart", cartHandler.GetCart)
@@ -84,6 +84,7 @@ func main() {
 			userGroup.POST("/checkout", transactionHandler.Checkout)
 			userGroup.GET("/orders", transactionHandler.GetUserTransactions)
 			userGroup.GET("/orders/:id", transactionHandler.GetTransactionDetail)
+			userGroup.POST("/orders/:id/cancel", transactionHandler.Cancel)
 		}
 
 		// 6. Route Admin Panel
@@ -100,12 +101,6 @@ func main() {
 
 			// User Admin
 			adminGroup.GET("/users", adminHandler.GetAllUsers)
-
-			// Master Slide
-			adminGroup.GET("/slides", slideHandler.AdminGetSlides)
-			adminGroup.POST("/slides", slideHandler.AdminCreateSlide)
-			adminGroup.PUT("/slides/:id", slideHandler.AdminUpdateSlide)
-			adminGroup.DELETE("/slides/:id", slideHandler.AdminDeleteSlide)
 
 			// Master Kategori
 			adminGroup.GET("/categories", categoryHandler.GetCategories)

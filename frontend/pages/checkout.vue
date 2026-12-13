@@ -64,11 +64,18 @@
               </label>
               <input
                 id="checkout-phone"
-                v-model="customerPhone"
-                type="text"
+                :value="customerPhone"
+                @input="filterPhone"
+                @blur="validatePhone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel"
+                :aria-invalid="!!phoneError"
+                :aria-describedby="phoneError ? 'checkout-phone-error' : undefined"
                 placeholder="e.g. 081234567890"
                 class="nb-input text-xs font-mono"
               />
+              <p v-if="phoneError" id="checkout-phone-error" role="alert" class="mt-2 border-2 border-[var(--border-main)] bg-[#FDA4AF] text-[#0F172A] p-2 font-bold shadow-[2px_2px_0px_var(--shadow-btn)]">{{ phoneError }}</p>
             </div>
             <div class="md:col-span-2">
               <label
@@ -226,6 +233,7 @@
                 </div>
                 <div class="min-w-0">
                   <p class="font-bold truncate">{{ item.product.name }}</p>
+                  <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
                   <p class="font-mono text-[11px] text-[var(--text-muted)]">
                     {{ item.quantity }} x
                     {{
@@ -324,6 +332,7 @@ const SERVICE_FEE = 1000;
 
 const customerName = ref("");
 const customerPhone = ref("");
+const { phoneError, filterPhone, validatePhone } = usePhoneInput(customerPhone);
 const shippingAddress = ref("");
 const notes = ref("");
 const processingOrder = ref(false);
@@ -426,17 +435,10 @@ onMounted(async () => {
 });
 
 const submitOrder = async () => {
+  if (processingOrder.value || !validatePhone()) return;
   if (!customerName.value.trim()) {
     showToast(
       "Please enter the recipient full name",
-      "warning",
-      "Required Field",
-    );
-    return;
-  }
-  if (!customerPhone.value.trim()) {
-    showToast(
-      "Please enter the contact phone number",
       "warning",
       "Required Field",
     );

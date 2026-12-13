@@ -33,6 +33,7 @@ export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
 export { useApi } from '../composables/useApi';
 export { useFormat } from '../composables/useFormat';
 export { useMobileDrawer } from '../composables/useMobileDrawer';
+export { usePhoneInput } from '../composables/usePhoneInput';
 export { useTheme, ThemeMode } from '../composables/useTheme';
 export { useToast, Toast } from '../composables/useToast';
 export { useAuthStore, User } from '../stores/auth';

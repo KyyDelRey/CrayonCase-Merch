@@ -201,6 +201,21 @@ html.dark,
     box-shadow: 2px 2px 0px var(--shadow-btn);
   }
 
+  .nb-sku {
+    background-color: #0F172A;
+    color: #6C9CE6;
+    border-color: #0F172A;
+    box-shadow: 2px 2px 0px #0F172A;
+  }
+
+  html.dark .nb-sku,
+  [data-theme="dark"] .nb-sku {
+    background-color: #F5F3EC;
+    color: #0F172A;
+    border-color: #FFFFFF;
+    box-shadow: 2px 2px 0px #6C9CE6;
+  }
+
   .nb-divider {
     border-color: var(--border-soft);
   }
