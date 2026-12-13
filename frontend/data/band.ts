@@ -25,9 +25,9 @@ export const songs = [
     youtubeUrl: "https://youtu.be/hzYppoAb_CQ",
   },
   {
-    title: "A song for the way home",
+    title: "Crayon Case - Because",
     thumbnail: "/images/band/session-placeholder.svg",
-    tag: "ACOUSTIC SESSION",
+    tag: "Official Music Video",
     youtubeUrl: "https://youtu.be/IMfVJ54bYTU",
   },
   {
