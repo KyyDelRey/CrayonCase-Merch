@@ -64,7 +64,7 @@ export const albums = [
 
 export const tours = [
   { date: "12-12-2026", city: "Jakarta", venue: "Indonesia Arena" },
-  { date: "24-12-2026", city: "Bandung", venue: "The House Convention Halld" },
+  { date: "24-12-2026", city: "Bandung", venue: "The House Convention Hall" },
   {
     date: "10-01-2027",
     city: "Surabaya",
