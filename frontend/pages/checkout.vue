@@ -9,20 +9,20 @@
         class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        BAND HOME
+        {{ t('nav.bandHome') }}
       </NuxtLink>
-      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">{{ t('nav.merchShop') }}</NuxtLink>
       <span>/</span>
       <NuxtLink
         to="/cart"
         class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        BAG
+        {{ t('checkout.bag') }}
       </NuxtLink>
       <span>/</span>
       <span class="bg-[#6C9CE6] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
-        CHECKOUT
+        {{ t('checkout.title') }}
       </span>
     </nav>
 
@@ -34,9 +34,9 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#7DD3FC] text-[#0F172A]">STEP 01</span>
+            <span class="nb-sticker bg-[#7DD3FC] text-[#0F172A]">{{ t('checkout.step1') }}</span>
             <h1 class="font-display text-base sm:text-lg uppercase">
-              Shipping Address &amp; Contact
+              {{ t('checkout.shippingTitle') }}
             </h1>
           </div>
 
@@ -46,13 +46,13 @@
                 for="checkout-name"
                 class="block font-mono font-bold uppercase mb-1.5"
               >
-                Recipient Full Name
+                {{ t('checkout.recipientName') }}
               </label>
               <input
                 id="checkout-name"
                 v-model="customerName"
                 type="text"
-                placeholder="Enter recipient full name"
+                :placeholder="t('checkout.recipientPlaceholder')"
                 class="nb-input text-xs"
               />
             </div>
@@ -61,7 +61,7 @@
                 for="checkout-phone"
                 class="block font-mono font-bold uppercase mb-1.5"
               >
-                Phone / WhatsApp
+                {{ t('checkout.phoneLabel') }}
               </label>
               <input
                 id="checkout-phone"
@@ -73,7 +73,7 @@
                 autocomplete="tel"
                 :aria-invalid="!!phoneError"
                 :aria-describedby="phoneError ? 'checkout-phone-error' : undefined"
-                placeholder="e.g. 081234567890"
+                :placeholder="t('checkout.phonePlaceholder')"
                 class="nb-input text-xs font-mono"
               />
               <p v-if="phoneError" id="checkout-phone-error" role="alert" class="mt-2 border-2 border-[var(--border-main)] bg-[#FDA4AF] text-[#0F172A] p-2 font-bold shadow-[2px_2px_0px_var(--shadow-btn)]">{{ phoneError }}</p>
@@ -83,13 +83,13 @@
                 for="checkout-address"
                 class="block font-mono font-bold uppercase mb-1.5"
               >
-                Full Delivery Address
+                {{ t('checkout.addressLabel') }}
               </label>
               <textarea
                 id="checkout-address"
                 v-model="shippingAddress"
                 rows="2"
-                placeholder="Street, Building, City, Postal Code"
+                :placeholder="t('checkout.addressPlaceholder')"
                 class="nb-input text-xs"
               ></textarea>
             </div>
@@ -98,13 +98,13 @@
                 for="checkout-notes"
                 class="block font-mono font-bold uppercase mb-1.5"
               >
-                Delivery Notes (Optional)
+                {{ t('checkout.notesLabel') }}
               </label>
               <input
                 id="checkout-notes"
                 v-model="notes"
                 type="text"
-                placeholder="e.g. Leave with security guard"
+                :placeholder="t('checkout.notesPlaceholder')"
                 class="nb-input text-xs"
               />
             </div>
@@ -116,9 +116,9 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">STEP 02</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">{{ t('checkout.step2') }}</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
-              Select Shipping Courier
+              {{ t('checkout.courierTitle') }}
             </h2>
           </div>
 
@@ -143,10 +143,10 @@
                 />
                 <div class="min-w-0 break-words">
                   <span class="font-bold text-sm block">{{
-                    c.name
+                    c.label
                   }}</span>
                   <span class="font-mono text-[11px] opacity-80"
-                    >ETA: {{ c.eta }}</span
+                    >{{ t('checkout.eta', { eta: c.eta }) }}</span
                   >
                 </div>
               </div>
@@ -164,9 +164,9 @@
           <div
             class="flex flex-wrap items-center gap-2.5 pb-4 mb-5 border-b-[3px] border-[var(--border-main)]"
           >
-            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">STEP 03</span>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">{{ t('checkout.step3') }}</span>
             <h2 class="font-display text-base sm:text-lg uppercase">
-              Select Payment Method
+              {{ t('checkout.paymentTitle') }}
             </h2>
           </div>
 
@@ -190,7 +190,7 @@
               />
               <div class="min-w-0 break-words">
                 <span class="font-bold text-sm block">{{
-                  p.name
+                  p.label
                 }}</span>
                 <span class="text-[11px] opacity-80 font-medium">{{
                   p.desc
@@ -207,7 +207,7 @@
           <h2
             class="font-display text-sm uppercase pb-3 mb-3 border-b-[3px] border-[var(--border-main)]"
           >
-            Items Manifest ({{ cartStore.totalCount }})
+            {{ t('checkout.itemsManifest', { count: cartStore.totalCount }) }}
           </h2>
           <div
             class="divide-y-2 divide-dashed divide-[var(--border-soft)] text-xs max-h-72 overflow-y-auto pr-1"
@@ -234,7 +234,7 @@
                 </div>
                 <div class="min-w-0">
                   <p class="font-bold truncate">{{ item.product.name }}</p>
-                  <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
+                  <p v-if="item.size" class="font-mono text-xs font-bold">{{ t('common.sizeLabel', { size: item.size }) }}</p>
                   <p class="font-mono text-[11px] text-[var(--text-muted)]">
                     {{ item.quantity }} x
                     {{
@@ -266,7 +266,7 @@
             style="border-color: var(--border-soft);"
           >
             <h2 class="font-display text-base uppercase" style="color: var(--text-main);">
-              PAYMENT SUMMARY
+              {{ t('checkout.paymentSummary') }}
             </h2>
             <span class="nb-sticker bg-[#6C9CE6]" style="color: #0F172A;">IDR</span>
           </div>
@@ -276,15 +276,15 @@
             style="border-color: var(--border-soft); color: var(--text-main);"
           >
             <div class="flex flex-wrap justify-between gap-2">
-              <span style="color: var(--text-muted);">ITEMS SUBTOTAL</span>
+              <span style="color: var(--text-muted);">{{ t('checkout.itemsSubtotal') }}</span>
               <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
             </div>
             <div class="flex flex-wrap justify-between gap-2">
-              <span style="color: var(--text-muted);">SHIPPING COST</span>
+              <span style="color: var(--text-muted);">{{ t('checkout.shippingCost') }}</span>
               <span class="font-bold">{{ formatRupiah(shippingCost) }}</span>
             </div>
             <div class="flex flex-wrap justify-between gap-2">
-              <span style="color: var(--text-muted);">SERVICE FEE</span>
+              <span style="color: var(--text-muted);">{{ t('checkout.serviceFee') }}</span>
               <span class="font-bold">{{ formatRupiah(SERVICE_FEE) }}</span>
             </div>
           </div>
@@ -293,7 +293,7 @@
             class="bg-[#6C9CE6] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
             style="color: #0F172A; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
           >
-            <span class="font-display text-xs uppercase">GRAND TOTAL</span>
+            <span class="font-display text-xs uppercase">{{ t('checkout.grandTotal') }}</span>
             <span class="font-mono text-xl sm:text-2xl break-words font-bold">{{ formatRupiah(grandTotal) }}</span>
           </div>
 
@@ -303,12 +303,12 @@
             :disabled="processingOrder"
             class="nb-btn-yellow w-full py-3.5 text-xs flex items-center justify-center gap-2"
           >
-            <span v-if="processingOrder">PROCESSING ORDER...</span>
-            <span v-else>PLACE ORDER NOW →</span>
+            <span v-if="processingOrder">{{ t('checkout.processingOrder') }}</span>
+            <span v-else>{{ t('checkout.placeOrder') }}</span>
           </button>
 
           <p class="font-mono text-[10px] text-center" style="color: var(--text-muted);">
-            By placing this order, you agree to Crayon Case // Official Merch Store Terms.
+            {{ t('checkout.terms') }}
           </p>
         </div>
       </aside>
@@ -322,12 +322,14 @@ import { useCartStore } from "~/stores/cart";
 import { useFormat } from "~/composables/useFormat";
 import { useApi } from "~/composables/useApi";
 import { useToast } from "~/composables/useToast";
+import { useLocale } from "~/composables/useLocale";
 
 const authStore = useAuthStore();
 const cartStore = useCartStore();
 const { apiFetch } = useApi();
 const { formatRupiah } = useFormat();
 const { showToast } = useToast();
+const { t, translateError } = useLocale();
 
 const SERVICE_FEE = 1000;
 
@@ -338,54 +340,63 @@ const shippingAddress = ref("");
 const notes = ref("");
 const processingOrder = ref(false);
 
-const courierOptions = [
+const selectedCourier = ref("Express Courier (J&T Express)");
+const courierOptions = computed(() => [
   {
     id: 1,
     name: "Express Courier (J&T Express)",
+    label: t("checkout.courier1Name"),
     cost: 15000,
-    eta: "1 - 2 business days",
+    eta: t("checkout.courier1Eta"),
   },
   {
     id: 2,
     name: "Standard Saver (SiCepat Halo)",
+    label: t("checkout.courier2Name"),
     cost: 10000,
-    eta: "3 - 5 business days",
+    eta: t("checkout.courier2Eta"),
   },
   {
     id: 3,
     name: "Cargo & Heavy Freight (JNE Trucking)",
+    label: t("checkout.courier3Name"),
     cost: 25000,
-    eta: "4 - 7 business days",
+    eta: t("checkout.courier3Eta"),
   },
-];
-const selectedCourier = ref(courierOptions[0].name);
+]);
 
-const paymentMethods = [
+const selectedPayment = ref("Bank Transfer / Virtual Account (BCA)");
+const paymentMethods = computed(() => [
   {
     id: 1,
     name: "Bank Transfer / Virtual Account (BCA)",
-    desc: "Instant 24/7 automated payment verification",
+    label: t("checkout.pay1Name"),
+    desc: t("checkout.pay1Desc"),
   },
   {
     id: 2,
     name: "Credit / Debit Card (VISA / MasterCard)",
-    desc: "Secure 3D-secure encrypted checkout",
+    label: t("checkout.pay2Name"),
+    desc: t("checkout.pay2Desc"),
   },
   {
     id: 3,
     name: "E-Wallet / QRIS Instant Pay",
-    desc: "Scan and pay instantly from any mobile banking app",
+    label: t("checkout.pay3Name"),
+    desc: t("checkout.pay3Desc"),
   },
   {
     id: 4,
     name: "Cash on Delivery (COD)",
-    desc: "Pay in cash directly to delivery courier upon arrival",
+    label: t("checkout.pay4Name"),
+    desc: t("checkout.pay4Desc"),
   },
-];
-const selectedPayment = ref(paymentMethods[0].name);
+]);
 
 const shippingCost = computed(() => {
-  const selected = courierOptions.find((c) => c.name === selectedCourier.value);
+  const selected = courierOptions.value.find(
+    (c) => c.name === selectedCourier.value,
+  );
   return selected ? selected.cost : 15000;
 });
 
@@ -408,9 +419,9 @@ watch(
 onMounted(async () => {
   if (!authStore.isAuthenticated) {
     showToast(
-      "Please sign in to proceed with checkout",
+      t("checkout.toast.authMsg"),
       "warning",
-      "Authentication Required",
+      t("checkout.toast.authTitle"),
     );
     navigateTo("/login");
     return;
@@ -420,9 +431,9 @@ onMounted(async () => {
 
   if (cartStore.items.length === 0) {
     showToast(
-      "Your bag is empty. Please add merch first.",
+      t("checkout.toast.bagEmptyMsg"),
       "warning",
-      "Bag Empty",
+      t("checkout.toast.bagEmptyTitle"),
     );
     navigateTo("/cart");
     return;
@@ -439,17 +450,17 @@ const submitOrder = async () => {
   if (processingOrder.value || !validatePhone()) return;
   if (!customerName.value.trim()) {
     showToast(
-      "Please enter the recipient full name",
+      t("checkout.toast.nameRequired"),
       "warning",
-      "Required Field",
+      t("checkout.toast.requiredTitle"),
     );
     return;
   }
   if (!shippingAddress.value.trim()) {
     showToast(
-      "Please enter the full shipping address",
+      t("checkout.toast.addressRequired"),
       "warning",
-      "Required Field",
+      t("checkout.toast.requiredTitle"),
     );
     return;
   }
@@ -476,27 +487,29 @@ const submitOrder = async () => {
         res.data.invoice_code ||
         `INV-${res.data.id}`;
       showToast(
-        `Pesanan berhasil dibuat!\nNomor Invoice: ${invoiceNum}`,
+        t("checkout.toast.successMsg", { invoice: invoiceNum }),
         "success",
-        "Checkout Berhasil",
+        t("checkout.toast.successTitle"),
         6000,
       );
       await cartStore.fetchCart();
       navigateTo("/orders");
     } else {
       showToast(
-        res?.message || "Failed to process order",
+        res?.message
+          ? translateError(res, "checkout.toast.failedMsg")
+          : t("checkout.toast.failedMsg"),
         "error",
-        "Checkout Error",
+        t("checkout.toast.errorTitle"),
       );
     }
   } catch (err: any) {
     console.error("Error creating order", err);
-    const errorMsg =
-      err.data?.error ||
-      err.data?.message ||
-      "Server error while creating order";
-    showToast(errorMsg, "error", "Checkout Failed");
+    const errorMsg = translateError(
+      err?.data?.error || err?.data?.message || err,
+      "checkout.toast.serverError",
+    );
+    showToast(errorMsg, "error", t("checkout.toast.failedTitle"));
   } finally {
     processingOrder.value = false;
   }

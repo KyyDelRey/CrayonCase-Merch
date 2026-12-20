@@ -12,14 +12,13 @@
       >
         <div class="md:col-span-5 min-w-0">
           <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-2"
-            >CRAYON CASE DISPATCH</span
+            >{{ t('footer.dispatch') }}</span
           >
           <h4 class="font-display text-xl sm:text-2xl uppercase tracking-tight">
-            NEVER MISS A CRAYON CASE DROP
+            {{ t('footer.neverMiss') }}
           </h4>
           <p class="text-xs font-bold mt-1">
-            Get notified about Crayon Case live dates, physical releases, and
-            official merch restocks.
+            {{ t('footer.subscribeDesc') }}
           </p>
         </div>
 
@@ -31,7 +30,7 @@
             <input
               v-model="newsletterEmail"
               type="email"
-              placeholder="Enter your email for tour & drop alerts..."
+              :placeholder="t('footer.emailPlaceholder')"
               required
               class="nb-input flex-1"
             />
@@ -39,7 +38,7 @@
               type="submit"
               class="nb-btn-yellow px-6 py-3 text-xs whitespace-nowrap"
             >
-              JOIN THE LIST →
+              {{ t('footer.joinList') }}
             </button>
           </form>
         </div>
@@ -58,8 +57,7 @@
           CRAYON//CASE
         </div>
         <p class="text-neutral-300 leading-relaxed font-medium">
-          Crayon Case Merch Division — Indonesia. Official indie / alternative
-          apparel, physical releases, and art collectibles.
+          {{ t('footer.brandDesc') }}
         </p>
         <div
           class="font-mono text-[11px] bg-[#141C27] border-2 border-[#7DD3FC] p-3 text-[#7DD3FC]"
@@ -73,36 +71,36 @@
         <h4
           class="font-display text-xs uppercase tracking-wider text-[#6C9CE6] mb-4"
         >
-          Merch Catalog
+          {{ t('footer.merchCatalog') }}
         </h4>
         <ul class="space-y-2.5 text-neutral-300 font-medium">
-          <li><NuxtLink to="/shop" class="hover:text-[#6C9CE6] transition-colors">Merch Shop</NuxtLink></li>
+          <li><NuxtLink to="/shop" class="hover:text-[#6C9CE6] transition-colors">{{ t('nav.merchShop') }}</NuxtLink></li>
           <li>
             <NuxtLink
               to="/products"
               class="hover:text-[#6C9CE6] transition-colors"
-              >All Official Merch</NuxtLink
+              >{{ t('footer.allOfficialMerch') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/products?sort=latest"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Latest Drops</NuxtLink
+              >{{ t('footer.latestDrops') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/products?sort=popular"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Fan Favorites</NuxtLink
+              >{{ t('footer.fanFavorites') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/wishlist"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Saved Wishlist</NuxtLink
+              >{{ t('footer.savedWishlist') }}</NuxtLink
             >
           </li>
         </ul>
@@ -113,33 +111,33 @@
         <h4
           class="font-display text-xs uppercase tracking-wider text-[#6C9CE6] mb-4"
         >
-          Fan Account
+          {{ t('footer.fanAccount') }}
         </h4>
         <ul class="space-y-2.5 text-neutral-300 font-medium">
           <li>
             <NuxtLink
               to="/profile"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Crew Profile</NuxtLink
+              >{{ t('footer.crewProfile') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink to="/cart" class="hover:text-[#6C9CE6] transition-colors"
-              >Shopping Bag</NuxtLink
+              >{{ t('footer.shoppingBag') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/checkout"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Checkout</NuxtLink
+              >{{ t('footer.checkout') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/orders"
               class="hover:text-[#6C9CE6] transition-colors"
-              >Order Manifest</NuxtLink
+              >{{ t('footer.orderManifest') }}</NuxtLink
             >
           </li>
         </ul>
@@ -150,29 +148,29 @@
         <h4
           class="font-display text-xs uppercase tracking-wider text-[#7DD3FC] mb-4"
         >
-          Crayon Case
+          {{ t('footer.crayonCase') }}
         </h4>
         <ul class="space-y-2.5 text-neutral-300 font-medium">
-          <li><NuxtLink to="/" class="hover:text-[#7DD3FC]">Band Home</NuxtLink></li>
-          <li><NuxtLink to="/#music" class="hover:text-[#7DD3FC]">Music &amp; Releases</NuxtLink></li>
-          <li><NuxtLink to="/#tour" class="hover:text-[#7DD3FC]">Tour</NuxtLink></li>
+          <li><NuxtLink to="/" class="hover:text-[#7DD3FC]">{{ t('footer.bandHome') }}</NuxtLink></li>
+          <li><NuxtLink to="/#music" class="hover:text-[#7DD3FC]">{{ t('footer.musicReleases') }}</NuxtLink></li>
+          <li><NuxtLink to="/#tour" class="hover:text-[#7DD3FC]">{{ t('footer.tour') }}</NuxtLink></li>
           <li>
             <NuxtLink to="/login" class="hover:text-[#7DD3FC] transition-colors"
-              >Sign In</NuxtLink
+              >{{ t('footer.signIn') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/register"
               class="hover:text-[#7DD3FC] transition-colors"
-              >Join Fan Club</NuxtLink
+              >{{ t('footer.joinFanClub') }}</NuxtLink
             >
           </li>
           <li>
             <NuxtLink
               to="/admin"
               class="text-[#6C9CE6] hover:underline font-bold"
-              >Crayon Case Admin Portal →</NuxtLink
+              >{{ t('footer.adminPortal') }}</NuxtLink
             >
           </li>
         </ul>
@@ -186,20 +184,20 @@
       >
         <p class="text-neutral-400">
           © 2026 <strong class="text-[#6C9CE6]">CRAYON CASE</strong>.
-          ALL RIGHTS RESERVED.
+          {{ t('footer.rights') }}
         </p>
         <div class="flex flex-wrap items-center justify-center gap-2">
           <span class="bg-[#6C9CE6] text-[#0F172A] px-2 py-0.5 font-bold"
-            >APPAREL</span
+            >{{ t('footer.tagApparel') }}</span
           >
           <span class="bg-[#6C9CE6] text-[#0F172A] px-2 py-0.5 font-bold"
-            >PHYSICAL</span
+            >{{ t('footer.tagPhysical') }}</span
           >
           <span class="bg-[#7DD3FC] text-[#0F172A] px-2 py-0.5 font-bold"
-            >ART</span
+            >{{ t('footer.tagArt') }}</span
           >
           <span class="bg-[#FDA4AF] text-[#0F172A] px-2 py-0.5 font-bold"
-            >MUSIC</span
+            >{{ t('footer.tagMusic') }}</span
           >
         </div>
       </div>
@@ -211,11 +209,12 @@
 import { useToast } from "~/composables/useToast";
 
 const { showToast } = useToast();
+const { t } = useLocale();
 const newsletterEmail = ref("");
 
 const handleSubscribe = () => {
   if (newsletterEmail.value) {
-    showToast("Subscribed to Crayon Case // Official Drop Alerts!", "success");
+    showToast(t("footer.toastSubscribed"), "success");
     newsletterEmail.value = "";
   }
 };

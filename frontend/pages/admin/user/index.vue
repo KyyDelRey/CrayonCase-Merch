@@ -7,29 +7,29 @@
           v-model="searchQuery"
           @input="fetchUsers"
           type="text"
-          placeholder="Search crew & fans by name or email..."
+          :placeholder="t('admin.user.searchPlaceholder')"
           class="nb-input py-2 text-xs"
         />
       </div>
 
       <div class="font-mono font-bold text-[var(--text-muted)]">
-        TOTAL USERS: <strong class="text-[var(--text-main)]">{{ users.length }}</strong>
+        {{ t('admin.user.totalUsers') }}: <strong class="text-[var(--text-main)]">{{ users.length }}</strong>
       </div>
     </div>
 
     <!-- Users Table -->
     <div class="nb-card overflow-hidden">
-      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Users table, scroll horizontally">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" :aria-label="t('admin.user.tableAria')">
         <table class="w-full min-w-[800px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
-              <th class="p-4">ID</th>
-              <th class="p-4">Name</th>
-              <th class="p-4">Email</th>
-              <th class="p-4">Phone</th>
-              <th class="p-4">Address</th>
-              <th class="p-4">Role</th>
-              <th class="p-4">Joined</th>
+              <th class="p-4">{{ t('admin.user.colId') }}</th>
+              <th class="p-4">{{ t('admin.user.colName') }}</th>
+              <th class="p-4">{{ t('admin.user.colEmail') }}</th>
+              <th class="p-4">{{ t('admin.user.colPhone') }}</th>
+              <th class="p-4">{{ t('admin.user.colAddress') }}</th>
+              <th class="p-4">{{ t('admin.user.colRole') }}</th>
+              <th class="p-4">{{ t('admin.user.colJoined') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y-2 divide-[var(--border-main)]/20">
@@ -53,7 +53,7 @@
                   class="nb-sticker"
                   :class="u.role === 'admin' ? 'bg-[#6C9CE6] text-[#0F172A]' : 'bg-[#7DD3FC] text-[#0F172A]'"
                 >
-                  {{ u.role }}
+                  {{ u.role === 'admin' ? t('admin.user.roleAdmin') : t('admin.user.roleUser') }}
                 </span>
               </td>
               <td class="p-4 font-mono text-[11px] text-[var(--text-muted)] whitespace-nowrap">
@@ -63,7 +63,7 @@
 
             <tr v-if="users.length === 0">
               <td colspan="7" class="p-12 text-center font-mono text-[var(--text-muted)]">
-                No users found.
+                {{ t('admin.user.noUsers') }}
               </td>
             </tr>
           </tbody>
@@ -82,6 +82,7 @@ definePageMeta({ layout: "admin" });
 const authStore = useAuthStore();
 const { apiFetch } = useApi();
 const { formatDate } = useFormat();
+const { t } = useLocale();
 
 const users = ref<any[]>([]);
 const searchQuery = ref("");

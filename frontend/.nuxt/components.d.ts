@@ -18,6 +18,7 @@ export const AdminSidebar: typeof import("../components/AdminSidebar.vue")['defa
 export const CategoryGrid: typeof import("../components/CategoryGrid.vue")['default']
 export const FanReviews: typeof import("../components/FanReviews.vue")['default']
 export const FlashSaleSection: typeof import("../components/FlashSaleSection.vue")['default']
+export const LanguageToggle: typeof import("../components/LanguageToggle.vue")['default']
 export const OrderReviewAction: typeof import("../components/OrderReviewAction.vue")['default']
 export const OrderReviewModal: typeof import("../components/OrderReviewModal.vue")['default']
 export const ProductCard: typeof import("../components/ProductCard.vue")['default']
@@ -52,6 +53,7 @@ export const LazyAdminSidebar: LazyComponent<typeof import("../components/AdminS
 export const LazyCategoryGrid: LazyComponent<typeof import("../components/CategoryGrid.vue")['default']>
 export const LazyFanReviews: LazyComponent<typeof import("../components/FanReviews.vue")['default']>
 export const LazyFlashSaleSection: LazyComponent<typeof import("../components/FlashSaleSection.vue")['default']>
+export const LazyLanguageToggle: LazyComponent<typeof import("../components/LanguageToggle.vue")['default']>
 export const LazyOrderReviewAction: LazyComponent<typeof import("../components/OrderReviewAction.vue")['default']>
 export const LazyOrderReviewModal: LazyComponent<typeof import("../components/OrderReviewModal.vue")['default']>
 export const LazyProductCard: LazyComponent<typeof import("../components/ProductCard.vue")['default']>

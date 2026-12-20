@@ -4,36 +4,36 @@
       <!-- Section Header with Countdown Timer -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-5 mb-5 border-b-[3px] border-[var(--border-main)] gap-4">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] -rotate-2">FLASH DROP</span>
+          <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] -rotate-2">{{ t('flashSale.badge') }}</span>
           <h2 class="font-display text-lg sm:text-xl text-[var(--text-main)] tracking-tight uppercase">
-            Limited Time Deals
+            {{ t('flashSale.title') }}
           </h2>
         </div>
 
         <!-- Countdown Timer -->
         <div class="flex items-center gap-2">
           <span class="font-mono text-xs text-[var(--text-main)] font-bold mr-1 hidden sm:inline uppercase">
-            Ends in:
+            {{ t('flashSale.endsIn') }}
           </span>
           <div class="flex items-center gap-1.5 font-mono text-xs font-bold">
             <div class="bg-[var(--text-main)] text-[var(--bg-canvas)] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
               <span class="block leading-none text-sm">{{ days }}</span>
-              <span class="block text-[9px] uppercase">D</span>
+              <span class="block text-[9px] uppercase">{{ t('flashSale.days') }}</span>
             </div>
             <span class="font-bold text-[var(--text-main)]">:</span>
             <div class="bg-[var(--text-main)] text-[var(--bg-canvas)] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
               <span class="block leading-none text-sm">{{ hours }}</span>
-              <span class="block text-[9px] uppercase">H</span>
+              <span class="block text-[9px] uppercase">{{ t('flashSale.hours') }}</span>
             </div>
             <span class="font-bold text-[var(--text-main)]">:</span>
             <div class="bg-[var(--text-main)] text-[var(--bg-canvas)] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
               <span class="block leading-none text-sm">{{ minutes }}</span>
-              <span class="block text-[9px] uppercase">M</span>
+              <span class="block text-[9px] uppercase">{{ t('flashSale.minutes') }}</span>
             </div>
             <span class="font-bold text-[var(--text-main)]">:</span>
             <div class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] px-2.5 py-1 text-center min-w-[38px]">
               <span class="block leading-none text-sm">{{ seconds }}</span>
-              <span class="block text-[9px] uppercase">S</span>
+              <span class="block text-[9px] uppercase">{{ t('flashSale.seconds') }}</span>
             </div>
           </div>
         </div>
@@ -57,6 +57,8 @@ import type { ProductItem } from "./ProductCard.vue";
 defineProps<{
   products: ProductItem[];
 }>();
+
+const { t } = useLocale();
 
 const days = ref("02");
 const hours = ref("14");

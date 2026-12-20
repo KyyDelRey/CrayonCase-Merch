@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"net/http"
+	"time"
 
 	"ecommerce-backend/internal/database"
 	"ecommerce-backend/internal/models"
@@ -35,6 +36,47 @@ func (h *AdminHandler) GetDashboardStats(c *gin.Context) {
 	var recentTransactions []models.Transaction
 	database.DB.Preload("User").Order("id desc").Limit(5).Find(&recentTransactions)
 
+	// Hitung Revenue Trend 7 minggu terakhir (W1-NOW) vs 7 minggu sebelumnya dari transaksi 'completed'
+	type TrendPoint struct {
+		Label    string  `json:"label"`
+		Current  float64 `json:"current"`
+		Previous float64 `json:"previous"`
+	}
+
+	now := time.Now()
+	todayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
+	// Bucket 6 (NOW) mencakup 7 hari terakhir termasuk hari ini: [todayStart - 6d, todayStart + 24h)
+	currentStart := todayStart.AddDate(0, 0, -48) // 7 * 7 - 1 = 48 hari sebelum hari ini
+	previousStart := currentStart.AddDate(0, 0, -49)
+
+	var completedOrders []models.Transaction
+	database.DB.Model(&models.Transaction{}).
+		Select("created_at, grand_total").
+		Where("status = ? AND created_at >= ?", "completed", previousStart).
+		Find(&completedOrders)
+
+	labels := []string{"W1", "W2", "W3", "W4", "W5", "W6", "NOW"}
+	trend := make([]TrendPoint, 7)
+	for i, lbl := range labels {
+		trend[i] = TrendPoint{Label: lbl}
+	}
+
+	for _, ord := range completedOrders {
+		if !ord.CreatedAt.Before(currentStart) {
+			days := int(ord.CreatedAt.Sub(currentStart).Hours() / 24)
+			idx := days / 7
+			if idx >= 0 && idx < 7 {
+				trend[idx].Current += ord.GrandTotal
+			}
+		} else if !ord.CreatedAt.Before(previousStart) {
+			days := int(ord.CreatedAt.Sub(previousStart).Hours() / 24)
+			idx := days / 7
+			if idx >= 0 && idx < 7 {
+				trend[idx].Previous += ord.GrandTotal
+			}
+		}
+	}
+
 	c.JSON(http.StatusOK, gin.H{
 		"stats": gin.H{
 			"total_users":        totalUsers,
@@ -43,6 +85,7 @@ func (h *AdminHandler) GetDashboardStats(c *gin.Context) {
 			"total_revenue":      totalRevenue,
 		},
 		"recent_transactions": recentTransactions,
+		"revenue_trend":       trend,
 	})
 }
 

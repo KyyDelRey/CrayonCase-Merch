@@ -11,6 +11,7 @@ export interface User {
 
 export const useAuthStore = defineStore('auth', () => {
   const { apiFetch } = useApi()
+  const { t, translateError } = useLocale()
   const tokenCookie = useCookie<string | null>('crayon_case_token', {
     maxAge: 60 * 60 * 24 * 7, // 7 hari
     sameSite: 'lax'
@@ -42,10 +43,15 @@ export const useAuthStore = defineStore('auth', () => {
         body: credentials
       })
       setAuth(res.token, res.user)
-      return { success: true, message: res.message, user: res.user }
+      return { success: true, message: t('auth.loginSuccess'), user: res.user }
     } catch (err: any) {
-      const msg = err.data?.error || 'Gagal login. Silakan periksa kembali email dan kata sandi Anda.'
-      return { success: false, message: msg }
+      const msg = translateError(err, 'auth.loginFailed')
+      return {
+        success: false,
+        message: msg,
+        errorSource: err,
+        errorFallbackKey: 'auth.loginFailed'
+      }
     } finally {
       loading.value = false
     }
@@ -59,10 +65,15 @@ export const useAuthStore = defineStore('auth', () => {
         body: data
       })
       setAuth(res.token, res.user)
-      return { success: true, message: res.message, user: res.user }
+      return { success: true, message: t('auth.registerSuccess'), user: res.user }
     } catch (err: any) {
-      const msg = err.data?.error || 'Gagal mendaftar. Silakan coba kembali.'
-      return { success: false, message: msg }
+      const msg = translateError(err, 'auth.registerFailed')
+      return {
+        success: false,
+        message: msg,
+        errorSource: err,
+        errorFallbackKey: 'auth.registerFailed'
+      }
     } finally {
       loading.value = false
     }

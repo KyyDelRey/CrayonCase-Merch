@@ -9,8 +9,8 @@
         <!-- Card Accent Banner -->
         <div class="bg-[#6C9CE6] text-[#0F172A] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">CRAYON CASE PASS</span>
-            <h1 class="font-display text-2xl uppercase tracking-tight">SIGN IN</h1>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">{{ t('auth.loginTitle') }}</span>
+            <h1 class="font-display text-2xl uppercase tracking-tight">{{ t('auth.signIn') }}</h1>
           </div>
           <span class="font-mono text-xs font-bold bg-[#0F172A] text-[#6C9CE6] px-2.5 py-1">
             2026
@@ -28,28 +28,28 @@
           <form @submit.prevent="handleLogin" class="space-y-4 text-xs">
             <div>
               <label for="login-email" class="block font-mono font-bold uppercase mb-1.5">
-                Email Address
+                {{ t('auth.emailAddress') }}
               </label>
               <input
                 id="login-email"
                 v-model="email"
                 type="email"
                 required
-                placeholder="admin@crayoncase.id or demo@crayoncase.id"
+                :placeholder="t('auth.emailPlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
 
             <div>
               <label for="login-password" class="block font-mono font-bold uppercase mb-1.5">
-                Password
+                {{ t('auth.password') }}
               </label>
               <input
                 id="login-password"
                 v-model="password"
                 type="password"
                 required
-                placeholder="Enter password (default: password123)"
+                :placeholder="t('auth.passwordPlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
@@ -59,15 +59,15 @@
               :disabled="loading"
               class="nb-btn-yellow w-full py-3.5 text-xs mt-2"
             >
-              <span v-if="loading">SIGNING IN...</span>
-              <span v-else>SIGN IN TO CRAYON//CASE →</span>
+              <span v-if="loading">{{ t('auth.signingIn') }}</span>
+              <span v-else>{{ t('auth.signInBtn') }}</span>
             </button>
           </form>
 
           <!-- Quick Demo Accounts -->
           <div class="bg-[var(--bg-muted)] border-[3px] border-[var(--border-main)] p-4 space-y-2.5 text-xs">
             <p class="font-mono font-bold uppercase text-[11px]">
-              ⚡ Quick Test Accounts:
+              {{ t('auth.quickAccounts') }}
             </p>
             <div class="flex flex-col min-[360px]:flex-row gap-2">
               <button
@@ -75,22 +75,22 @@
                 @click="fillAdmin"
                 class="nb-btn-cyan flex-1 py-2 text-[11px]"
               >
-                DEMO ADMIN
+                {{ t('auth.demoAdmin') }}
               </button>
               <button
                 type="button"
                 @click="fillUser"
                 class="nb-btn-white flex-1 py-2 text-[11px]"
               >
-                DEMO CREW
+                {{ t('auth.demoCrew') }}
               </button>
             </div>
           </div>
 
           <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 text-center text-xs font-medium">
-            New to Crayon Case Merch?
+            {{ t('auth.newHere') }}
             <NuxtLink to="/register" class="font-bold underline hover:text-[#6C9CE6] ml-1">
-              CREATE AN ACCOUNT →
+              {{ t('auth.createAccountLink') }}
             </NuxtLink>
           </div>
         </div>
@@ -99,7 +99,7 @@
 
     <!-- Mini Footer -->
     <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] px-4 py-4 text-center font-mono text-[11px]">
-      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. ALL RIGHTS RESERVED.
+      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. {{ t('auth.rights') }}
     </footer>
   </div>
 </template>
@@ -113,11 +113,17 @@ definePageMeta({
 
 const authStore = useAuthStore();
 const { initTheme } = useTheme();
+const { t, translateError } = useLocale();
 
 const email = ref("");
 const password = ref("");
 const loading = ref(false);
-const errorMessage = ref("");
+const errorSource = ref<unknown>(null);
+const errorFallbackKey = ref("auth.loginFailed");
+const hasError = ref(false);
+const errorMessage = computed(() =>
+  hasError.value ? translateError(errorSource.value, errorFallbackKey.value) : "",
+);
 
 onMounted(() => {
   initTheme();
@@ -135,7 +141,8 @@ const fillUser = () => {
 
 const handleLogin = async () => {
   loading.value = true;
-  errorMessage.value = "";
+  errorSource.value = null;
+  hasError.value = false;
 
   const res = await authStore.login({
     email: email.value,
@@ -151,7 +158,9 @@ const handleLogin = async () => {
       navigateTo("/");
     }
   } else {
-    errorMessage.value = res.message;
+    errorSource.value = res.errorSource;
+    errorFallbackKey.value = res.errorFallbackKey || "auth.loginFailed";
+    hasError.value = true;
   }
 };
 </script>

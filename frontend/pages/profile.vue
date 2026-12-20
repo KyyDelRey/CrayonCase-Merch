@@ -1,13 +1,13 @@
 <template>
   <div class="bg-halftone py-12 px-4 flex items-center justify-center">
     <div v-if="!authStore.isAuthenticated" class="nb-card p-5 sm:p-10 max-w-md w-full text-center space-y-4">
-      <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">AUTH REQUIRED</span>
-      <h1 class="font-display text-2xl uppercase">Sign In Required</h1>
+      <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">{{ t('common.authRequired') }}</span>
+      <h1 class="font-display text-2xl uppercase">{{ t('auth.profile.title') }}</h1>
       <p class="text-xs text-[var(--text-muted)]">
-        Please sign in to view your Crayon Case Crew profile.
+        {{ t('auth.profile.desc') }}
       </p>
       <NuxtLink to="/login" class="nb-btn-yellow inline-block px-8 py-3 text-xs">
-        SIGN IN →
+        {{ t('auth.heroSignIn') }}
       </NuxtLink>
     </div>
 
@@ -20,7 +20,7 @@
           </div>
           <div class="min-w-0 [overflow-wrap:anywhere]">
             <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">
-              {{ authStore.isAdmin ? "CRAYON CASE STAFF" : "CRAYON CASE CREW" }}
+              {{ authStore.isAdmin ? t('auth.profile.staff') : t('auth.profile.crew') }}
             </span>
             <h1 class="font-display text-xl uppercase leading-tight">
               {{ authStore.user?.name }}
@@ -36,15 +36,15 @@
       <div class="p-4 sm:p-6 space-y-4 text-xs [overflow-wrap:anywhere]">
         <div class="grid grid-cols-1 gap-3 font-mono">
           <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
-            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">EMAIL ADDRESS</span>
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">{{ t('auth.profile.email') }}</span>
             <span class="font-bold text-sm">{{ authStore.user?.email }}</span>
           </div>
           <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
-            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">PHONE / WHATSAPP</span>
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">{{ t('auth.profile.phone') }}</span>
             <span class="font-bold text-sm">{{ authStore.user?.phone || "-" }}</span>
           </div>
           <div class="bg-[var(--bg-muted)] border-2 border-[var(--border-main)] p-3">
-            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">DEFAULT SHIPPING ADDRESS</span>
+            <span class="text-[10px] font-bold uppercase text-[var(--text-muted)] block">{{ t('auth.profile.address') }}</span>
             <span class="font-bold text-sm">{{ authStore.user?.address || "-" }}</span>
           </div>
         </div>
@@ -52,19 +52,19 @@
         <!-- Quick Navigation -->
         <div class="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
           <NuxtLink to="/orders" class="nb-btn-yellow py-2.5 text-center text-xs">
-            MY ORDERS
+            {{ t('auth.profile.myOrders') }}
           </NuxtLink>
           <NuxtLink to="/wishlist" class="nb-btn-cyan py-2.5 text-center text-xs">
-            WISHLIST ({{ wishlistStore.totalCount }})
+            {{ t('auth.profile.wishlistCount', { count: wishlistStore.totalCount }) }}
           </NuxtLink>
           <NuxtLink to="/cart" class="nb-btn-white py-2.5 text-center text-xs min-[360px]:col-span-2 sm:col-span-1">
-            BAG ({{ cartStore.totalCount }})
+            {{ t('auth.profile.bagCount', { count: cartStore.totalCount }) }}
           </NuxtLink>
         </div>
 
         <div v-if="authStore.isAdmin" class="pt-2">
           <NuxtLink to="/admin" class="nb-btn-pink w-full py-2.5 text-center block text-xs">
-            OPEN CRAYON CASE ADMIN PORTAL →
+            {{ t('auth.profile.openAdmin') }}
           </NuxtLink>
         </div>
 
@@ -74,7 +74,7 @@
             @click="handleLogout"
             class="nb-btn-white px-5 py-2 text-xs hover:!bg-[#FDA4AF] hover:!text-[#0F172A]"
           >
-            SIGN OUT
+            {{ t('auth.profile.signOut') }}
           </button>
         </div>
       </div>
@@ -86,10 +86,12 @@
 import { useAuthStore } from "~/stores/auth";
 import { useCartStore } from "~/stores/cart";
 import { useWishlistStore } from "~/stores/wishlist";
+import { useLocale } from "~/composables/useLocale";
 
 const authStore = useAuthStore();
 const cartStore = useCartStore();
 const wishlistStore = useWishlistStore();
+const { t } = useLocale();
 
 onMounted(async () => {
   if (authStore.token) {

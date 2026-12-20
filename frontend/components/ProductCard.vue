@@ -10,7 +10,7 @@
         class="nb-sticker bg-[#FDA4AF] -rotate-2"
         style="color: #0F172A;"
       >
-        SOLD OUT
+        {{ t('common.soldOut') }}
       </span>
       <span
         v-else-if="discountPercent > 0"
@@ -20,7 +20,7 @@
         -{{ discountPercent }}%
       </span>
       <span v-else class="nb-sticker bg-[#FDE047] -rotate-1" style="color: #0F172A;">
-        LIMITED DROP
+        {{ t('common.limitedDrop') }}
       </span>
 
       <!-- Wishlist Button -->
@@ -30,8 +30,8 @@
         class="w-11 h-11 md:w-8 md:h-8 shrink-0 flex items-center justify-center border-2 shadow-[2px_2px_0px_var(--shadow-btn)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
         :class="isWishlisted ? 'bg-[#6C9CE6]' : ''"
         :style="isWishlisted ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);'"
-        :title="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
-        :aria-label="isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'"
+        :title="isWishlisted ? t('wishlist.removeFromWishlist') : t('wishlist.addToWishlist')"
+        :aria-label="isWishlisted ? t('wishlist.removeFromWishlist') : t('wishlist.addToWishlist')"
       >
         <svg
           class="w-4 h-4"
@@ -72,7 +72,7 @@
         class="absolute bottom-1 left-1 sm:bottom-2 sm:left-2 max-w-[calc(100%-0.5rem)] bg-[#FDA4AF] border-2 font-mono text-[9px] sm:text-[10px] font-bold px-1 sm:px-2 py-0.5 uppercase"
         style="color: #0F172A; border-color: var(--border-main);"
       >
-        LOW STOCK: {{ product.stock }}
+        {{ t('common.lowStock', { count: product.stock }) }}
       </span>
     </div>
 
@@ -83,7 +83,7 @@
           class="inline-block max-w-full break-words bg-[#7DD3FC] border-2 font-mono text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 mb-1.5"
           style="color: #0F172A; border-color: var(--border-main);"
         >
-          {{ product.category?.name || "MERCH" }}
+          {{ product.category?.name || t('common.merch') }}
         </div>
         <h3
           class="text-xs sm:text-sm font-bold line-clamp-2 break-words leading-snug group-hover:underline decoration-2 underline-offset-2"
@@ -100,7 +100,7 @@
           style="color: var(--text-muted);"
         >
           <span>SKU: CC-{{ String(product.id).padStart(3, "0") }}</span>
-          <span>{{ product.sold_count || 0 }} SOLD</span>
+          <span>{{ t('common.soldCount', { count: product.sold_count || 0 }) }}</span>
         </div>
 
         <!-- Prices -->
@@ -129,7 +129,7 @@
           :class="isOutOfStock ? 'cursor-not-allowed' : 'nb-btn-yellow hover:bg-[#6C9CE6]'"
           :style="isOutOfStock ? 'background-color: var(--bg-muted); color: var(--text-muted); border-color: var(--border-main); font-weight: 700; text-transform: uppercase;' : ''"
         >
-          <span>{{ isOutOfStock ? "SOLD OUT" : product.sizes?.length ? "SELECT SIZE" : "+ BAG" }}</span>
+          <span>{{ isOutOfStock ? t('common.soldOut') : product.sizes?.length ? t('common.selectSize') : t('common.addToBag') }}</span>
         </button>
       </div>
     </div>
@@ -175,6 +175,7 @@ const cartStore = useCartStore();
 const authStore = useAuthStore();
 const wishlistStore = useWishlistStore();
 const { showToast } = useToast();
+const { t } = useLocale();
 
 const isWishlisted = computed(() => {
   return wishlistStore.isInWishlist(props.product.id);
@@ -206,16 +207,16 @@ const quickAddToCart = async () => {
   }
 
   if (!authStore.isAuthenticated) {
-    showToast("Sign in dulu buat masukin merch ke bag!", "warning");
+    showToast(t("product.toast.signInFirst"), "warning");
     navigateTo("/login");
     return;
   }
 
   const res = await cartStore.addToCart(props.product.id, 1);
   if (res.success) {
-    showToast(`${props.product.name} masuk ke bag!`, "success");
+    showToast(t("product.toast.addedSimple", { name: props.product.name }), "success");
   } else {
-    showToast(res.message || "Gagal menambahkan merch ke bag", "error");
+    showToast(res.message || t("product.toast.addFailed"), "error");
   }
 };
 

@@ -1,4 +1,6 @@
 export const useFormat = () => {
+  const { dateLocale } = useLocale();
+
   const formatRupiah = (amount: number | null | undefined): string => {
     if (amount === null || amount === undefined || isNaN(amount)) return 'Rp 0'
     return new Intl.NumberFormat('id-ID', {
@@ -12,7 +14,7 @@ export const useFormat = () => {
   const formatDate = (dateString: string | undefined): string => {
     if (!dateString) return '-'
     const date = new Date(dateString)
-    return new Intl.DateTimeFormat('id-ID', {
+    return new Intl.DateTimeFormat(dateLocale.value, {
       day: 'numeric',
       month: 'short',
       year: 'numeric',

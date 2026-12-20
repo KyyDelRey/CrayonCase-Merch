@@ -13,7 +13,7 @@
       ref="drawerPanelRef"
       :role="isDesktop ? undefined : 'dialog'"
       :aria-modal="mobileDrawerOpen ? true : undefined"
-      aria-label="Admin navigation"
+      :aria-label="t('admin.adminNavAria')"
       :inert="!mobileDrawerOpen && !isDesktop"
       tabindex="-1"
       :class="[
@@ -29,14 +29,14 @@
               CRAYON//ADMIN
             </span>
             <span class="font-mono text-[10px] font-bold uppercase tracking-wider block mt-1">
-              CRAYON CASE PORTAL
+              {{ t('admin.portalBrand') }}
             </span>
           </NuxtLink>
           <button
             type="button"
             @click="mobileDrawerOpen = false"
             class="lg:hidden w-11 h-11 shrink-0 bg-[#6C9CE6] border-2 border-[#0F172A] font-bold text-xs flex items-center justify-center"
-            aria-label="Close sidebar"
+            :aria-label="t('admin.closeSidebar')"
           >
             ✕
           </button>
@@ -47,7 +47,7 @@
           <!-- Group 1: ANALYTICS -->
           <div>
             <div class="px-2 pb-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-              ANALYTICS
+              {{ t('admin.analytics') }}
             </div>
             <NuxtLink
               to="/admin"
@@ -59,7 +59,7 @@
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
-              <span>Overview</span>
+              <span>{{ t('admin.overview') }}</span>
               <span class="font-mono text-[10px]">01</span>
             </NuxtLink>
           </div>
@@ -67,7 +67,7 @@
           <!-- Group 2: STORE MANAGEMENT -->
           <div class="space-y-1.5">
             <div class="px-2 pb-1 font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-              STORE MANAGEMENT
+              {{ t('admin.storeManagement') }}
             </div>
 
             <NuxtLink
@@ -80,7 +80,7 @@
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
-              <span>Orders</span>
+              <span>{{ t('admin.navOrders') }}</span>
               <span
                 v-if="pendingCount > 0"
                 class="font-mono text-[10px] font-bold bg-[#FDA4AF] text-[#0F172A] border border-[#0F172A] px-1.5 py-0.5 leading-none"
@@ -99,7 +99,7 @@
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
-              <span>Merch Catalog</span>
+              <span>{{ t('admin.merchCatalog') }}</span>
               <span class="font-mono text-[10px]">SKU</span>
             </NuxtLink>
 
@@ -113,7 +113,7 @@
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
-              <span>Categories</span>
+              <span>{{ t('admin.categories') }}</span>
               <span class="font-mono text-[10px]">TAG</span>
             </NuxtLink>
 
@@ -127,7 +127,7 @@
                   : 'border-transparent hover:border-[var(--border-main)] hover:bg-[var(--bg-muted)]'
               ]"
             >
-              <span>Crew &amp; Fans</span>
+              <span>{{ t('admin.crewFans') }}</span>
               <span class="font-mono text-[10px]">USR</span>
             </NuxtLink>
 
@@ -138,33 +138,30 @@
       <!-- Footer Sidebar -->
       <div class="p-3.5 shrink-0 border-t-[3px] border-[var(--border-main)] bg-[var(--bg-muted)] space-y-2.5 text-xs">
         <div class="bg-[var(--bg-surface)] border-2 border-[var(--border-main)] p-2.5">
-          <span class="font-mono text-[10px] font-bold uppercase text-[var(--text-muted)] block">LOGGED IN AS</span>
+          <span class="font-mono text-[10px] font-bold uppercase text-[var(--text-muted)] block">{{ t('admin.loggedInAs') }}</span>
           <span class="font-mono text-[11px] font-bold truncate block">
             {{ authStore.user?.email || "admin@crayoncase.id" }}
           </span>
         </div>
 
-        <button
-          type="button"
-          @click="toggleTheme"
-          class="nb-btn-white w-full py-2 font-mono text-[11px]"
-        >
-          {{ isDark ? "☀ LIGHT MODE" : "☾ DARK MODE" }}
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <ThemeToggle class="w-full" />
+          <LanguageToggle class="w-full" />
+        </div>
 
         <div class="grid grid-cols-2 gap-2">
           <NuxtLink
             to="/"
             class="nb-btn-yellow py-2 text-center text-[11px]"
           >
-            ← VIEW STORE
+            {{ t('admin.viewStore') }}
           </NuxtLink>
           <button
             type="button"
             @click="authStore.logout()"
             class="nb-btn-pink py-2 text-[11px]"
           >
-            SIGN OUT
+            {{ t('admin.signOut') }}
           </button>
         </div>
       </div>
@@ -183,27 +180,27 @@
             aria-controls="admin-mobile-menu"
             :aria-expanded="mobileDrawerOpen"
           >
-            ☰ ADMIN MENU
+            {{ t('admin.adminMenu') }}
           </button>
           <div class="min-w-0">
             <h1 class="font-display text-lg sm:text-xl uppercase tracking-tight leading-tight lg:leading-none break-words">
               {{ pageTitle }}
             </h1>
             <p class="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase mt-1">
-              CRAYON//CASE — OFFICIAL ADMIN PORTAL
+              {{ t('admin.portalTagline') }}
             </p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <span class="hidden sm:inline-block font-mono text-[11px] font-bold bg-[var(--bg-muted)] border-2 border-[var(--border-main)] px-3 py-1.5">
-            LAST 30 DAYS
+            {{ t('admin.last30Days') }}
           </span>
           <NuxtLink
             to="/admin/product"
             class="nb-btn-yellow px-4 py-2 text-xs"
           >
-            + NEW MERCH
+            {{ t('admin.newMerch') }}
           </NuxtLink>
         </div>
       </header>
@@ -217,11 +214,14 @@
 
 <script setup lang="ts">
 import { useAuthStore } from "~/stores/auth";
+import ThemeToggle from "~/components/ThemeToggle.vue";
+import LanguageToggle from "~/components/LanguageToggle.vue";
 
 const route = useRoute();
 const authStore = useAuthStore();
 const { apiFetch } = useApi();
-const { isDark, toggleTheme, initTheme } = useTheme();
+const { t } = useLocale();
+const { initTheme } = useTheme();
 
 const {
   isOpen: mobileDrawerOpen,
@@ -232,11 +232,11 @@ const {
 const pendingCount = ref(0);
 
 const pageTitle = computed(() => {
-  if (route.path.startsWith("/admin/transaksi")) return "ORDERS MANAGEMENT";
-  if (route.path.startsWith("/admin/product")) return "MERCH CATALOG";
-  if (route.path.startsWith("/admin/kategori")) return "CATEGORIES";
-  if (route.path.startsWith("/admin/user")) return "CREW & FANS";
-  return "OVERVIEW";
+  if (route.path.startsWith("/admin/transaksi")) return t("admin.pageOrders");
+  if (route.path.startsWith("/admin/product")) return t("admin.pageProduct");
+  if (route.path.startsWith("/admin/kategori")) return t("admin.pageCategory");
+  if (route.path.startsWith("/admin/user")) return t("admin.pageUser");
+  return t("admin.pageOverview");
 });
 
 onMounted(async () => {

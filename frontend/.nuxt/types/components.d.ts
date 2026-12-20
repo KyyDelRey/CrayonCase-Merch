@@ -18,6 +18,7 @@ interface _GlobalComponents {
   CategoryGrid: typeof import("../../components/CategoryGrid.vue")['default']
   FanReviews: typeof import("../../components/FanReviews.vue")['default']
   FlashSaleSection: typeof import("../../components/FlashSaleSection.vue")['default']
+  LanguageToggle: typeof import("../../components/LanguageToggle.vue")['default']
   OrderReviewAction: typeof import("../../components/OrderReviewAction.vue")['default']
   OrderReviewModal: typeof import("../../components/OrderReviewModal.vue")['default']
   ProductCard: typeof import("../../components/ProductCard.vue")['default']
@@ -52,6 +53,7 @@ interface _GlobalComponents {
   LazyCategoryGrid: LazyComponent<typeof import("../../components/CategoryGrid.vue")['default']>
   LazyFanReviews: LazyComponent<typeof import("../../components/FanReviews.vue")['default']>
   LazyFlashSaleSection: LazyComponent<typeof import("../../components/FlashSaleSection.vue")['default']>
+  LazyLanguageToggle: LazyComponent<typeof import("../../components/LanguageToggle.vue")['default']>
   LazyOrderReviewAction: LazyComponent<typeof import("../../components/OrderReviewAction.vue")['default']>
   LazyOrderReviewModal: LazyComponent<typeof import("../../components/OrderReviewModal.vue")['default']>
   LazyProductCard: LazyComponent<typeof import("../../components/ProductCard.vue")['default']>

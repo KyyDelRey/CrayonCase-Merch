@@ -32,6 +32,7 @@ export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composab
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
 export { useApi } from '../composables/useApi';
 export { useFormat } from '../composables/useFormat';
+export { LOCALE_COOKIE, useLocale, Locale } from '../composables/useLocale';
 export { useMobileDrawer } from '../composables/useMobileDrawer';
 export { usePhoneInput } from '../composables/usePhoneInput';
 export { useTheme, ThemeMode } from '../composables/useTheme';

@@ -4,13 +4,13 @@
       <div
         class="flex flex-wrap justify-between gap-3 font-mono text-[10px] sm:text-xs font-bold uppercase border-b-2 border-[var(--border-main)] pb-3 mb-6"
       >
-        <span>Independent music / art / community</span
-        ><span>Turn it up. Stay a while. ↘</span>
+        <span>{{ t('band.topLeft') }}</span
+        ><span>{{ t('band.topRight') }}</span>
       </div>
       <div class="grid lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-6 relative z-10 min-w-0">
           <span class="band-label bg-[#FACC15] -rotate-2 mb-5"
-            >SOUND OUTSIDE THE LINES</span
+            >{{ t('band.label') }}</span
           >
           <h1
             id="band-title"
@@ -20,12 +20,12 @@
             ><span class="text-[#FDA4AF]">.</span>
           </h1>
           <p class="font-mono font-bold text-sm sm:text-base mt-7 max-w-sm">
-            {{ band.tagline }}
+            {{ t('band.tagline') }}
           </p>
           <div class="flex flex-wrap gap-3 mt-6">
-            <a href="#music" class="band-button bg-[#FACC15]">PLAY IT LOUD ↘</a>
+            <a href="#music" class="band-button bg-[#FACC15]">{{ t('band.playLoud') }}</a>
             <NuxtLink to="/shop" class="band-button band-surface"
-              >THE MERCH SHOP →</NuxtLink
+              >{{ t('band.theMerchShop') }}</NuxtLink
             >
           </div>
         </div>
@@ -34,7 +34,7 @@
         >
           <img
             :src="band.heroImage"
-            :alt="`${band.name} — band photo placeholder`"
+            :alt="t('band.heroAlt', { name: band.name })"
             width="1200"
             height="900"
             fetchpriority="high"
@@ -43,7 +43,7 @@
           <figcaption
             class="band-surface p-3 border-t-2 border-[var(--border-main)] flex justify-between gap-3 font-mono text-[10px] font-bold"
           >
-            <span>FOTO BAND / THE PEOPLE BEHIND THE NOISE</span
+            <span>{{ t('band.figcaption') }}</span
             ><span>01—CC</span>
           </figcaption>
         </figure>
@@ -56,16 +56,16 @@
       aria-labelledby="story-title"
     >
       <div>
-        <p class="band-eyebrow">01 / OUR STORY</p>
-        <h2 id="story-title" class="band-heading">Meet<br />Crayon Case</h2>
+        <p class="band-eyebrow">{{ t('band.storyEyebrow') }}</p>
+        <h2 id="story-title" class="band-heading">{{ t('band.meet') }}<br />Crayon Case</h2>
         <p class="leading-relaxed text-sm sm:text-base max-w-lg my-6">
-          {{ band.description }}
+          {{ t('band.description') }}
         </p>
         <div class="flex flex-wrap gap-3">
-          <a href="#music" class="band-button bg-[#FACC15]">LISTEN NOW</a>
-          <a href="#tour" class="band-button band-surface">VIEW TOUR</a>
+          <a href="#music" class="band-button bg-[#FACC15]">{{ t('band.listenNow') }}</a>
+          <a href="#tour" class="band-button band-surface">{{ t('band.viewTour') }}</a>
           <NuxtLink to="/shop" class="band-button bg-[#6C9CE6]"
-            >ENTER MERCH SHOP →</NuxtLink
+            >{{ t('band.enterMerchShop') }}</NuxtLink
           >
         </div>
       </div>
@@ -74,7 +74,7 @@
       >
         <img
           :src="band.profileImage"
-          alt="Crayon Case members — photo placeholder"
+          :alt="t('band.profileAlt')"
           loading="lazy"
           width="1200"
           height="900"
@@ -83,7 +83,7 @@
         <figcaption
           class="absolute bottom-4 left-4 band-label bg-[#FDA4AF] -rotate-2"
         >
-          MORE THAN A SETLIST.
+          {{ t('band.moreThanSetlist') }}
         </figcaption>
       </figure>
     </section>
@@ -96,11 +96,11 @@
       <div class="band-wrap py-10 sm:py-14">
         <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
           <div>
-            <p class="band-eyebrow">02 / PRESS PLAY</p>
-            <h2 id="music-title" class="band-heading">Songs &amp; sessions</h2>
+            <p class="band-eyebrow">{{ t('band.pressPlayEyebrow') }}</p>
+            <h2 id="music-title" class="band-heading">{{ t('band.songsTitle') }}</h2>
           </div>
           <span class="font-mono text-xs font-bold"
-            >FROM THE CRAYON CASE ARCHIVE ↗</span
+            >{{ t('band.archiveNote') }}</span
           >
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -111,7 +111,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="band-media-card group"
-            :aria-label="`${song.title} on YouTube (opens in a new tab)`"
+            :aria-label="t('band.videoAria', { title: song.title })"
           >
             <div class="relative overflow-hidden border-b-2 border-[#0F172A]">
               <img
@@ -130,7 +130,7 @@
               />
               <span
                 class="absolute left-2 top-2 bg-[#FACC15] text-[#0F172A] border-2 border-[#0F172A] px-2 py-1 font-mono text-[10px] font-bold"
-                >0{{ index + 1 }} / ▶ YOUTUBE</span
+                >{{ t('band.youtubeBadge', { index: index + 1 }) }}</span
               >
               <span
                 v-if="song.videoId"
@@ -143,7 +143,7 @@
               >
             </div>
             <div class="p-3 sm:p-4">
-              <p class="font-mono text-[9px] font-bold mb-2">{{ song.tag }}</p>
+              <p class="font-mono text-[9px] font-bold mb-2">{{ song.tag === "Official Lyric Video" ? t('band.lyricVideoTag') : t('band.videoTag') }}</p>
               <h3
                 class="font-display text-xs sm:text-base uppercase group-hover:underline"
               >
@@ -153,8 +153,11 @@
           </a>
         </div>
         <p v-if="linkedVideoCount" class="font-mono text-[10px] mt-5">
-          {{ linkedVideoCount }} VIDEO{{ linkedVideoCount === 1 ? "" : "S" }}
-          CONNECTED · Watch songs &amp; sessions on YouTube ↗
+          {{
+            linkedVideoCount === 1
+              ? t('band.linkedVideosOne', { count: linkedVideoCount })
+              : t('band.linkedVideosMany', { count: linkedVideoCount })
+          }}
         </p>
       </div>
     </section>
@@ -162,12 +165,11 @@
     <section class="band-wrap band-section" aria-labelledby="releases-title">
       <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
         <div>
-          <p class="band-eyebrow">03 / THE RECORD SHELF</p>
-          <h2 id="releases-title" class="band-heading">Latest releases</h2>
+          <p class="band-eyebrow">{{ t('band.releasesEyebrow') }}</p>
+          <h2 id="releases-title" class="band-heading">{{ t('band.latestReleases') }}</h2>
         </div>
         <p class="font-mono text-xs max-w-xs">
-          A place for our next chapter.<br />Sample releases — details to be
-          announced.
+          {{ t('band.releasesNote1') }}<br />{{ t('band.releasesNote2') }}
         </p>
       </div>
       <div class="grid sm:grid-cols-3 gap-6 sm:gap-5 lg:gap-8">
@@ -178,7 +180,7 @@
         >
           <img
             :src="album.coverImage"
-            :alt="`${album.title} — sample artwork`"
+            :alt="t('band.albumAlt', { title: album.title })"
             loading="lazy"
             width="600"
             height="600"
@@ -192,8 +194,8 @@
               target="_blank"
               rel="noopener noreferrer"
               class="band-button bg-[#FACC15] w-full"
-              :aria-label="`Listen to ${album.title} on Spotify (opens in a new tab)`"
-              >LISTEN ON SPOTIFY ↗</a
+              :aria-label="t('band.spotifyAria', { title: album.title })"
+              >{{ t('band.listenSpotify') }}</a
             >
           </div>
         </article>
@@ -209,25 +211,24 @@
         class="band-wrap py-10 sm:py-14 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-14"
       >
         <div>
-          <p class="band-eyebrow">04 / SEE YOU IN THE CROWD</p>
-          <h2 id="tour-title" class="band-heading">On tour</h2>
+          <p class="band-eyebrow">{{ t('band.tourEyebrow') }}</p>
+          <h2 id="tour-title" class="band-heading">{{ t('band.onTour') }}</h2>
           <p class="text-sm mt-4 max-w-xs">
-            New rooms. Familiar faces. Loud nights.<br />Dates and venues to be
-            announced.
+            {{ t('band.tourNote1') }}<br />{{ t('band.tourNote2') }}
           </p>
-          <span class="band-label bg-[#FACC15] mt-5">UPCOMING TOUR DATES</span>
+          <span class="band-label bg-[#FACC15] mt-5">{{ t('band.upcomingDates') }}</span>
         </div>
         <table
           class="w-full text-left text-xs sm:text-sm border-y-2 border-[#0F172A]"
         >
           <caption class="sr-only">
-            Provisional tour schedule — dates and venues are not confirmed
+            {{ t('band.tourCaption') }}
           </caption>
           <thead class="font-mono uppercase">
             <tr>
-              <th scope="col" class="py-3 pr-3">Tanggal</th>
-              <th scope="col" class="py-3 pr-3">Kota</th>
-              <th scope="col" class="py-3">Venue</th>
+              <th scope="col" class="py-3 pr-3">{{ t('band.date') }}</th>
+              <th scope="col" class="py-3 pr-3">{{ t('band.city') }}</th>
+              <th scope="col" class="py-3">{{ t('band.venue') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -253,14 +254,13 @@
       aria-labelledby="shop-title"
     >
       <div>
-        <p class="band-eyebrow">05 / TAKE THE MUSIC WITH YOU</p>
-        <h2 id="shop-title" class="band-heading">Shop<br />Crayon Case</h2>
+        <p class="band-eyebrow">{{ t('band.shopEyebrow') }}</p>
+        <h2 id="shop-title" class="band-heading">{{ t('band.shopTitle') }}<br />Crayon Case</h2>
         <p class="text-sm leading-relaxed my-6 max-w-sm">
-          Graphic apparel, cassette tapes, stickers &amp; collectibles. Physical
-          pieces of the music, straight from the official merch store.
+          {{ t('band.shopDesc') }}
         </p>
         <NuxtLink to="/shop" class="band-button bg-[#6C9CE6]"
-          >EXPLORE ALL MERCH →</NuxtLink
+          >{{ t('band.exploreAllMerch') }}</NuxtLink
         >
       </div>
       <div>
@@ -269,16 +269,16 @@
           role="status"
           class="border-2 border-[var(--border-main)] p-6 font-mono text-xs"
         >
-          LOADING THE MERCH SHELF…
+          {{ t('band.loadingShelf') }}
         </p>
         <div
           v-else-if="merchError"
           role="alert"
           class="border-2 border-[var(--border-main)] p-6 space-y-4"
         >
-          <p>Unable to load the merch shelf.</p>
+          <p>{{ t('band.unableMerch') }}</p>
           <button class="band-button band-surface" @click="loadMerch">
-            TRY AGAIN
+            {{ t('band.tryAgain') }}
           </button>
         </div>
         <div
@@ -300,7 +300,7 @@
               class="w-full aspect-[4/5] object-cover border-b-2 border-[var(--border-main)]"
             />
             <div class="p-3">
-              <span class="font-mono text-[9px] font-bold">OFFICIAL MERCH</span>
+              <span class="font-mono text-[9px] font-bold">{{ t('band.officialMerch') }}</span>
               <h3
                 class="text-xs font-bold mt-2 group-hover:underline break-words"
               >
@@ -323,7 +323,7 @@
           v-else
           class="font-mono text-sm border-2 border-[var(--border-main)] p-6"
         >
-          New merch is on its way. Check back soon.
+          {{ t('band.merchComing') }}
         </p>
       </div>
     </section>
@@ -361,10 +361,11 @@ const checkVideoThumbnail = (event: Event, song: VideoSong) => {
   }
 };
 
-useHead({
-  title: "Crayon Case — Official Band Archive & Merch Store",
-  meta: [{ name: "description", content: band.description }],
-});
+const { t } = useLocale();
+useHead(() => ({
+  title: t("band.pageTitle"),
+  meta: [{ name: "description", content: t("band.description") }],
+}));
 const api = useApi();
 const { formatRupiah } = useFormat();
 const products = ref<ProductItem[]>([]);

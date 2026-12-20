@@ -10,16 +10,16 @@
         class="border-2 px-2.5 py-1 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        BAND HOME
+        {{ t('nav.bandHome') }}
       </NuxtLink>
-      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">{{ t('nav.merchShop') }}</NuxtLink>
       <span>/</span>
       <NuxtLink
         to="/products"
         class="border-2 px-2.5 py-1 hover:bg-[#7DD3FC] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        CATALOG
+        {{ t('product.catalogCrumb') }}
       </NuxtLink>
       <span>/</span>
       <NuxtLink
@@ -27,7 +27,7 @@
         class="bg-[#7DD3FC] border-2 px-2.5 py-1 uppercase"
         style="color: #0F172A; border-color: var(--border-main);"
       >
-        {{ product?.category?.name || "MERCH" }}
+        {{ product?.category?.name || t('common.merch') }}
       </NuxtLink>
       <span>/</span>
       <span class="min-w-0 truncate max-w-full sm:max-w-xs uppercase">{{ product?.name }}</span>
@@ -43,7 +43,7 @@
               v-for="(img, idx) in galleryImages"
               :key="idx"
               type="button"
-              :aria-label="`View product photo ${idx + 1}`"
+              :aria-label="t('product.viewPhoto', { number: idx + 1 })"
               :aria-pressed="(selectedImage || product.image_url) === img"
               @click="selectedImage = img"
               :class="[
@@ -73,13 +73,13 @@
               v-if="product.stock <= 0"
               class="nb-sticker bg-[#FDA4AF] text-[#0F172A] absolute top-4 left-4 -rotate-2 z-10"
             >
-              SOLD OUT
+              {{ t('common.soldOut') }}
             </span>
             <span
               v-else-if="discountPercent > 0"
               class="nb-sticker bg-[#FDA4AF] text-[#0F172A] absolute top-4 left-4 -rotate-2 z-10"
             >
-              -{{ discountPercent }}% DROP
+              {{ t('product.dropBadge', { percent: discountPercent }) }}
             </span>
             <img
               :src="selectedImage || product.image_url"
@@ -99,7 +99,7 @@
           <div class="space-y-4">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="nb-sticker bg-[#FDA4AF] text-[#0F172A]">
-                {{ product.category?.name || "OFFICIAL MERCH" }}
+                {{ product.category?.name || t('product.officialMerch') }}
               </span>
               <span
                 class="nb-sticker nb-sku"
@@ -115,7 +115,7 @@
             </h1>
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-xs font-bold">
-              <div class="flex" :aria-label="`${averageRating.toFixed(1)} out of 5 stars`">
+              <div class="flex" :aria-label="t('product.ratingAria', { rating: averageRating.toFixed(1) })">
                 <svg
                   v-for="i in 5"
                   :key="i"
@@ -128,9 +128,9 @@
                   ></path>
                 </svg>
               </div>
-              <span>{{ averageRating.toFixed(1) }} ({{ totalReviews }} REVIEWS)</span>
+              <span>{{ averageRating.toFixed(1) }} {{ t('product.reviewsCount', { count: totalReviews }) }}</span>
               <span>•</span>
-              <span>{{ product.sold_count || 0 }} SOLD</span>
+              <span>{{ t('common.soldCount', { count: product.sold_count || 0 }) }}</span>
             </div>
 
             <!-- Price Box -->
@@ -162,13 +162,13 @@
             <div v-if="sizeOptions.length > 0" class="pt-1">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span class="font-mono text-xs font-bold uppercase" style="color: var(--text-main);"
-                  >SELECT SIZE / EDITION</span
+                  >{{ t('product.selectSizeEdition') }}</span
                 >
                 <span
                   class="font-mono text-[11px] font-bold border px-2 py-0.5"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
                 >
-                  SELECTED: {{ selectedSize }}
+                  {{ t('product.selectedValue', { value: selectedSize }) }}
                 </span>
               </div>
               <div class="grid grid-cols-4 gap-2.5">
@@ -200,44 +200,44 @@
                 <span
                   class="w-2.5 h-2.5 bg-[#6C9CE6] border border-[#0F172A] inline-block"
                 ></span>
-                <span>Official Crayon Case // Merch Archive Release.</span>
+                <span>{{ t('product.spec1') }}</span>
               </p>
               <p class="flex items-center gap-2">
                 <span
                   class="w-2.5 h-2.5 bg-[#6C9CE6] border border-[#0F172A] inline-block"
                 ></span>
-                <span>Limited physical releases, apparel and art collectibles.</span>
+                <span>{{ t('product.spec2') }}</span>
               </p>
               <p class="flex items-center gap-2">
                 <span
                   class="w-2.5 h-2.5 bg-[#7DD3FC] border border-[#0F172A] inline-block"
                 ></span>
                 <span
-                  >Dispatched by Crayon Case Merch Division.</span
+                  >{{ t('product.spec3') }}</span
                 >
               </p>
             </div>
 
             <!-- Availability -->
             <div class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold [&>span:not(:first-child)]:text-[#0F172A]">
-              <span>STOCK STATUS: </span>
+              <span>{{ t('product.stockStatus') }}</span>
               <span
                 v-if="product.stock > 10"
                 class="bg-[#86EFAC] border-2 border-[#0F172A] px-2 py-0.5"
               >
-                IN STOCK ({{ product.stock }} PCS)
+                {{ t('product.inStock', { count: product.stock }) }}
               </span>
               <span
                 v-else-if="product.stock > 0"
                 class="bg-[#FDA4AF] border-2 border-[#0F172A] px-2 py-0.5"
               >
-                LOW STOCK ({{ product.stock }} LEFT)
+                {{ t('product.lowStockLeft', { count: product.stock }) }}
               </span>
               <span
                 v-else
                 class="bg-[#FDA4AF] border-2 border-[#0F172A] px-2 py-0.5"
               >
-                SOLD OUT
+                {{ t('common.soldOut') }}
               </span>
             </div>
 
@@ -250,7 +250,7 @@
                 <button
               type="button"
                   @click="quantity > 1 ? quantity-- : null"
-                  aria-label="Decrease quantity"
+                  :aria-label="t('product.decreaseQtyAria')"
                   :disabled="product.stock <= 0 || quantity <= 1"
                   class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold transition-colors disabled:pointer-events-none disabled:opacity-50"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
@@ -263,14 +263,14 @@
                   min="1"
                   :max="product.stock"
                   :disabled="product.stock <= 0"
-                  aria-label="Quantity"
+                  :aria-label="t('product.quantityAria')"
                   class="w-16 min-h-11 text-center py-2.5 font-mono text-sm font-bold focus:outline-none"
                   style="color: var(--text-main); background-color: var(--bg-surface);"
                 />
                 <button
                   type="button"
                   @click="quantity < product.stock ? quantity++ : null"
-                  aria-label="Increase quantity"
+                  :aria-label="t('product.increaseQtyAria')"
                   :disabled="product.stock <= 0 || quantity >= product.stock"
                   class="min-w-11 min-h-11 px-4 py-2.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold transition-colors disabled:pointer-events-none disabled:opacity-50"
                   style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
@@ -285,7 +285,7 @@
                 :disabled="product.stock <= 0 || cartStore.loading || (sizeOptions.length > 0 && !selectedSize)"
                 class="nb-btn-yellow min-h-11 w-full sm:w-auto px-8 py-3 text-xs flex items-center justify-center gap-2"
               >
-                <span>{{ product.stock <= 0 ? "SOLD OUT" : "ADD TO BAG" }}</span>
+                <span>{{ product.stock <= 0 ? t('common.soldOut') : t('product.addToBag') }}</span>
               </button>
             </div>
 
@@ -298,7 +298,7 @@
                 :class="isWishlisted ? 'bg-[#6C9CE6] text-[#0F172A]' : ''"
               >
                 <span>{{
-                  isWishlisted ? "♥ IN WISHLIST" : "♡ SAVE TO WISHLIST"
+                  isWishlisted ? t('product.inWishlist') : t('product.saveWishlist')
                 }}</span>
               </button>
               <button
@@ -306,7 +306,7 @@
                 @click="shareProduct"
                 class="nb-btn-white px-4 py-2 text-xs"
               >
-                SHARE LINK
+                {{ t('product.shareLink') }}
               </button>
             </div>
           </div>
@@ -326,7 +326,7 @@
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
-            Description
+            {{ t('product.tabDescription') }}
           </button>
           <button
             type="button"
@@ -338,7 +338,7 @@
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
-            Specs &amp; Sizing
+            {{ t('product.tabSpecs') }}
           </button>
           <button
             type="button"
@@ -350,7 +350,7 @@
                 : 'bg-[var(--bg-muted)] text-[var(--text-main)] hover:bg-[var(--bg-surface)]',
             ]"
           >
-            Fan Reviews ({{ totalReviews }})
+            {{ t('product.tabReviews', { count: totalReviews }) }}
           </button>
         </div>
 
@@ -360,12 +360,11 @@
           <div v-if="activeTab === 'desc'" class="space-y-3">
             <p class="text-sm font-bold text-[var(--text-main)]">
               {{
-                product.description ||
-                "Official Crayon Case // Merch Archive release."
+                product.description || t('product.descFallback')
               }}
             </p>
             <p class="text-[var(--text-muted)]">
-              Part of the official Crayon Case physical, apparel and art collection.
+              {{ t('product.descSub') }}
             </p>
           </div>
 
@@ -379,16 +378,16 @@
                   </td>
                 </tr>
                 <tr v-if="sizeOptions.length > 0" class="border-b-2 border-[#0F172A]/20">
-                  <td class="py-2 font-bold">SELECTED SIZE</td>
+                  <td class="py-2 font-bold">{{ t('product.specSelectedSize') }}</td>
                   <td class="py-2">{{ selectedSize }}</td>
                 </tr>
                 <tr class="border-b-2 border-[#0F172A]/20">
-                  <td class="py-2 font-bold">CATEGORY</td>
-                  <td class="py-2">{{ product.category?.name || "MERCH" }}</td>
+                  <td class="py-2 font-bold">{{ t('product.specCategory') }}</td>
+                  <td class="py-2">{{ product.category?.name || t('common.merch') }}</td>
                 </tr>
                 <tr>
-                  <td class="py-2 font-bold">LABEL</td>
-                  <td class="py-2">CRAYON CASE // OFFICIAL MERCH</td>
+                  <td class="py-2 font-bold">{{ t('product.specLabel') }}</td>
+                  <td class="py-2">{{ t('product.specLabelValue') }}</td>
                 </tr>
               </tbody>
             </table>
@@ -412,6 +411,7 @@ import type { ProductItem } from "~/components/ProductCard.vue";
 
 const route = useRoute();
 const api = useApi();
+const { t } = useLocale();
 const { formatRupiah, calcDiscountPercent } = useFormat();
 const cartStore = useCartStore();
 const authStore = useAuthStore();
@@ -430,7 +430,7 @@ const updateReviewSummary = (summary: { average_rating: number; total_reviews: n
   product.value.average_rating = summary.average_rating;
   product.value.review_count = summary.total_reviews;
 };
-useHead(() => ({ title: product.value ? `${product.value.name} // CRAYON CASE` : "CRAYON CASE // OFFICIAL MERCH STORE" }));
+useHead(() => ({ title: product.value ? `${product.value.name} // CRAYON CASE` : t("product.metaStoreTitle") }));
 const quantity = ref(1);
 const activeTab = ref("desc");
 const selectedImage = ref("");
@@ -452,7 +452,7 @@ onMounted(async () => {
     }
   } catch (err) {
     console.error("Error fetching product details", err);
-    showToast("Failed to load product details", "error");
+    showToast(t("product.toast.loadFailed"), "error");
   }
 });
 
@@ -464,7 +464,7 @@ const discountPercent = computed(() => {
 const handleAddToCart = async () => {
    if (!product.value || product.value.stock <= 0 || cartStore.loading) return;
   if (!authStore.isAuthenticated) {
-    showToast("Sign in dulu buat masukin merch ke bag!", "warning");
+    showToast(t("product.toast.signInFirst"), "warning");
     navigateTo("/login");
     return;
   }
@@ -473,11 +473,14 @@ const handleAddToCart = async () => {
    const res = await cartStore.addToCart(product.value.id, quantity.value, size);
   if (res.success) {
     showToast(
-      `${quantity.value}x ${product.value.name}${size ? ` (${size})` : ''} masuk ke bag!`,
+      t("product.toast.added", {
+        qty: quantity.value,
+        name: `${product.value.name}${size ? ` (${size})` : ""}`,
+      }),
       "success",
     );
   } else {
-    showToast(res.message || "Gagal menambahkan merch ke bag", "error");
+    showToast(res.message || t("product.toast.addFailed"), "error");
   }
 };
 
@@ -489,6 +492,6 @@ const toggleWishlist = () => {
 
 const shareProduct = () => {
   navigator.clipboard?.writeText(window.location.href);
-  showToast("Link merch disalin ke clipboard!", "success");
+  showToast(t("product.toast.linkCopied"), "success");
 };
 </script>

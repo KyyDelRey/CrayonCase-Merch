@@ -11,16 +11,16 @@
             class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
-            BAND HOME
+            {{ t('nav.bandHome') }}
           </NuxtLink>
-          <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
+          <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">{{ t('nav.merchShop') }}</NuxtLink>
           <span>/</span>
           <span class="bg-[#7DD3FC] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
-            BAND MERCH CATALOG
+            {{ t('shop.catalogTitle') }}
           </span>
         </nav>
         <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight break-words" style="color: var(--text-main);">
-          CRAYON CASE //<wbr />OFFICIAL MERCH ARCHIVE
+          {{ t('product.catalogTitleFull') }}
         </h1>
       </div>
 
@@ -28,11 +28,11 @@
         class="shrink-0 self-start font-mono text-xs font-bold border-[3px] px-4 py-2"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
       >
-        SHOWING
+        {{ t('product.showingPrefix') }}
         <span class="bg-[#6C9CE6] px-1.5 border" style="color: #0F172A; border-color: var(--border-main);">{{
           products.length
         }}</span>
-        ITEMS
+        {{ t('product.showingSuffix') }}
       </div>
     </div>
 
@@ -44,7 +44,7 @@
       :aria-expanded="filtersOpen"
       @click="filtersOpen = !filtersOpen"
     >
-      {{ filtersOpen ? '✕ CLOSE FILTER & SORT' : '⚙ FILTER & SORT' }}
+      {{ filtersOpen ? t('product.closeFilters') : t('product.openFilters') }}
     </button>
 
     <div class="flex flex-col lg:flex-row gap-6">
@@ -60,7 +60,7 @@
               style="border-color: var(--border-main);"
             ></span>
             <h2 class="font-display text-sm uppercase tracking-wider">
-              Filter Panel
+              {{ t('product.filterPanel') }}
             </h2>
           </div>
           <button
@@ -68,7 +68,7 @@
             @click="resetFilters"
             class="font-mono text-[11px] font-bold underline hover:text-[#FDA4AF]"
           >
-            RESET
+            {{ t('product.reset') }}
           </button>
         </div>
 
@@ -78,14 +78,14 @@
             for="catalog-search"
             class="block font-mono text-[11px] font-bold uppercase mb-2"
           >
-            Keyword Search
+            {{ t('product.keywordSearch') }}
           </label>
           <div class="flex min-w-0 gap-2">
             <input
               id="catalog-search"
               v-model="searchQuery"
               type="text"
-              placeholder="Tee, cassette, CD, sticker..."
+              :placeholder="t('product.searchPlaceholder')"
               class="nb-input py-2 text-xs"
               @keyup.enter="applyFilters"
             />
@@ -94,7 +94,7 @@
               @click="applyFilters"
               class="nb-btn-yellow px-3 py-2 text-xs flex-shrink-0"
             >
-              GO
+              {{ t('common.go') }}
             </button>
           </div>
         </div>
@@ -102,7 +102,7 @@
         <!-- Categories -->
         <div>
           <h3 class="font-mono text-[11px] font-bold uppercase mb-2.5">
-            Categories
+            {{ t('product.categories') }}
           </h3>
           <div class="space-y-1.5 text-xs max-h-64 overflow-y-auto pr-1">
             <button
@@ -115,7 +115,7 @@
                   : 'bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[var(--bg-muted)]',
               ]"
             >
-              <span>All Drops</span>
+              <span>{{ t('shop.allDrops') }}</span>
               <span v-if="selectedCategory === ''" class="font-mono">✓</span>
             </button>
             <button
@@ -140,32 +140,32 @@
 
         <!-- Price Range -->
         <div class="lg:hidden">
-          <label for="mobile-catalog-sort" class="block font-mono text-[11px] font-bold uppercase mb-2">Sort By</label>
+          <label for="mobile-catalog-sort" class="block font-mono text-[11px] font-bold uppercase mb-2">{{ t('product.sortBy') }}</label>
           <select id="mobile-catalog-sort" v-model="sortOption" class="nb-input text-xs" @change="applyFilters">
-            <option value="latest">Latest</option>
-            <option value="popular">Popular</option>
-            <option value="price_asc">Price: Low → High</option>
-            <option value="price_desc">Price: High → Low</option>
+            <option value="latest">{{ t('product.sortLatest') }}</option>
+            <option value="popular">{{ t('product.sortPopular') }}</option>
+            <option value="price_asc">{{ t('product.sortPriceAsc') }}</option>
+            <option value="price_desc">{{ t('product.sortPriceDesc') }}</option>
           </select>
         </div>
 
         <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-soft)]">
           <h3 class="font-mono text-[11px] font-bold uppercase mb-2.5">
-            Price Range (Rp)
+            {{ t('product.priceRange') }}
           </h3>
           <div class="space-y-2.5">
             <input
               v-model="minPrice"
               type="number"
-              placeholder="Min Rp"
-              aria-label="Minimum price"
+              :placeholder="t('product.minPrice')"
+              :aria-label="t('product.minPriceAria')"
               class="nb-input py-2 text-xs font-mono"
             />
             <input
               v-model="maxPrice"
               type="number"
-              placeholder="Max Rp"
-              aria-label="Maximum price"
+              :placeholder="t('product.maxPrice')"
+              :aria-label="t('product.maxPriceAria')"
               class="nb-input py-2 text-xs font-mono"
             />
             <button
@@ -173,7 +173,7 @@
               @click="applyFilters"
               class="nb-btn-yellow w-full py-2.5 text-xs"
             >
-              APPLY FILTER
+              {{ t('product.applyFilter') }}
             </button>
           </div>
         </div>
@@ -183,7 +183,7 @@
           @click="resetFilters"
           class="nb-btn-white w-full py-2 text-xs"
         >
-          CLEAR ALL FILTERS
+          {{ t('product.clearAllFilters') }}
         </button>
       </aside>
 
@@ -194,7 +194,7 @@
           class="nb-card p-3.5 hidden lg:flex flex-wrap items-center justify-between gap-3 text-xs"
         >
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-mono font-bold uppercase mr-1">Sort By:</span>
+            <span class="font-mono font-bold uppercase mr-1">{{ t('product.sortByLabel') }}</span>
             <button
               type="button"
               @click="changeSort('latest')"
@@ -206,7 +206,7 @@
               ]"
               :style="sortOption === 'latest' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
-              Latest
+              {{ t('product.sortLatest') }}
             </button>
             <button
               type="button"
@@ -219,7 +219,7 @@
               ]"
               :style="sortOption === 'popular' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
-              Popular
+              {{ t('product.sortPopular') }}
             </button>
             <button
               type="button"
@@ -232,7 +232,7 @@
               ]"
               :style="sortOption === 'price_asc' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
-              Price: Low → High
+              {{ t('product.sortPriceAsc') }}
             </button>
             <button
               type="button"
@@ -245,7 +245,7 @@
               ]"
               :style="sortOption === 'price_desc' ? 'color: #0F172A; border-color: var(--border-main);' : 'background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);'"
             >
-              Price: High → Low
+              {{ t('product.sortPriceDesc') }}
             </button>
           </div>
         </div>
@@ -255,7 +255,7 @@
           v-if="searchQuery"
           class="nb-card bg-[#6C9CE6]/30 p-3 text-xs font-mono font-bold flex flex-wrap items-center justify-between gap-3 break-words"
         >
-          <span class="min-w-0 [overflow-wrap:anywhere]">SEARCH RESULTS FOR: "{{ searchQuery }}"</span>
+          <span class="min-w-0 [overflow-wrap:anywhere]">{{ t('product.searchResultsFor', { query: searchQuery }) }}</span>
           <button
             type="button"
             @click="
@@ -264,7 +264,7 @@
             "
             class="underline"
           >
-            CLEAR
+            {{ t('common.clear') }}
           </button>
         </div>
 
@@ -273,7 +273,7 @@
           v-if="loading"
           class="nb-card p-6 sm:p-16 text-center font-mono text-xs font-bold uppercase"
         >
-          Loading Crayon Case merch catalog...
+          {{ t('product.loadingCatalog') }}
         </div>
 
         <!-- Products Grid -->
@@ -290,17 +290,17 @@
 
         <!-- Empty -->
         <div v-else class="nb-card p-6 sm:p-14 text-center space-y-4">
-          <span class="nb-sticker bg-[#FDA4AF] text-[#0F172A]">NO MATCHES</span>
-          <h3 class="font-display text-xl uppercase">No Merch Found</h3>
+          <span class="nb-sticker bg-[#FDA4AF] text-[#0F172A]">{{ t('product.noMatches') }}</span>
+          <h3 class="font-display text-xl uppercase">{{ t('product.noMerchFound') }}</h3>
           <p class="text-xs text-neutral-600 max-w-sm mx-auto">
-            Try searching with different keywords or reset your active filters.
+            {{ t('product.noMerchDesc') }}
           </p>
           <button
             type="button"
             @click="resetFilters"
             class="nb-btn-yellow px-6 py-2.5 text-xs"
           >
-            RESET FILTERS
+            {{ t('product.resetFilters') }}
           </button>
         </div>
       </div>
@@ -316,6 +316,7 @@ import type { CategoryItem } from "~/components/CategoryGrid.vue";
 const route = useRoute();
 const router = useRouter();
 const api = useApi();
+const { t } = useLocale();
 
 const products = ref<ProductItem[]>([]);
 const categories = ref<CategoryItem[]>([]);

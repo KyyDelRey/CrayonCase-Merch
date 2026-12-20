@@ -9,15 +9,10 @@
           </div>
         </NuxtLink>
         <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            @click="toggleTheme"
-            class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-3 py-1.5 font-mono text-[11px]"
-          >
-            {{ isDark ? "☀ LIGHT" : "☾ DARK" }}
-          </button>
-          <NuxtLink to="/login" class="nb-btn-white inline-flex items-center justify-center px-2 sm:px-4 py-1.5 text-[11px] sm:text-xs">
-            SIGN IN →
+          <ThemeToggle />
+          <LanguageToggle />
+          <NuxtLink to="/login" class="nb-btn-white inline-flex items-center justify-center h-10 px-2 sm:px-4 text-[11px] sm:text-xs">
+            {{ t('auth.signInArrow') }}
           </NuxtLink>
         </div>
       </div>
@@ -29,11 +24,11 @@
         <!-- Card Accent Banner -->
         <div class="bg-[#7DD3FC] text-[#0F172A] border-b-[3px] border-[var(--border-main)] px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">NEW FAN CLUB</span>
-            <h1 class="font-display text-2xl uppercase tracking-tight">JOIN CREW</h1>
+            <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A] mb-1">{{ t('auth.newFanClub') }}</span>
+            <h1 class="font-display text-2xl uppercase tracking-tight">{{ t('auth.joinCrew') }}</h1>
           </div>
           <span class="font-mono text-xs font-bold bg-[#0F172A] text-[#7DD3FC] px-2.5 py-1">
-            FREE
+            {{ t('auth.free') }}
           </span>
         </div>
 
@@ -49,21 +44,21 @@
           <form @submit.prevent="handleRegister" class="space-y-3.5 text-xs">
             <div>
               <label for="reg-name" class="block font-mono font-bold uppercase mb-1">
-                Full Name
+                {{ t('auth.fullName') }}
               </label>
               <input
                 id="reg-name"
                 v-model="name"
                 type="text"
                 required
-                placeholder="Your full name"
+                :placeholder="t('auth.fullNamePlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
 
             <div>
               <label for="reg-email" class="block font-mono font-bold uppercase mb-1">
-                Email Address
+                {{ t('auth.emailAddress') }}
               </label>
               <input
                 id="reg-email"
@@ -77,7 +72,7 @@
 
             <div>
               <label for="reg-phone" class="block font-mono font-bold uppercase mb-1">
-                Phone Number
+                {{ t('auth.phoneNumber') }}
               </label>
               <input
                 id="reg-phone"
@@ -89,7 +84,7 @@
                 autocomplete="tel"
                 :aria-invalid="!!phoneError"
                 :aria-describedby="phoneError ? 'reg-phone-error' : undefined"
-                placeholder="08xxxxxxxxxx"
+                :placeholder="t('auth.phonePlaceholder')"
                 class="nb-input text-sm font-mono"
               />
               <p v-if="phoneError" id="reg-phone-error" role="alert" class="mt-2 border-2 border-[var(--border-main)] bg-[#FDA4AF] text-[#0F172A] p-2 font-bold shadow-[2px_2px_0px_var(--shadow-btn)]">{{ phoneError }}</p>
@@ -97,20 +92,20 @@
 
             <div>
               <label for="reg-address" class="block font-mono font-bold uppercase mb-1">
-                Delivery Address
+                {{ t('auth.address') }}
               </label>
               <input
                 id="reg-address"
                 v-model="address"
                 type="text"
-                placeholder="City / Delivery Address"
+                :placeholder="t('auth.addressPlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
 
             <div>
               <label for="reg-password" class="block font-mono font-bold uppercase mb-1">
-                Password
+                {{ t('auth.password') }}
               </label>
               <input
                 id="reg-password"
@@ -118,21 +113,21 @@
                 type="password"
                 minlength="6"
                 required
-                placeholder="Minimum 6 characters"
+                :placeholder="t('auth.passwordMinPlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
 
             <div>
               <label for="reg-confirm" class="block font-mono font-bold uppercase mb-1">
-                Confirm Password
+                {{ t('auth.confirmPassword') }}
               </label>
               <input
                 id="reg-confirm"
                 v-model="confirmPassword"
                 type="password"
                 required
-                placeholder="Re-enter password"
+                :placeholder="t('auth.confirmPlaceholder')"
                 class="nb-input text-sm"
               />
             </div>
@@ -142,15 +137,15 @@
               :disabled="loading"
               class="nb-btn-yellow w-full py-3.5 text-xs mt-2"
             >
-              <span v-if="loading">CREATING ACCOUNT...</span>
-              <span v-else>CREATE ACCOUNT →</span>
+              <span v-if="loading">{{ t('auth.creatingAccount') }}</span>
+              <span v-else>{{ t('auth.createAccount') }}</span>
             </button>
           </form>
 
           <div class="pt-4 border-t-[3px] border-dashed border-[var(--border-main)]/35 text-center text-xs font-medium">
-            Already have an account?
+            {{ t('auth.alreadyHave') }}
             <NuxtLink to="/login" class="font-bold underline hover:text-[#6C9CE6] ml-1">
-              SIGN IN →
+              {{ t('auth.signInArrow') }}
             </NuxtLink>
           </div>
         </div>
@@ -159,7 +154,7 @@
 
     <!-- Mini Footer -->
     <footer class="bg-[var(--bg-surface)] text-[var(--text-muted)] border-t-[3px] border-[var(--border-main)] px-4 py-4 text-center font-mono text-[11px]">
-      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. ALL RIGHTS RESERVED.
+      © 2026 <span class="text-[#6C9CE6] font-bold">CRAYON CASE</span>. {{ t('auth.rights') }}
     </footer>
   </div>
 </template>
@@ -172,7 +167,8 @@ definePageMeta({
 });
 
 const authStore = useAuthStore();
-const { isDark, toggleTheme, initTheme } = useTheme();
+const { initTheme } = useTheme();
+const { t, translateError } = useLocale();
 
 const name = ref("");
 const email = ref("");
@@ -182,7 +178,16 @@ const address = ref("");
 const password = ref("");
 const confirmPassword = ref("");
 const loading = ref(false);
-const errorMessage = ref("");
+const errorKey = ref("");
+const errorSource = ref<unknown>(null);
+const errorFallbackKey = ref("auth.registerFailed");
+const hasError = ref(false);
+const errorMessage = computed(() => {
+  if (errorKey.value) return t(errorKey.value);
+  return hasError.value
+    ? translateError(errorSource.value, errorFallbackKey.value)
+    : "";
+});
 
 onMounted(() => {
   initTheme();
@@ -192,19 +197,22 @@ const handleRegister = async () => {
   if (loading.value) return;
   name.value = name.value.trim();
   email.value = email.value.trim();
-  errorMessage.value = '';
+  errorKey.value = "";
+  errorSource.value = null;
+  hasError.value = false;
   if (!validatePhone()) return;
   if (!name.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value) || Array.from(password.value).length < 6) {
-    errorMessage.value = 'Nama wajib diisi, email harus valid, dan password minimal 6 karakter';
+    errorKey.value = 'validation.formInvalid';
     return;
   }
   if (password.value !== confirmPassword.value) {
-    errorMessage.value = "Password confirmation does not match";
+    errorKey.value = "validation.passwordMismatch";
     return;
   }
 
   loading.value = true;
-  errorMessage.value = "";
+  errorKey.value = "";
+  hasError.value = false;
 
   const res = await authStore.register({
     name: name.value,
@@ -219,7 +227,9 @@ const handleRegister = async () => {
   if (res.success) {
     navigateTo("/");
   } else {
-    errorMessage.value = res.message;
+    errorSource.value = res.errorSource;
+    errorFallbackKey.value = res.errorFallbackKey || "auth.registerFailed";
+    hasError.value = true;
   }
 };
 </script>

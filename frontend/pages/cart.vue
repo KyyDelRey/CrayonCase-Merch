@@ -7,12 +7,12 @@
         class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] transition-colors"
         style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
       >
-        BAND HOME
+        {{ t('nav.bandHome') }}
       </NuxtLink>
-      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">{{ t('nav.merchShop') }}</NuxtLink>
       <span>/</span>
       <span class="bg-[#6C9CE6] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
-        SHOPPING BAG
+        {{ t('cart.shoppingBag') }}
       </span>
     </nav>
 
@@ -21,17 +21,16 @@
       v-if="!authStore.isAuthenticated"
       class="nb-card p-6 sm:p-12 text-center space-y-4"
     >
-      <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">AUTH REQUIRED</span>
-      <h1 class="font-display text-2xl uppercase">Sign In To View Your Bag</h1>
+      <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">{{ t('common.authRequired') }}</span>
+      <h1 class="font-display text-2xl uppercase">{{ t('cart.authTitle') }}</h1>
       <p class="text-xs text-neutral-600 max-w-sm mx-auto">
-        Log in to your Crayon Case Crew account to manage your saved merch
-        items and checkout.
+        {{ t('cart.authDesc') }}
       </p>
       <NuxtLink
         to="/login"
         class="nb-btn-yellow inline-block px-8 py-3 text-xs"
       >
-        SIGN IN NOW →
+        {{ t('cart.signInNow') }}
       </NuxtLink>
     </div>
 
@@ -56,15 +55,15 @@
           ></path>
         </svg>
       </div>
-      <h1 class="font-display text-2xl uppercase">Your Bag Is Empty</h1>
+      <h1 class="font-display text-2xl uppercase">{{ t('cart.emptyTitle') }}</h1>
       <p class="text-xs text-neutral-600 max-w-sm mx-auto">
-        Looks like you haven't copped any Crayon Case merch drops yet!
+        {{ t('cart.emptyDesc') }}
       </p>
       <NuxtLink
         to="/products"
         class="nb-btn-yellow inline-block px-8 py-3 text-xs"
       >
-        EXPLORE MERCH →
+        {{ t('cart.exploreMerch') }}
       </NuxtLink>
     </div>
 
@@ -73,13 +72,13 @@
       <div class="lg:col-span-8 min-w-0 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h1 class="font-display text-2xl uppercase tracking-tight">
-            YOUR BAG ({{ cartStore.totalCount }})
+            {{ t('cart.yourBag', { count: cartStore.totalCount }) }}
           </h1>
           <NuxtLink
             to="/products"
             class="font-mono text-xs font-bold underline hover:text-[#6C9CE6]"
           >
-            + ADD MORE MERCH
+            {{ t('cart.addMore') }}
           </NuxtLink>
         </div>
 
@@ -110,7 +109,7 @@
                 class="inline-block bg-[#7DD3FC] border font-mono text-[10px] font-bold uppercase px-1.5 py-0.5"
                 style="color: #0F172A; border-color: var(--border-main);"
               >
-                {{ item.product.category?.name || "MERCH" }}
+                {{ item.product.category?.name || t('common.merch') }}
               </span>
               <NuxtLink
                 :to="`/products/${item.product.id}`"
@@ -119,7 +118,7 @@
               >
                 {{ item.product.name }}
               </NuxtLink>
-              <p v-if="item.size" class="font-mono text-xs font-bold mt-1">Size: {{ item.size }}</p>
+              <p v-if="item.size" class="font-mono text-xs font-bold mt-1">{{ t('common.sizeLabel', { size: item.size }) }}</p>
               <div class="font-mono text-xs text-neutral-600">
                 SKU: CC-{{ String(item.product.id).padStart(3, "0") }} •
                 {{
@@ -142,7 +141,7 @@
                 type="button"
                 @click="cartStore.updateQuantity(item.id, item.quantity - 1)"
                 :disabled="item.quantity <= 1"
-                aria-label="Decrease quantity"
+                :aria-label="t('cart.decreaseAria')"
                 class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#6C9CE6] border-r-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
@@ -155,7 +154,7 @@
                 type="button"
                 @click="cartStore.updateQuantity(item.id, item.quantity + 1)"
                 :disabled="item.quantity >= item.product.stock"
-                aria-label="Increase quantity"
+                :aria-label="t('cart.increaseAria')"
                 class="min-w-11 min-h-11 md:min-w-0 md:min-h-0 px-3 py-1.5 hover:bg-[#6C9CE6] border-l-[3px] font-mono font-bold text-xs transition-colors disabled:opacity-40"
                 style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
               >
@@ -179,8 +178,8 @@
               type="button"
               @click="cartStore.removeItem(item.id)"
               class="w-11 h-11 md:w-9 md:h-9 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
-              title="Remove Item"
-              aria-label="Remove item"
+              :title="t('cart.removeTitle')"
+              :aria-label="t('cart.removeAria')"
             >
               ✕
             </button>
@@ -194,7 +193,7 @@
           class="pb-3 border-b-[3px] flex flex-wrap items-center justify-between gap-2"
           style="border-color: var(--border-main);"
         >
-          <h2 class="font-display text-base uppercase" style="color: var(--text-main);">ORDER MANIFEST</h2>
+          <h2 class="font-display text-base uppercase" style="color: var(--text-main);">{{ t('cart.orderManifest') }}</h2>
           <span class="nb-sticker bg-[#6C9CE6]" style="color: #0F172A;">CRAYON CASE</span>
         </div>
 
@@ -203,16 +202,16 @@
           style="border-color: var(--border-soft); color: var(--text-main);"
         >
           <div class="flex flex-wrap justify-between gap-2">
-            <span style="color: var(--text-muted);">TOTAL ITEMS</span>
-            <span class="font-bold">{{ cartStore.totalCount }} PCS</span>
+            <span style="color: var(--text-muted);">{{ t('cart.totalItems') }}</span>
+            <span class="font-bold">{{ t('cart.pcs', { count: cartStore.totalCount }) }}</span>
           </div>
           <div class="flex flex-wrap justify-between gap-2">
-            <span style="color: var(--text-muted);">MERCH SUBTOTAL</span>
+            <span style="color: var(--text-muted);">{{ t('cart.merchSubtotal') }}</span>
             <span class="font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
           </div>
           <div class="flex flex-wrap justify-between gap-2">
-            <span style="color: var(--text-muted);">BONUS</span>
-            <span class="font-bold" style="color: var(--text-main);">OFFICIAL MERCH DROP</span>
+            <span style="color: var(--text-muted);">{{ t('cart.bonus') }}</span>
+            <span class="font-bold" style="color: var(--text-main);">{{ t('cart.bonusValue') }}</span>
           </div>
         </div>
 
@@ -220,7 +219,7 @@
           class="bg-[#6C9CE6] border-[3px] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2"
           style="color: #0F172A; border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
         >
-          <span class="font-display text-xs uppercase">EST. SUBTOTAL</span>
+          <span class="font-display text-xs uppercase">{{ t('cart.estSubtotal') }}</span>
           <span class="font-mono text-xl font-bold">{{ formatRupiah(cartStore.totalAmount) }}</span>
         </div>
 
@@ -229,7 +228,7 @@
           @click="proceedToCheckout"
           class="nb-btn-yellow w-full py-3.5 text-xs flex items-center justify-center gap-2"
         >
-          <span>CHECKOUT</span>
+          <span>{{ t('cart.checkout') }}</span>
           <span>→</span>
         </button>
       </aside>
@@ -242,11 +241,13 @@ import { useAuthStore } from "~/stores/auth";
 import { useCartStore } from "~/stores/cart";
 import { useFormat } from "~/composables/useFormat";
 import { useToast } from "~/composables/useToast";
+import { useLocale } from "~/composables/useLocale";
 
 const authStore = useAuthStore();
 const cartStore = useCartStore();
 const { formatRupiah } = useFormat();
 const { showToast } = useToast();
+const { t } = useLocale();
 
 onMounted(async () => {
   if (authStore.isAuthenticated) {
@@ -256,7 +257,7 @@ onMounted(async () => {
 
 const proceedToCheckout = () => {
   if (cartStore.items.length === 0) {
-    showToast("Your bag is empty. Please select merch first.", "warning");
+    showToast(t("cart.emptyToast"), "warning");
     return;
   }
   navigateTo("/checkout");

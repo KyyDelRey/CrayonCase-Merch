@@ -1,8 +1,8 @@
 <template>
   <div class="pb-16 space-y-10">
     <!-- Crayon Case official merch archive -->
-    <nav aria-label="Breadcrumb" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 font-mono text-xs font-bold flex flex-wrap gap-2">
-      <NuxtLink to="/" class="underline underline-offset-4">BAND HOME</NuxtLink><span aria-hidden="true">/</span><span aria-current="page">MERCH SHOP</span>
+    <nav :aria-label="t('shop.breadcrumbAria')" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6 font-mono text-xs font-bold flex flex-wrap gap-2">
+      <NuxtLink to="/" class="underline underline-offset-4">{{ t('nav.bandHome') }}</NuxtLink><span aria-hidden="true">/</span><span aria-current="page">{{ t('nav.merchShop') }}</span>
     </nav>
     <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -14,10 +14,10 @@
           <div class="space-y-4 z-10">
             <div class="flex flex-wrap items-center gap-2">
               <span class="nb-sticker bg-[#FDE047] -rotate-1" style="color: #0F172A;">
-                OFFICIAL BAND MERCH
+                {{ t('shop.officialBandMerch') }}
               </span>
               <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">
-                INDIE / ALTERNATIVE
+                {{ t('shop.indieAlt') }}
               </span>
             </div>
 
@@ -30,7 +30,7 @@
                 class="block border-[3px] px-2 sm:px-3 py-1 mt-2 w-fit max-w-full"
                 style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
               >
-                LIVE DROP VOL. 01
+                {{ t('shop.liveDrop') }}
               </span>
             </h1>
 
@@ -38,8 +38,7 @@
               class="text-sm sm:text-base font-bold max-w-xl leading-relaxed border-[3px] p-4"
               style="color: var(--text-main); background-color: var(--bg-surface); border-color: var(--border-main); box-shadow: 4px 4px 0px var(--shadow-btn);"
             >
-              Limited physical releases, graphic tees, and artwork from Crayon Case.
-              Explore the official indie / alternative merch archive and carry the music with you.
+              {{ t('shop.heroDesc') }}
             </p>
           </div>
 
@@ -48,14 +47,14 @@
               href="#band-merch-catalog"
               class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
-              <span>SHOP THE DROP</span>
+              <span>{{ t('shop.shopTheDrop') }}</span>
               <span>↓</span>
             </a>
             <NuxtLink
               to="/products"
               class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 sm:px-7 py-3.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2"
             >
-              <span>FULL CATALOG</span>
+              <span>{{ t('shop.fullCatalog') }}</span>
               <span>→</span>
             </NuxtLink>
           </div>
@@ -68,11 +67,11 @@
           <span
             class="nb-sticker bg-[#FDA4AF] text-[#0F172A] rotate-3 absolute -top-3 right-4 sm:right-6 z-10"
           >
-            ★ CRAYON CASE LIVE REEL
+            {{ t('shop.liveReelSticker') }}
           </span>
 
           <h2 class="font-display text-base sm:text-lg uppercase leading-tight">
-            CRAYON CASE // LIVE & VISUAL REEL
+            {{ t('shop.liveReelTitle') }}
           </h2>
 
           <div
@@ -85,7 +84,7 @@
               :muted="isMuted"
               loop
               playsinline
-              aria-label="Crayon Case live and visual reel"
+              :aria-label="t('shop.liveReelAria')"
               class="w-full h-full object-cover"
             />
 
@@ -93,16 +92,16 @@
               <span
                 class="min-w-0 bg-[#0F172A]/90 text-[#F1F5F9] px-1.5 py-1 font-mono text-[8px] sm:text-[10px] leading-relaxed"
               >
-                CRAYON CASE // LIVE & VISUAL REEL
+                {{ t('shop.liveReelTitle') }}
               </span>
               <button
                 type="button"
                 class="nb-btn-white nb-btn-hero shrink-0 px-3 py-1.5 text-xs"
-                aria-label="Teaser sound"
+                :aria-label="t('shop.teaserSoundAria')"
                 :aria-pressed="!isMuted"
                 @click="toggleTeaserSound"
               >
-                {{ isMuted ? "🔇 MUTED" : "🔊 SOUND ON" }}
+                {{ isMuted ? t('shop.muted') : t('shop.soundOn') }}
               </button>
             </div>
           </div>
@@ -111,14 +110,14 @@
             class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-dashed border-[#0F172A]"
           >
             <div class="min-w-0">
-              <span class="font-mono text-[10px] font-bold uppercase block">HEADLINER PIECE</span>
-              <h3 class="font-display text-xl uppercase">DROP VOL. 01</h3>
+              <span class="font-mono text-[10px] font-bold uppercase block">{{ t('shop.headliner') }}</span>
+              <h3 class="font-display text-xl uppercase">{{ t('shop.dropVol') }}</h3>
             </div>
             <NuxtLink
               to="/products"
               class="nb-btn-white nb-btn-hero w-full sm:w-auto px-4 py-3 text-xs inline-flex items-center justify-center"
             >
-              SHOP THE DROP →
+              {{ t('shop.shopTheDropArrow') }}
             </NuxtLink>
           </div>
         </div>
@@ -131,40 +130,40 @@
         <div class="nb-card bg-[#FDA4AF] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >APPAREL & TEES</span
+              >{{ t('shop.collection1Label') }}</span
             >
-            <strong class="font-display text-sm uppercase">GRAPHIC TEES</strong>
+            <strong class="font-display text-sm uppercase">{{ t('shop.collection1Title') }}</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">01 // VIEW →</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">{{ t('shop.viewIndex', { index: '01' }) }}</span>
         </div>
         <div class="nb-card bg-[#FDE047] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >MUSIC & PHYSICAL</span
+              >{{ t('shop.collection2Label') }}</span
             >
             <strong class="font-display text-sm uppercase"
-              >CASSETTE / CD</strong
+              >{{ t('shop.collection2Title') }}</strong
             >
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">02 // VIEW →</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">{{ t('shop.viewIndex', { index: '02' }) }}</span>
         </div>
         <div class="nb-card bg-[#7DD3FC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >ACCESSORIES</span
+              >{{ t('shop.collection3Label') }}</span
             >
-            <strong class="font-display text-sm uppercase">KEYCHAINS</strong>
+            <strong class="font-display text-sm uppercase">{{ t('shop.collection3Title') }}</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">03 // VIEW →</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">{{ t('shop.viewIndex', { index: '03' }) }}</span>
         </div>
         <div class="nb-card bg-[#86EFAC] p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
             <span class="font-mono text-[10px] font-bold uppercase block"
-              >COLLECTIBLES & PRINT</span
+              >{{ t('shop.collection4Label') }}</span
             >
-            <strong class="font-display text-sm uppercase">ART / STICKERS</strong>
+            <strong class="font-display text-sm uppercase">{{ t('shop.collection4Title') }}</strong>
           </div>
-          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">04 // VIEW →</span>
+          <span class="nb-sticker" style="background-color: var(--bg-surface); color: var(--text-main);">{{ t('shop.viewIndex', { index: '04' }) }}</span>
         </div>
       </div>
     </section>
@@ -188,10 +187,10 @@
               <h2
                 class="font-display text-xl sm:text-2xl uppercase tracking-tight"
               >
-                BAND MERCH CATALOG
+                {{ t('shop.catalogTitle') }}
               </h2>
               <p class="font-mono text-[11px] font-bold" style="color: var(--text-muted);">
-                APPAREL // CASSETTE // CD // ART & ACCESSORIES
+                {{ t('shop.catalogSub') }}
               </p>
             </div>
           </div>
@@ -209,7 +208,7 @@
               ]"
               style="border-color: var(--border-main);"
             >
-              All Drops
+              {{ t('shop.allDrops') }}
             </button>
             <button
               v-for="cat in categories"
@@ -234,7 +233,7 @@
           v-if="loading"
           class="py-16 text-center font-mono text-xs font-bold uppercase"
         >
-          Loading Crayon Case merch drops...
+          {{ t('shop.loadingCatalog') }}
         </div>
 
         <div
@@ -253,7 +252,7 @@
           class="py-14 text-center font-mono text-xs font-bold"
           style="color: var(--text-muted);"
         >
-          No merch items found in this category yet.
+          {{ t('shop.noCategoryMerch') }}
         </div>
 
         <div
@@ -264,7 +263,7 @@
             to="/products"
             class="nb-btn-yellow inline-block w-full sm:w-auto px-3 sm:px-8 py-3 text-xs"
           >
-            OPEN FULL MERCH ARCHIVE →
+            {{ t('shop.openArchive') }}
           </NuxtLink>
         </div>
       </div>
@@ -278,6 +277,7 @@ import type { ProductItem } from "~/components/ProductCard.vue";
 import type { CategoryItem } from "~/components/CategoryGrid.vue";
 
 const api = useApi();
+const { t } = useLocale();
 const teaserVideo = ref<HTMLVideoElement | null>(null);
 const isMuted = ref(true);
 

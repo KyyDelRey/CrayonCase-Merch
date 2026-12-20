@@ -42,8 +42,8 @@
             type="button"
             @click="remove(toast.id)"
             class="flex-shrink-0 w-11 h-11 md:w-6 md:h-6 border-2 border-[var(--border-main)] bg-[var(--bg-muted)] hover:bg-[#6C9CE6] hover:text-[#0F172A] flex items-center justify-center font-bold text-xs transition-colors"
-            title="Tutup"
-            aria-label="Close notification"
+            :title="t('toast.closeTitle')"
+            :aria-label="t('toast.closeAria')"
           >
             ✕
           </button>
@@ -57,6 +57,7 @@
 import { useToast } from "~/composables/useToast";
 
 const { toasts, remove } = useToast();
+const { t } = useLocale();
 
 const getAccentBg = (type: string) => {
   switch (type) {

@@ -2,24 +2,24 @@
   <div class="space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <span class="font-mono text-xs font-bold text-[var(--text-muted)]">
-        TOTAL CATEGORIES: <strong class="text-[var(--text-main)]">{{ categories.length }}</strong>
+        {{ t('admin.category.total') }}: <strong class="text-[var(--text-main)]">{{ categories.length }}</strong>
       </span>
       <button type="button" @click="openCreateModal" class="nb-btn-yellow px-4 py-2 text-xs">
-        + ADD CATEGORY
+        {{ t('admin.category.add') }}
       </button>
     </div>
 
     <div class="nb-card overflow-hidden">
-      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" aria-label="Categories table, scroll horizontally">
+      <div class="nb-table-scroll w-full overflow-x-auto text-xs" tabindex="0" role="region" :aria-label="t('admin.category.tableAria')">
         <table class="w-full min-w-[720px] text-left border-collapse">
           <thead class="bg-[var(--bg-muted)] border-b-[3px] border-[var(--border-main)] font-mono text-[11px] uppercase">
             <tr>
-              <th class="p-4 w-16">ID</th>
-              <th class="p-4 w-20">Icon</th>
-              <th class="p-4">Name</th>
-              <th class="p-4">Slug</th>
-              <th class="p-4">Description</th>
-              <th class="p-4 text-right">Actions</th>
+              <th class="p-4 w-16">{{ t('admin.category.colId') }}</th>
+              <th class="p-4 w-20">{{ t('admin.category.colIcon') }}</th>
+              <th class="p-4">{{ t('admin.category.colName') }}</th>
+              <th class="p-4">{{ t('admin.category.colSlug') }}</th>
+              <th class="p-4">{{ t('admin.category.colDescription') }}</th>
+              <th class="p-4 text-right">{{ t('admin.category.colActions') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y-2 divide-[var(--border-main)]/20">
@@ -43,17 +43,17 @@
               </td>
               <td class="p-4 text-right whitespace-nowrap space-x-2">
                 <button type="button" @click="openEditModal(cat)" class="nb-btn-cyan px-3 py-1.5 text-[11px]">
-                  EDIT
+                  {{ t('common.edit') }}
                 </button>
                 <button type="button" @click="deleteCategory(cat.id)" class="nb-btn-danger px-3 py-1.5 text-[11px]">
-                  DEL
+                  {{ t('common.delete') }}
                 </button>
               </td>
             </tr>
 
             <tr v-if="categories.length === 0">
               <td colspan="6" class="p-12 text-center font-mono text-[var(--text-muted)]">
-                No categories found.
+                {{ t('admin.category.noCategories') }}
               </td>
             </tr>
           </tbody>
@@ -70,13 +70,13 @@
       <div class="nb-card nb-modal-panel max-w-md w-full p-4 sm:p-6 space-y-4 text-xs">
         <div class="flex items-center justify-between gap-3 pb-3 border-b-[3px] border-[var(--border-main)]">
           <h3 class="font-display text-base uppercase">
-            {{ isEdit ? "EDIT CATEGORY" : "NEW CATEGORY" }}
+            {{ isEdit ? t('admin.category.editTitle') : t('admin.category.newTitle') }}
           </h3>
           <button
             type="button"
             @click="modalOpen = false"
             class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-muted)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] font-bold"
-            aria-label="Close category form"
+            :aria-label="t('admin.category.closeForm')"
           >
             ✕
           </button>
@@ -84,31 +84,31 @@
 
         <form @submit.prevent="saveCategory" class="space-y-3">
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Category Name</label>
-            <input v-model="formData.name" type="text" required placeholder="e.g. Apparel & Tees" class="nb-input py-2 text-xs" />
+            <label class="block font-mono font-bold uppercase mb-1">{{ t('admin.category.name') }}</label>
+            <input v-model="formData.name" type="text" required :placeholder="t('admin.category.namePlaceholder')" class="nb-input py-2 text-xs" />
           </div>
 
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Slug</label>
-            <input v-model="formData.slug" type="text" placeholder="apparel-tees" class="nb-input py-2 text-xs font-mono" />
+            <label class="block font-mono font-bold uppercase mb-1">{{ t('admin.category.slug') }}</label>
+            <input v-model="formData.slug" type="text" :placeholder="t('admin.category.slugPlaceholder')" class="nb-input py-2 text-xs font-mono" />
           </div>
 
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Icon URL</label>
+            <label class="block font-mono font-bold uppercase mb-1">{{ t('admin.category.iconUrl') }}</label>
             <input v-model="formData.icon_url" type="text" placeholder="/images/merch/blackshirt-front.jpg" class="nb-input py-2 text-xs" />
           </div>
 
           <div>
-            <label class="block font-mono font-bold uppercase mb-1">Description</label>
+            <label class="block font-mono font-bold uppercase mb-1">{{ t('admin.category.description') }}</label>
             <textarea v-model="formData.description" rows="2" class="nb-input py-2 text-xs"></textarea>
           </div>
 
           <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-2">
             <button type="button" @click="modalOpen = false" class="nb-btn-white px-4 py-2 text-xs">
-              CANCEL
+              {{ t('common.cancel') }}
             </button>
             <button type="submit" class="nb-btn-yellow px-5 py-2 text-xs">
-              {{ isEdit ? "UPDATE" : "CREATE" }}
+              {{ isEdit ? t('admin.category.update') : t('admin.category.create') }}
             </button>
           </div>
         </form>
@@ -125,6 +125,7 @@ definePageMeta({ layout: "admin" });
 const authStore = useAuthStore();
 const { apiFetch } = useApi();
 const toast = useToast();
+const { t, translateError } = useLocale();
 
 const categories = ref<any[]>([]);
 const modalOpen = ref(false);
@@ -173,31 +174,46 @@ const saveCategory = async () => {
         method: "PUT",
         body: formData.value,
       });
-      toast.success("Kategori berhasil diperbarui!", "Kategori");
+      toast.success(
+        t("admin.category.updated"),
+        t("admin.category.toastTitle"),
+      );
     } else {
       await apiFetch("/admin/categories", {
         method: "POST",
         body: formData.value,
       });
-      toast.success("Kategori baru berhasil ditambahkan!", "Kategori");
+      toast.success(
+        t("admin.category.created"),
+        t("admin.category.toastTitle"),
+      );
     }
     modalOpen.value = false;
     await fetchCategories();
   } catch (err: any) {
-    toast.error(err.data?.error || "Gagal menyimpan kategori", "Gagal");
+    toast.error(
+      translateError(err, "admin.category.saveFailed"),
+      t("admin.category.failedTitle"),
+    );
   }
 };
 
 const deleteCategory = async (id: number) => {
-  if (!confirm("Apakah Anda yakin ingin menghapus kategori ini?")) return;
+  if (!confirm(t("admin.category.confirmDelete"))) return;
   try {
     await apiFetch(`/admin/categories/${id}`, {
       method: "DELETE",
     });
     await fetchCategories();
-    toast.success("Kategori berhasil dihapus", "Kategori");
+    toast.success(
+      t("admin.category.deleted"),
+      t("admin.category.toastTitle"),
+    );
   } catch (err: any) {
-    toast.error(err.data?.error || "Gagal menghapus kategori", "Gagal");
+    toast.error(
+      translateError(err, "admin.category.deleteFailed"),
+      t("admin.category.failedTitle"),
+    );
   }
 };
 

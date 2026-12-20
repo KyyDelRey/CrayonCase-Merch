@@ -26,6 +26,7 @@ export interface CartItem {
 
 export const useCartStore = defineStore('cart', () => {
   const { apiFetch } = useApi()
+  const { t, translateError } = useLocale()
   const authStore = useAuthStore()
   const toast = useToast()
 
@@ -66,7 +67,7 @@ export const useCartStore = defineStore('cart', () => {
   const addToCart = async (productId: number, quantity: number = 1, size: string = '') => {
     if (!authStore.isAuthenticated) {
       navigateTo('/login')
-      return { success: false, message: 'Silakan login terlebih dahulu untuk belanja' }
+      return { success: false, message: t('cart.signInFirst') }
     }
 
     loading.value = true
@@ -76,9 +77,9 @@ export const useCartStore = defineStore('cart', () => {
         body: { product_id: productId, quantity, size }
       })
       await fetchCart()
-      return { success: true, message: res.message || 'Berhasil ditambahkan ke keranjang!' }
+      return { success: true, message: t('cart.addedSuccess') }
     } catch (err: any) {
-      const msg = err.data?.error || 'Gagal menambahkan produk ke keranjang'
+      const msg = translateError(err, 'errors.cartAddFailed')
       return { success: false, message: msg }
     } finally {
       loading.value = false
@@ -95,7 +96,7 @@ export const useCartStore = defineStore('cart', () => {
       await fetchCart()
     } catch (err: any) {
       console.error('Error updating quantity:', err)
-      toast.error(err.data?.error || 'Gagal mengubah kuantitas', 'Keranjang')
+      toast.error(translateError(err, 'cart.updateFailed'), t('cart.title'))
     }
   }
 

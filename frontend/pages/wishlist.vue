@@ -3,12 +3,12 @@
     <!-- Breadcrumb -->
     <nav class="flex flex-wrap items-center gap-2 font-mono text-xs font-bold mb-6">
       <NuxtLink to="/" class="bg-[var(--bg-surface)] text-[var(--text-main)] border-2 border-[var(--border-main)] px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors">
-        BAND HOME
+        {{ t('nav.bandHome') }}
       </NuxtLink>
-      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">MERCH SHOP</NuxtLink>
+      <span>/</span><NuxtLink to="/shop" class="underline underline-offset-4">{{ t('nav.merchShop') }}</NuxtLink>
       <span>/</span>
       <span class="bg-[#6C9CE6] text-[#0F172A] border-2 border-[var(--border-main)] px-2.5 py-0.5">
-        SAVED WISHLIST
+        {{ t('nav.savedWishlist') }}
       </span>
     </nav>
 
@@ -17,14 +17,14 @@
       <div>
         <div class="flex items-center gap-3 flex-wrap">
           <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
-            SAVED DROPS
+            {{ t('wishlist.title') }}
           </h1>
           <span class="nb-sticker bg-[#6C9CE6] text-[#0F172A]">
-            {{ wishlistStore.totalCount }} ITEMS
+            {{ t('wishlist.itemCount', { count: wishlistStore.totalCount }) }}
           </span>
         </div>
         <p class="text-xs font-medium text-[var(--text-muted)] mt-1">
-          Keep track of your favorite Crayon Case merch drops and move them to your bag anytime.
+          {{ t('wishlist.subtitle') }}
         </p>
       </div>
 
@@ -34,10 +34,10 @@
           @click="wishlistStore.clearWishlist"
           class="nb-btn-white px-4 py-2 text-xs hover:!bg-[#FDA4AF] hover:!text-[#0F172A]"
         >
-          CLEAR ALL
+          {{ t('wishlist.clearAll') }}
         </button>
         <NuxtLink to="/products" class="nb-btn-yellow px-4 py-2 text-xs">
-          BROWSE MORE →
+          {{ t('wishlist.browseMore') }}
         </NuxtLink>
       </div>
     </div>
@@ -49,12 +49,12 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
         </svg>
       </div>
-      <h2 class="font-display text-xl uppercase">Your Wishlist Is Empty</h2>
+      <h2 class="font-display text-xl uppercase">{{ t('wishlist.emptyTitle') }}</h2>
       <p class="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
-        You haven't saved any Crayon Case merch drops yet. Tap the heart icon on any item to save it here!
+        {{ t('wishlist.emptyDesc') }}
       </p>
       <NuxtLink to="/products" class="nb-btn-yellow inline-block px-8 py-3 text-xs">
-        DISCOVER MERCH →
+        {{ t('wishlist.discover') }}
       </NuxtLink>
     </div>
 
@@ -68,14 +68,14 @@
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="nb-sticker min-w-0 break-words bg-[#7DD3FC] text-[#0F172A]">
-              {{ item.category?.name || "MERCH" }}
+              {{ item.category?.name || t('common.merch') }}
             </span>
             <button
               type="button"
               @click="wishlistStore.removeFromWishlist(item.id)"
               class="w-11 h-11 md:w-8 md:h-8 shrink-0 bg-[var(--bg-surface)] text-[var(--text-main)] hover:bg-[#FDA4AF] hover:text-[#0F172A] border-2 border-[var(--border-main)] shadow-[2px_2px_0px_var(--shadow-btn)] flex items-center justify-center font-bold text-xs transition-colors"
-              title="Remove from wishlist"
-              aria-label="Remove from wishlist"
+              :title="t('wishlist.removeTitle')"
+              :aria-label="t('wishlist.removeTitle')"
             >
               ✕
             </button>
@@ -105,19 +105,19 @@
               v-if="item.stock > 10"
               class="bg-[#86EFAC] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
-              STOCK: {{ item.stock }}
+              {{ t('common.stock', { count: item.stock }) }}
             </span>
             <span
               v-else-if="item.stock > 0"
               class="bg-[#FDA4AF] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
-              LOW STOCK: {{ item.stock }}
+              {{ t('common.lowStock', { count: item.stock }) }}
             </span>
             <span
               v-else
               class="bg-[#FDA4AF] text-[#0F172A] border border-[var(--border-main)] px-1.5 py-0.5 font-bold"
             >
-              SOLD OUT
+              {{ t('common.soldOut') }}
             </span>
             <span class="text-[var(--text-muted)] font-bold">
               SKU: CC-{{ String(item.id).padStart(3, "0") }}
@@ -150,16 +150,16 @@
                   : 'nb-btn-yellow'
               "
             >
-              <span>{{ item.stock <= 0 ? "SOLD OUT" : "+ BAG" }}</span>
+              <span>{{ item.stock <= 0 ? t('common.soldOut') : t('common.addToBag') }}</span>
             </button>
             <button
               type="button"
               @click="wishlistStore.removeFromWishlist(item.id)"
               class="nb-btn-white hover:!bg-[#FDA4AF] hover:!text-[#0F172A] px-3 py-2.5 text-xs"
-              title="Delete item"
-              aria-label="Delete item"
+              :title="t('wishlist.deleteItem')"
+              :aria-label="t('wishlist.deleteItem')"
             >
-              DEL
+              {{ t('common.delete') }}
             </button>
           </div>
         </div>
@@ -174,25 +174,35 @@ import { useCartStore } from "~/stores/cart";
 import { useAuthStore } from "~/stores/auth";
 import { useFormat } from "~/composables/useFormat";
 import { useToast } from "~/composables/useToast";
+import { useLocale } from "~/composables/useLocale";
 
 const wishlistStore = useWishlistStore();
 const cartStore = useCartStore();
 const authStore = useAuthStore();
 const { formatRupiah } = useFormat();
 const { showToast } = useToast();
+const { t } = useLocale();
 
 const addToCart = async (item: WishlistProduct) => {
   if (!authStore.isAuthenticated) {
-    showToast("Sign in dulu buat masukin merch ke bag!", "warning", "Authentication");
+    showToast(
+      t("wishlist.toast.signInFirst"),
+      "warning",
+      t("wishlist.toast.authTitle"),
+    );
     navigateTo("/login");
     return;
   }
 
   const res = await cartStore.addToCart(item.id, 1);
   if (res.success) {
-    showToast(`${item.name} masuk ke bag!`, "success", "Bag Updated");
+    showToast(
+      t("wishlist.toast.added", { name: item.name }),
+      "success",
+      t("wishlist.toast.addedTitle"),
+    );
   } else {
-    showToast(res.message || "Gagal menambahkan merch ke bag", "error");
+    showToast(res.message || t("wishlist.toast.addFailed"), "error");
   }
 };
 </script>

@@ -11,28 +11,25 @@
       <div
         class="animate-marquee items-center gap-10 text-[11px] font-mono font-bold uppercase tracking-widest whitespace-nowrap"
       >
-        <span
-          >★ CRAYON CASE // OFFICIAL MERCH ARCHIVE ★ LIMITED PHYSICAL & APPAREL DROP
-          VOL. 01 ★ MUSIC / ART / INDEPENDENT SPIRIT ★</span
-        >
-        <span
-          >★ CRAYON CASE // OFFICIAL MERCH ARCHIVE ★ LIMITED PHYSICAL & APPAREL DROP
-          VOL. 01 ★ MUSIC / ART / INDEPENDENT SPIRIT ★</span
-        >
+        <span>{{ t('nav.marquee') }}</span>
+        <span>{{ t('nav.marquee') }}</span>
       </div>
     </div>
 
     <!-- Main Header -->
     <div v-if="isBandHome" class="py-3" style="background-color: var(--bg-surface);">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-3">
-        <NuxtLink to="/" aria-label="Crayon Case band home" class="nb-btn-yellow px-2.5 py-2 font-display text-base sm:text-xl leading-none shrink-0">CRAYON<span class="block sm:inline">//CASE</span></NuxtLink>
-        <div class="flex items-center gap-2 sm:gap-5">
-          <nav aria-label="Band navigation" class="hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs font-bold uppercase">
+        <NuxtLink to="/" :aria-label="t('nav.homeAria')" class="nb-btn-yellow px-2.5 py-2 font-display text-base sm:text-xl leading-none shrink-0">CRAYON<span class="block sm:inline">//CASE</span></NuxtLink>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <nav :aria-label="t('nav.bandNavAria')" class="hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs font-bold uppercase">
             <NuxtLink v-for="link in bandLinks" :key="link.to" :to="link.to" class="inline-flex items-center min-h-11 hover:underline underline-offset-4">{{ link.label }}</NuxtLink>
-            <NuxtLink to="/shop" class="nb-btn-yellow px-4 py-3">MERCH SHOP →</NuxtLink>
+            <NuxtLink to="/shop" class="nb-btn-yellow px-4 py-3">{{ t('nav.merchShopArrow') }}</NuxtLink>
           </nav>
-          <ThemeToggle />
-          <button ref="menuTriggerRef" type="button" class="nb-btn-white md:hidden px-2.5 min-h-11 text-[11px]" aria-controls="store-mobile-menu" :aria-expanded="mobileMenuOpen" @click="mobileMenuOpen = true">☰ MENU</button>
+          <div class="flex items-center gap-2">
+            <LanguageToggle />
+            <ThemeToggle />
+          </div>
+          <button ref="menuTriggerRef" type="button" class="nb-btn-white md:hidden px-2.5 min-h-11 text-[11px]" aria-controls="store-mobile-menu" :aria-expanded="mobileMenuOpen" @click="mobileMenuOpen = true">{{ t('nav.menuButton') }}</button>
         </div>
       </div>
     </div>
@@ -57,7 +54,7 @@
             class="font-mono text-[10px] uppercase tracking-widest font-bold hidden xl:block"
             style="color: var(--text-main);"
           >
-            MUSIC / ART / MERCH
+            {{ t('nav.musicArtMerch') }}
           </span>
         </NuxtLink>
 
@@ -74,11 +71,11 @@
             >
               <select
                 v-model="selectedCategory"
-                aria-label="Filter kategori merch"
+                :aria-label="t('nav.categoryFilterAria')"
                 class="bg-transparent text-xs py-2.5 pl-3 pr-8 font-bold uppercase focus:outline-none cursor-pointer appearance-none max-w-[110px] lg:max-w-[165px] truncate"
                 style="color: var(--text-main);"
               >
-                <option value="">ALL MERCH</option>
+                <option value="">{{ t('nav.allMerch') }}</option>
                 <option
                   v-for="cat in categories"
                   :key="cat.id"
@@ -97,7 +94,7 @@
               <input
                 v-model="searchQuery"
                 type="text"
-                placeholder="Search tees, cassette, CD, postcards..."
+                :placeholder="t('nav.searchPlaceholder')"
                 class="w-full min-w-0 px-3.5 py-2 text-xs font-medium focus:outline-none"
                 style="color: var(--text-main); background-color: var(--bg-surface);"
               />
@@ -105,7 +102,7 @@
                 v-if="searchQuery"
                 type="button"
                 @click="searchQuery = ''"
-                aria-label="Clear search"
+                :aria-label="t('nav.clearSearch')"
                 class="p-1 mr-1"
                 style="color: var(--text-main);"
               >
@@ -119,7 +116,7 @@
               style="color: #0F172A; border-color: var(--border-main);"
             >
               <Search class="w-4 h-4 stroke-[2.5]" />
-              <span class="hidden lg:inline">FIND</span>
+              <span class="hidden lg:inline">{{ t('nav.find') }}</span>
             </button>
           </form>
         </div>
@@ -133,13 +130,13 @@
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
           >
             <PackageCheck class="w-4 h-4" />
-            <span>Orders</span>
+            <span>{{ t('nav.orders') }}</span>
           </NuxtLink>
 
           <!-- Wishlist -->
           <NuxtLink
             to="/wishlist"
-            aria-label="Wishlist"
+            :aria-label="t('nav.wishlist')"
             class="relative w-10 h-10 border-[3px] hidden md:flex items-center justify-center transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main); box-shadow: 3px 3px 0px var(--shadow-btn);"
           >
@@ -156,11 +153,11 @@
           <!-- Bag -->
           <NuxtLink
             to="/cart"
-            aria-label="Shopping Bag"
+            :aria-label="t('nav.shoppingBag')"
             class="nb-btn-yellow relative flex items-center gap-1.5 md:gap-2 px-2 md:px-3 h-11 md:h-10 font-bold text-[11px] md:text-xs uppercase"
           >
             <ShoppingBag class="hidden sm:block w-4 h-4 stroke-[2.5]" />
-            <span>BAG</span>
+            <span>{{ t('common.bag') }}</span>
             <span
               class="font-mono px-1.5 py-0.5 text-[11px] leading-none"
               style="background-color: #0F172A; color: #6C9CE6;"
@@ -169,8 +166,9 @@
             </span>
           </NuxtLink>
 
-          <!-- Theme Toggle -->
-          <div class="hidden md:block">
+          <!-- Theme & Language Toggles -->
+          <div class="hidden md:flex items-center gap-2">
+            <LanguageToggle />
             <ThemeToggle />
           </div>
 
@@ -182,7 +180,7 @@
             :aria-expanded="mobileMenuOpen"
             @click="mobileMenuOpen = true; accountMenuOpen = false"
           >
-            ☰ MENU
+            {{ t('nav.menuButton') }}
           </button>
 
           <!-- Account Dropdown -->
@@ -206,7 +204,7 @@
               </div>
               <span class="hidden lg:inline max-w-[96px] truncate">
                 {{
-                  authStore.isAuthenticated ? authStore.user?.name : "SIGN IN"
+                  authStore.isAuthenticated ? authStore.user?.name : t('nav.signInUpper')
                 }}
               </span>
               <ChevronDown class="w-3.5 h-3.5" />
@@ -234,7 +232,7 @@
                   class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#7DD3FC]/30 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <User class="w-4 h-4" />
-                  <span>Crew Profile</span>
+                  <span>{{ t('nav.crewProfile') }}</span>
                 </NuxtLink>
                 <NuxtLink
                   to="/orders"
@@ -242,7 +240,7 @@
                   class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#7DD3FC]/30 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <Package class="w-4 h-4" />
-                  <span>My Orders &amp; Tracking</span>
+                  <span>{{ t('nav.myOrders') }}</span>
                 </NuxtLink>
                 <NuxtLink
                   to="/wishlist"
@@ -250,7 +248,7 @@
                   class="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#6C9CE6]/20 font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <Heart class="w-4 h-4" />
-                  <span>Saved Wishlist ({{ wishlistStore.totalCount }})</span>
+                  <span>{{ t('nav.savedWishlistCount', { count: wishlistStore.totalCount }) }}</span>
                 </NuxtLink>
                 <NuxtLink
                   v-if="authStore.isAdmin"
@@ -259,7 +257,7 @@
                   class="flex items-center gap-2.5 px-4 py-2.5 bg-[#7DD3FC]/20 hover:bg-[#7DD3FC] font-bold border-b-2 border-[#0F172A]/15 transition-colors"
                 >
                   <LayoutDashboard class="w-4 h-4" />
-                  <span>Crayon Case Admin Portal</span>
+                  <span>{{ t('nav.adminPortal') }}</span>
                 </NuxtLink>
                 <button
                   type="button"
@@ -267,7 +265,7 @@
                   class="w-full flex items-center gap-2.5 px-4 py-2.5 text-left font-bold text-[#FDA4AF] hover:bg-[#FDA4AF] hover:text-[#0F172A] transition-colors"
                 >
                   <LogOut class="w-4 h-4" />
-                  <span>Sign Out</span>
+                  <span>{{ t('nav.signOut') }}</span>
                 </button>
               </template>
 
@@ -278,14 +276,14 @@
                     @click="accountMenuOpen = false"
                     class="nb-btn-yellow w-full py-2 text-center block text-xs"
                   >
-                    Sign In
+                    {{ t('nav.signIn') }}
                   </NuxtLink>
                   <NuxtLink
                     to="/register"
                     @click="accountMenuOpen = false"
                     class="nb-btn-white w-full py-2 text-center block text-xs"
                   >
-                    Join Fan Club
+                    {{ t('nav.joinFanClub') }}
                   </NuxtLink>
                 </div>
               </template>
@@ -296,7 +294,7 @@
 
     </div>
 
-    <nav v-if="!isBandHome" aria-label="Main navigation" class="border-t-2 border-[var(--border-main)]">
+    <nav v-if="!isBandHome" :aria-label="t('nav.shopNavAria')" class="border-t-2 border-[var(--border-main)]">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-wrap gap-x-5 gap-y-1 py-2 font-mono text-[10px] sm:text-xs font-bold uppercase">
         <NuxtLink v-for="link in shopLinks" :key="link.to" :to="link.to" class="inline-flex items-center min-h-9 hover:underline underline-offset-4">{{ link.label }}</NuxtLink>
       </div>
@@ -318,8 +316,8 @@
         class="nb-card nb-modal-panel w-full p-4 space-y-5 focus:outline-none"
       >
         <div class="flex items-center justify-between gap-3 border-b-2 border-[var(--border-main)] pb-3">
-          <h2 id="store-menu-title" class="font-display text-base uppercase">CRAYON CASE // MENU</h2>
-          <button type="button" class="nb-btn-white w-11 h-11 shrink-0" aria-label="Close menu" @click="closeMobileMenu">✕</button>
+          <h2 id="store-menu-title" class="font-display text-base uppercase">{{ t('nav.menuTitle') }}</h2>
+          <button type="button" class="nb-btn-white w-11 h-11 shrink-0" :aria-label="t('nav.closeMenu')" @click="closeMobileMenu">✕</button>
         </div>
 
         <form
@@ -331,8 +329,8 @@
           <input
             v-model="searchQuery"
             type="search"
-            aria-label="Search Crayon Case merch"
-            placeholder="Search Crayon Case merch..."
+            :aria-label="t('nav.searchAria')"
+            :placeholder="t('nav.searchPlaceholderMobile')"
             class="flex-1 min-w-0 min-h-11 px-3 py-2 text-sm font-medium focus:outline-none"
             style="color: var(--text-main); background-color: var(--bg-surface);"
           />
@@ -341,30 +339,33 @@
             class="shrink-0 bg-[#6C9CE6] border-l-[3px] px-4 py-2 font-bold text-xs uppercase"
             style="color: #0F172A; border-color: var(--border-main);"
           >
-            FIND
+            {{ t('nav.find') }}
           </button>
         </form>
 
-        <nav :aria-label="isBandHome ? 'Mobile band navigation' : 'Mobile store navigation'" class="grid gap-2 text-xs font-bold uppercase">
+        <nav :aria-label="isBandHome ? t('nav.mobileBandNav') : t('nav.mobileStoreNav')" class="grid gap-2 text-xs font-bold uppercase">
           <NuxtLink v-for="link in isBandHome ? bandLinks : shopLinks" :key="link.to" :to="link.to" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">{{ link.label }}</NuxtLink>
-          <NuxtLink v-if="isBandHome" to="/shop" class="nb-btn-yellow flex items-center px-3 py-3" @click="closeMobileMenu">MERCH SHOP →</NuxtLink>
+          <NuxtLink v-if="isBandHome" to="/shop" class="nb-btn-yellow flex items-center px-3 py-3" @click="closeMobileMenu">{{ t('nav.merchShopArrow') }}</NuxtLink>
           <NuxtLink v-if="!isBandHome" to="/wishlist" class="nb-btn-white flex flex-wrap items-center justify-between gap-2 px-3 py-3" @click="closeMobileMenu">
-            <span>Saved Wishlist</span><span class="font-mono">{{ wishlistStore.totalCount }}</span>
+            <span>{{ t('nav.savedWishlist') }}</span><span class="font-mono">{{ wishlistStore.totalCount }}</span>
           </NuxtLink>
-          <NuxtLink v-if="!isBandHome" to="/orders" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">My Orders &amp; Tracking</NuxtLink>
+          <NuxtLink v-if="!isBandHome" to="/orders" class="nb-btn-white flex items-center px-3 py-3" @click="closeMobileMenu">{{ t('nav.myOrders') }}</NuxtLink>
         </nav>
 
-        <div v-if="!isBandHome" class="border-t-2 border-[var(--border-main)] pt-4 space-y-3">
-          <ThemeToggle class="w-full" />
-          <template v-if="authStore.isAuthenticated">
+        <div class="border-t-2 border-[var(--border-main)] pt-4 space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <ThemeToggle class="w-full" />
+            <LanguageToggle class="w-full" />
+          </div>
+          <template v-if="!isBandHome && authStore.isAuthenticated">
             <p class="font-mono text-xs break-words">{{ authStore.user?.name }}</p>
-            <NuxtLink to="/profile" class="nb-btn-white flex items-center gap-2 px-3 py-3 text-xs" @click="closeMobileMenu"><User class="w-4 h-4" />Profile</NuxtLink>
-            <NuxtLink v-if="authStore.isAdmin" to="/admin" class="nb-btn-cyan flex items-center px-3 py-3 text-xs" @click="closeMobileMenu">Crayon Case Admin Portal</NuxtLink>
-            <button type="button" class="nb-btn-white flex items-center justify-center gap-2 w-full px-3 py-3 text-xs !text-[#FDA4AF] hover:!bg-[#FDA4AF] hover:!text-[#0F172A]" @click="handleLogout"><LogOut class="w-4 h-4" />Sign Out</button>
+            <NuxtLink to="/profile" class="nb-btn-white flex items-center gap-2 px-3 py-3 text-xs" @click="closeMobileMenu"><User class="w-4 h-4" />{{ t('nav.profile') }}</NuxtLink>
+            <NuxtLink v-if="authStore.isAdmin" to="/admin" class="nb-btn-cyan flex items-center px-3 py-3 text-xs" @click="closeMobileMenu">{{ t('nav.adminPortal') }}</NuxtLink>
+            <button type="button" class="nb-btn-white flex items-center justify-center gap-2 w-full px-3 py-3 text-xs !text-[#FDA4AF] hover:!bg-[#FDA4AF] hover:!text-[#0F172A]" @click="handleLogout"><LogOut class="w-4 h-4" />{{ t('nav.signOut') }}</button>
           </template>
-          <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <NuxtLink to="/login" class="nb-btn-yellow flex items-center justify-center px-3 py-3 text-xs" @click="closeMobileMenu">Login</NuxtLink>
-            <NuxtLink to="/register" class="nb-btn-white flex items-center justify-center px-3 py-3 text-xs" @click="closeMobileMenu">Join Fan Club</NuxtLink>
+          <div v-else-if="!isBandHome" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <NuxtLink to="/login" class="nb-btn-yellow flex items-center justify-center px-3 py-3 text-xs" @click="closeMobileMenu">{{ t('nav.login') }}</NuxtLink>
+            <NuxtLink to="/register" class="nb-btn-white flex items-center justify-center px-3 py-3 text-xs" @click="closeMobileMenu">{{ t('nav.joinFanClub') }}</NuxtLink>
           </div>
         </div>
       </section>
@@ -390,7 +391,9 @@ import { useCartStore } from "~/stores/cart";
 import { useWishlistStore } from "~/stores/wishlist";
 import { useApi } from "~/composables/useApi";
 import ThemeToggle from "~/components/ThemeToggle.vue";
+import LanguageToggle from "~/components/LanguageToggle.vue";
 
+const { t } = useLocale();
 const authStore = useAuthStore();
 const cartStore = useCartStore();
 const wishlistStore = useWishlistStore();
@@ -398,16 +401,16 @@ const api = useApi();
 const route = useRoute();
 const isBandHome = computed(() => route.path === '/');
 watch(() => route.fullPath, () => { closeMobileMenu(); accountMenuOpen.value = false; });
-const bandLinks = [
-  { label: 'Music', to: '/#music' },
-  { label: 'Story', to: '/#story' },
-  { label: 'Tour', to: '/#tour' },
-];
-const shopLinks = [
-  { label: 'Band Home', to: '/' },
-  { label: 'Shop Home', to: '/shop' },
-  { label: 'All Catalog', to: '/products' },
-];
+const bandLinks = computed(() => [
+  { label: t('nav.music'), to: '/#music' },
+  { label: t('nav.story'), to: '/#story' },
+  { label: t('nav.tour'), to: '/#tour' },
+]);
+const shopLinks = computed(() => [
+  { label: t('nav.bandHome'), to: '/' },
+  { label: t('nav.shopHome'), to: '/shop' },
+  { label: t('nav.allCatalog'), to: '/products' },
+]);
 
 const searchQuery = ref("");
 const selectedCategory = ref("");

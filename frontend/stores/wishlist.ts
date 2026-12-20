@@ -18,6 +18,7 @@ export interface WishlistProduct {
 
 export const useWishlistStore = defineStore('wishlist', () => {
   const { showToast } = useToast()
+  const { t } = useLocale()
 
   const cookieWishlist = useCookie<WishlistProduct[]>('crayon_case_wishlist', {
     default: () => [],
@@ -45,7 +46,11 @@ export const useWishlistStore = defineStore('wishlist', () => {
     const idx = items.value.findIndex((p) => p.id === product.id)
     if (idx > -1) {
       items.value.splice(idx, 1)
-      showToast(`Removed from Wishlist: ${product.name}`, 'info', 'Wishlist Updated')
+      showToast(
+        t('wishlist.toast.removedWishlist', { name: product.name }),
+        'info',
+        t('wishlist.toast.updatedTitle')
+      )
       return false
     } else {
       items.value.push({
@@ -59,7 +64,11 @@ export const useWishlistStore = defineStore('wishlist', () => {
         sold_count: product.sold_count,
         category: product.category
       })
-      showToast(`Added to Wishlist: ${product.name}`, 'success', 'Wishlist Updated')
+      showToast(
+        t('wishlist.toast.addedWishlist', { name: product.name }),
+        'success',
+        t('wishlist.toast.updatedTitle')
+      )
       return true
     }
   }
@@ -77,7 +86,11 @@ export const useWishlistStore = defineStore('wishlist', () => {
         sold_count: product.sold_count,
         category: product.category
       })
-      showToast(`Added to Wishlist: ${product.name}`, 'success', 'Wishlist Updated')
+      showToast(
+        t('wishlist.toast.addedWishlist', { name: product.name }),
+        'success',
+        t('wishlist.toast.updatedTitle')
+      )
     }
   }
 
@@ -85,13 +98,17 @@ export const useWishlistStore = defineStore('wishlist', () => {
     const idx = items.value.findIndex((p) => p.id === productId)
     if (idx > -1) {
       const removed = items.value.splice(idx, 1)[0]
-      showToast(`Removed from Wishlist: ${removed.name}`, 'info', 'Wishlist Updated')
+      showToast(
+        t('wishlist.toast.removedWishlist', { name: removed.name }),
+        'info',
+        t('wishlist.toast.updatedTitle')
+      )
     }
   }
 
   const clearWishlist = () => {
     items.value = []
-    showToast('Wishlist has been cleared', 'info', 'Wishlist Cleared')
+    showToast(t('wishlist.toast.cleared'), 'info', t('wishlist.toast.clearedTitle'))
   }
 
   return {

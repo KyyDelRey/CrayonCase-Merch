@@ -1,9 +1,0 @@
-{
-  "pid": 7344,
-  "startedAt": 1797177251562,
-  "command": "dev",
-  "cwd": "C:/laragon/www/r3b-ecommerce/ecommerce/frontend",
-  "port": 3000,
-  "hostname": "0.0.0.0",
-  "url": "http://0.0.0.0:3000"
-}

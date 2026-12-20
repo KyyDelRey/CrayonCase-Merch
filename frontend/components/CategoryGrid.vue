@@ -5,14 +5,14 @@
         <div class="flex items-center gap-3">
           <span class="w-4 h-7 shrink-0 bg-[#7DD3FC] border-2 border-[var(--border-main)] inline-block"></span>
           <h2 class="font-display text-lg sm:text-xl text-[var(--text-main)] tracking-tight uppercase">
-            Browse By Category
+            {{ t('categoryGrid.browseByCategory') }}
           </h2>
         </div>
         <NuxtLink
           to="/products"
           class="nb-btn-white px-4 py-1.5 text-xs flex items-center gap-1"
         >
-          <span>ALL DROPS</span>
+          <span>{{ t('categoryGrid.allDrops') }}</span>
           <span>→</span>
         </NuxtLink>
       </div>
@@ -54,4 +54,6 @@ export interface CategoryItem {
 defineProps<{
   categories: CategoryItem[];
 }>();
+
+const { t } = useLocale();
 </script>

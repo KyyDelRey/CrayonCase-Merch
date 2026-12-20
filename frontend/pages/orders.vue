@@ -8,19 +8,19 @@
             class="border-2 px-2.5 py-0.5 hover:bg-[#6C9CE6] hover:text-[#0F172A] transition-colors"
             style="background-color: var(--bg-surface); color: var(--text-main); border-color: var(--border-main);"
           >
-            HOME
+            {{ t('common.home') }}
           </NuxtLink>
           <span>/</span>
           <span class="bg-[#7DD3FC] border-2 px-2.5 py-0.5" style="color: #0F172A; border-color: var(--border-main);">
-            ORDER MANIFEST
+            {{ t('orders.orderManifest') }}
           </span>
         </nav>
         <h1 class="font-display text-2xl sm:text-3xl uppercase tracking-tight">
-          MY ORDERS &amp; TRACKING
+          {{ t('orders.title') }}
         </h1>
       </div>
       <NuxtLink to="/products" class="nb-btn-yellow px-5 py-2.5 text-xs">
-        SHOP MORE DROPS →
+        {{ t('orders.shopMore') }}
       </NuxtLink>
     </div>
 
@@ -48,7 +48,7 @@
       v-if="loading"
       class="nb-card p-6 sm:p-12 text-center font-mono text-xs font-bold uppercase"
     >
-      Loading your order manifest...
+      {{ t('orders.loading') }}
     </div>
 
     <!-- Empty -->
@@ -56,16 +56,16 @@
       v-else-if="orders.length === 0"
       class="nb-card p-6 sm:p-14 text-center space-y-4"
     >
-      <span class="nb-sticker bg-[#6C9CE6]">EMPTY MANIFEST</span>
-      <h2 class="font-display text-xl uppercase">No Orders Found</h2>
+      <span class="nb-sticker bg-[#6C9CE6]">{{ t('orders.emptyBadge') }}</span>
+      <h2 class="font-display text-xl uppercase">{{ t('orders.emptyTitle') }}</h2>
       <p class="text-xs text-[var(--text-muted)]">
-        Orders you place will appear here as trackable Crayon Case dispatch tickets.
+        {{ t('orders.emptyDesc') }}
       </p>
       <NuxtLink
         to="/products"
         class="nb-btn-yellow inline-block px-6 py-2.5 text-xs"
       >
-        START SHOPPING →
+        {{ t('orders.startShopping') }}
       </NuxtLink>
     </div>
 
@@ -113,9 +113,9 @@
                 <h3 class="font-bold text-sm truncate">
                   {{ item.product_name }}
                 </h3>
-                <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
+                <p v-if="item.size" class="font-mono text-xs font-bold">{{ t('common.sizeLabel', { size: item.size }) }}</p>
                 <p class="font-mono text-[11px] mt-0.5" style="color: var(--text-muted);">
-                  QTY: {{ item.quantity }} ×
+                  {{ t('orders.qty') }}: {{ item.quantity }} ×
                   {{ formatRupiah(item.product_price) }}
                 </p>
                 <OrderReviewAction :status="order.status" :item="item" @write="reviewItem = item" />
@@ -134,13 +134,13 @@
         >
           <div class="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] space-y-0.5" style="color: var(--text-muted);">
             <div>
-              COURIER:
+              {{ t('orders.courier') }}
               <strong style="color: var(--text-main);">{{
                 order.shipping_method
               }}</strong>
             </div>
             <div>
-              PAYMENT:
+              {{ t('orders.payment') }}
               <strong style="color: var(--text-main);">{{ order.payment_method }}</strong>
             </div>
           </div>
@@ -150,7 +150,7 @@
               <span
                 class="font-mono text-[10px] uppercase block"
                 style="color: var(--text-muted);"
-                >GRAND TOTAL</span
+                >{{ t('orders.grandTotal') }}</span
               >
               <span class="font-mono text-lg font-bold" style="color: var(--text-main);">
                 {{ formatRupiah(order.grand_total) }}
@@ -162,10 +162,10 @@
               @click="openDetail(order)"
               class="nb-btn-white px-4 py-2 text-xs"
             >
-              VIEW TICKET
+              {{ t('orders.viewTicket') }}
             </button>
             <button v-if="order.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white bg-[#FDA4AF] px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(order)">
-              {{ cancelling === order.id ? 'MEMBATALKAN…' : 'BATALKAN PESANAN' }}
+              {{ cancelling === order.id ? t('orders.cancelling') : t('orders.cancelOrder') }}
             </button>
           </div>
         </div>
@@ -187,7 +187,7 @@
         >
           <div>
             <h3 class="font-display text-lg uppercase" style="color: var(--text-main);">
-              CRAYON CASE DISPATCH TICKET
+              {{ t('orders.ticketTitle') }}
             </h3>
             <p class="font-mono font-bold" style="color: var(--text-muted);">
               {{ selectedOrder.invoice_number }}
@@ -196,7 +196,7 @@
           <button
             type="button"
             @click="selectedOrder = null"
-            aria-label="Close ticket modal"
+            :aria-label="t('orders.closeTicketModalAria')"
             class="w-11 h-11 md:w-8 md:h-8 shrink-0 border-2 font-bold flex items-center justify-center"
             style="background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-main);"
           >
@@ -209,7 +209,7 @@
             class="border-2 p-3 flex flex-wrap justify-between items-center gap-2"
             style="background-color: var(--bg-muted); border-color: var(--border-main);"
           >
-            <span class="font-mono font-bold uppercase" style="color: var(--text-main);">STATUS</span>
+            <span class="font-mono font-bold uppercase" style="color: var(--text-main);">{{ t('orders.statusLabel') }}</span>
             <span
               class="nb-sticker"
               :class="getStatusBadgeClass(selectedOrder.status)"
@@ -220,7 +220,7 @@
 
           <div>
             <h4 class="font-mono font-bold uppercase mb-1.5">
-              Shipping Destination
+              {{ t('orders.shippingDestination') }}
             </h4>
             <div
               class="p-3 border-2 leading-relaxed"
@@ -237,13 +237,13 @@
                 class="mt-1 font-mono text-[11px]"
                 style="color: var(--text-muted);"
               >
-                NOTE: "{{ selectedOrder.notes }}"
+                {{ t('orders.note') }}: "{{ selectedOrder.notes }}"
               </p>
             </div>
           </div>
 
           <div>
-            <h4 class="font-mono font-bold uppercase mb-1.5">Items</h4>
+            <h4 class="font-mono font-bold uppercase mb-1.5">{{ t('orders.items') }}</h4>
             <div
               class="divide-y-2 border-2"
               style="border-color: var(--border-main);"
@@ -256,7 +256,7 @@
               >
                 <div>
                   <p class="font-bold">{{ item.product_name }}</p>
-                  <p v-if="item.size" class="font-mono text-xs font-bold">Size: {{ item.size }}</p>
+                  <p v-if="item.size" class="font-mono text-xs font-bold">{{ t('common.sizeLabel', { size: item.size }) }}</p>
                   <p class="font-mono text-[10px]" style="color: var(--text-muted);">
                     {{ item.quantity }} × {{ formatRupiah(item.product_price) }}
                   </p>
@@ -274,38 +274,38 @@
             style="border-color: var(--border-main); color: var(--text-main);"
           >
             <div class="flex flex-wrap justify-between gap-2">
-              <span>PRODUCT SUBTOTAL:</span>
+              <span>{{ t('orders.productSubtotal') }}</span>
               <span>{{ formatRupiah(selectedOrder.total_product_price) }}</span>
             </div>
             <div class="flex flex-col sm:flex-row sm:justify-between gap-2">
-              <span>SHIPPING ({{ selectedOrder.shipping_method }}):</span>
+              <span>{{ t('orders.shippingWithMethod', { method: selectedOrder.shipping_method }) }}</span>
               <span>{{ formatRupiah(selectedOrder.shipping_cost) }}</span>
             </div>
             <div
               v-if="getServiceFee(selectedOrder) > 0"
               class="flex flex-wrap justify-between gap-2"
             >
-              <span>SERVICE FEE:</span>
+              <span>{{ t('orders.serviceFee') }}</span>
               <span>{{ formatRupiah(getServiceFee(selectedOrder)) }}</span>
             </div>
             <div
               class="flex flex-wrap justify-between gap-2 font-bold text-sm bg-[#6C9CE6] border-2 p-2.5 mt-2"
               style="color: #0F172A; border-color: var(--border-main);"
             >
-              <span>GRAND TOTAL:</span>
+              <span>{{ t('orders.grandTotalColon') }}</span>
               <span>{{ formatRupiah(selectedOrder.grand_total) }}</span>
             </div>
           </div>
         </div>
 
         <div class="pt-2 flex justify-end">
-          <button v-if="selectedOrder.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white mr-3 px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(selectedOrder)">BATALKAN PESANAN</button>
+          <button v-if="selectedOrder.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white mr-3 px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(selectedOrder)">{{ cancelling === selectedOrder.id ? t('orders.cancelling') : t('orders.cancelOrder') }}</button>
           <button
             type="button"
             @click="selectedOrder = null"
             class="nb-btn-yellow px-6 py-2 text-xs"
           >
-            CLOSE TICKET
+            {{ t('orders.closeTicket') }}
           </button>
         </div>
       </div>
@@ -317,10 +317,12 @@
 <script setup lang="ts">
 import { useAuthStore } from "~/stores/auth";
 import { useFormat } from "~/composables/useFormat";
+import { useLocale } from "~/composables/useLocale";
 
 const authStore = useAuthStore();
 const { apiFetch } = useApi();
 const { formatRupiah, formatDate } = useFormat();
+const { t, translateError } = useLocale();
 
 const orders = ref<any[]>([]);
 const loading = ref(false);
@@ -330,16 +332,16 @@ const cancelling = ref<number | null>(null);
 const { showToast } = useToast();
 const cancelOrder = async (order: any) => {
   if (cancelling.value !== null || order.status !== 'pending') return;
-  if (!window.confirm('Batalkan pesanan ini? Stok produk akan dikembalikan.')) return;
+  if (!window.confirm(t('orders.confirmCancel'))) return;
   cancelling.value = order.id;
   try {
     await apiFetch(`/orders/${order.id}/cancel`, { method: 'POST' });
     order.status = 'cancelled';
     if (selectedOrder.value?.id === order.id) selectedOrder.value.status = 'cancelled';
     await fetchOrders();
-    showToast('Pesanan dibatalkan dan stok produk dikembalikan.', 'success');
+    showToast(t('orders.cancelSuccess'), 'success');
   } catch (err: any) {
-    showToast(err.data?.error || 'Gagal membatalkan pesanan', 'error');
+    showToast(translateError(err, 'orders.cancelFailed'), 'error');
     await fetchOrders();
   } finally { cancelling.value = null; }
 };
@@ -357,14 +359,14 @@ const markReviewed = (review: { product_id: number; rating: number }) => {
   reviewItem.value = null;
 };
 
-const tabs = [
-  { label: "Semua", value: "all" },
-  { label: "Belum Bayar", value: "pending" },
-  { label: "Sedang Dikemas", value: "processing" },
-  { label: "Dikirim", value: "shipped" },
-  { label: "Selesai", value: "completed" },
-  { label: "Dibatalkan", value: "cancelled" },
-];
+const tabs = computed(() => [
+  { label: t("status.all"), value: "all" },
+  { label: t("status.pending"), value: "pending" },
+  { label: t("status.processing"), value: "processing" },
+  { label: t("status.shipped"), value: "shipped" },
+  { label: t("status.completed"), value: "completed" },
+  { label: t("status.cancelled"), value: "cancelled" },
+]);
 
 const fetchOrders = async () => {
   if (!authStore.isAuthenticated) {
@@ -410,15 +412,15 @@ const getServiceFee = (order: any) => {
 const getStatusLabel = (status: string) => {
   switch (status) {
     case "pending":
-      return "Belum Bayar";
+      return t("status.orderPending");
     case "processing":
-      return "Sedang Dikemas";
+      return t("status.orderProcessing");
     case "shipped":
-      return "Sedang Dikirim";
+      return t("status.orderShipped");
     case "completed":
-      return "Pesanan Selesai";
+      return t("status.orderCompleted");
     case "cancelled":
-      return "Dibatalkan";
+      return t("status.orderCancelled");
     default:
       return status;
   }
