@@ -132,13 +132,17 @@
           class="px-3 sm:px-5 py-3.5 border-t-2 border-dashed flex flex-wrap items-center justify-between gap-4 text-xs break-words"
           style="background-color: var(--bg-surface); border-color: var(--border-main);"
         >
-          <div class="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] space-y-0.5" style="color: var(--text-muted);">
+          <div class="min-w-0 [overflow-wrap:anywhere] font-mono text-[11px] space-y-1.5" style="color: var(--text-muted);">
             <div>
               {{ t('orders.courier') }}
               <strong style="color: var(--text-main);">{{
                 order.shipping_method
               }}</strong>
             </div>
+            <TrackingNumberBox
+              v-if="order.tracking_number"
+              :tracking-number="order.tracking_number"
+            />
             <div>
               {{ t('orders.payment') }}
               <strong style="color: var(--text-main);">{{ order.payment_method }}</strong>
@@ -163,6 +167,15 @@
               class="nb-btn-white px-4 py-2 text-xs"
             >
               {{ t('orders.viewTicket') }}
+            </button>
+            <button
+              v-if="order.status === 'pending'"
+              type="button"
+              :aria-label="t('orders.payNowAria', { invoice: order.invoice_number })"
+              class="nb-btn-white bg-[#FACC15] text-[#0F172A] px-4 py-2 text-xs"
+              @click="payingOrder = order"
+            >
+              {{ t('orders.payNow') }}
             </button>
             <button v-if="order.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white bg-[#FDA4AF] px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(order)">
               {{ cancelling === order.id ? t('orders.cancelling') : t('orders.cancelOrder') }}
@@ -217,6 +230,11 @@
               {{ getStatusLabel(selectedOrder.status) }}
             </span>
           </div>
+
+          <TrackingNumberBox
+            v-if="selectedOrder.tracking_number"
+            :tracking-number="selectedOrder.tracking_number"
+          />
 
           <div>
             <h4 class="font-mono font-bold uppercase mb-1.5">
@@ -298,8 +316,17 @@
           </div>
         </div>
 
-        <div class="pt-2 flex justify-end">
-          <button v-if="selectedOrder.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white mr-3 px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(selectedOrder)">{{ cancelling === selectedOrder.id ? t('orders.cancelling') : t('orders.cancelOrder') }}</button>
+        <div class="pt-2 flex flex-wrap justify-end gap-2.5">
+          <button
+            v-if="selectedOrder.status === 'pending'"
+            type="button"
+            :aria-label="t('orders.payNowAria', { invoice: selectedOrder.invoice_number })"
+            class="nb-btn-white bg-[#FACC15] text-[#0F172A] px-4 py-2 text-xs"
+            @click="payingOrder = selectedOrder"
+          >
+            {{ t('orders.payNow') }}
+          </button>
+          <button v-if="selectedOrder.status === 'pending'" type="button" :disabled="cancelling !== null" class="nb-btn-white bg-[#FDA4AF] px-4 py-2 text-xs disabled:opacity-50" @click="cancelOrder(selectedOrder)">{{ cancelling === selectedOrder.id ? t('orders.cancelling') : t('orders.cancelOrder') }}</button>
           <button
             type="button"
             @click="selectedOrder = null"
@@ -311,6 +338,12 @@
       </div>
     </div>
     <OrderReviewModal v-if="reviewItem" :item="reviewItem" @close="reviewItem = null" @posted="markReviewed" @refresh="fetchOrders" />
+    <DemoPaymentModal
+      v-if="payingOrder"
+      :transaction="payingOrder"
+      @close="payingOrder = null"
+      @paid="handleDemoPaid"
+    />
   </div>
 </template>
 
@@ -318,26 +351,44 @@
 import { useAuthStore } from "~/stores/auth";
 import { useFormat } from "~/composables/useFormat";
 import { useLocale } from "~/composables/useLocale";
+import type { Order } from "~/types/transaction";
 
 const authStore = useAuthStore();
 const { apiFetch } = useApi();
 const { formatRupiah, formatDate } = useFormat();
 const { t, translateError } = useLocale();
 
-const orders = ref<any[]>([]);
+const orders = ref<Order[]>([]);
 const loading = ref(false);
 const activeTab = ref("all");
-const selectedOrder = ref<any>(null);
+const selectedOrder = ref<Order | null>(null);
+const payingOrder = ref<Order | null>(null);
 const cancelling = ref<number | null>(null);
 const { showToast } = useToast();
-const cancelOrder = async (order: any) => {
+
+const handleDemoPaid = async (updated: Order) => {
+  const targetId = payingOrder.value?.id ?? updated.id;
+  if (targetId) {
+    const local = orders.value.find((order) => order.id === targetId);
+    if (local) local.status = "processing";
+    if (selectedOrder.value?.id === targetId) {
+      selectedOrder.value = {
+        ...selectedOrder.value,
+        ...updated,
+        status: "processing",
+      };
+    }
+  }
+  await fetchOrders();
+};
+const cancelOrder = async (order: Order) => {
   if (cancelling.value !== null || order.status !== 'pending') return;
   if (!window.confirm(t('orders.confirmCancel'))) return;
   cancelling.value = order.id;
   try {
     await apiFetch(`/orders/${order.id}/cancel`, { method: 'POST' });
     order.status = 'cancelled';
-    if (selectedOrder.value?.id === order.id) selectedOrder.value.status = 'cancelled';
+    if (selectedOrder.value && selectedOrder.value.id === order.id) selectedOrder.value.status = 'cancelled';
     await fetchOrders();
     showToast(t('orders.cancelSuccess'), 'success');
   } catch (err: any) {
@@ -348,8 +399,10 @@ const cancelOrder = async (order: any) => {
 const reviewItem = ref<any>(null);
 const markReviewed = (review: { product_id: number; rating: number }) => {
   // The same product may occur in several orders or size variants.
-  for (const order of [...orders.value, selectedOrder.value].filter(Boolean)) {
-    for (const item of order.items) {
+  const reviewOrders: Order[] = [...orders.value];
+  if (selectedOrder.value) reviewOrders.push(selectedOrder.value);
+  for (const order of reviewOrders) {
+    for (const item of order.items || []) {
       if (item.product_id === review.product_id) {
         item.is_reviewed = true;
         item.review_rating = review.rating;
@@ -382,7 +435,7 @@ const fetchOrders = async () => {
     const res: any = await apiFetch(url);
     orders.value = res.data || [];
     if (selectedOrder.value) {
-      const updated = orders.value.find(order => order.id === selectedOrder.value.id);
+      const updated = orders.value.find(order => order.id === selectedOrder.value?.id);
       if (updated) selectedOrder.value = updated;
     }
   } catch (err) {
@@ -397,11 +450,11 @@ const changeTab = (tab: string) => {
   fetchOrders();
 };
 
-const openDetail = (order: any) => {
+const openDetail = (order: Order) => {
   selectedOrder.value = order;
 };
 
-const getServiceFee = (order: any) => {
+const getServiceFee = (order: Order) => {
   const diff =
     (order.grand_total || 0) -
     (order.total_product_price || 0) -

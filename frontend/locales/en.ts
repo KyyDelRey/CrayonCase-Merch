@@ -84,6 +84,13 @@ export const en = {
   },
   errors: {
     generic: "Something went wrong. Please try again.",
+    trackingNumberMax: "Tracking number must be at most 100 characters",
+    trackingNumberFormat:
+      "Tracking number may only contain letters, numbers, single spaces, and hyphens (-)",
+    trackingGenerateFailed: "Failed to generate tracking number automatically",
+    demoPayNotPending: "Only pending orders can be paid",
+    demoPayForbidden: "You do not have access to this order",
+    demoPayFailed: "Failed to process order payment",
     adminOnly: "Access denied: Admins only",
     reviewDuplicate:
       "You have already reviewed this product. Delete your previous review to write again.",
@@ -547,6 +554,10 @@ export const en = {
     startShopping: "START SHOPPING →",
     qty: "QTY",
     courier: "COURIER:",
+    trackingLabel: "TRACKING NUMBER:",
+    copy: "COPY",
+    copied: "COPIED!",
+    copyTrackingAria: "Copy tracking number {tracking}",
     payment: "PAYMENT:",
     grandTotal: "GRAND TOTAL",
     viewTicket: "VIEW TICKET",
@@ -567,6 +578,37 @@ export const en = {
       "Cancel this order? Product stock will be restored.",
     cancelSuccess: "Order cancelled and product stock restored.",
     cancelFailed: "Failed to cancel order",
+    payNow: "PAY NOW",
+    payNowAria: "Pay order {invoice} with demo payment",
+  },
+  demoPay: {
+    badge: "DEMO SIMULATION MODE",
+    title: "DEMO PAYMENT TERMINAL",
+    closeAria: "Close demo payment",
+    invoice: "INVOICE",
+    grandTotal: "GRAND TOTAL",
+    method: "PAYMENT METHOD",
+    qrisTitle: "QRIS / E-WALLET",
+    qrisAlt: "Dummy QR code for demo payment",
+    qrisInstruction:
+      "Scan this dummy QR code with any e-wallet app to simulate payment. No real charge will be made.",
+    vaTitle: "VIRTUAL ACCOUNT",
+    vaInstruction:
+      "Use this dummy virtual account number to simulate the transfer. No real money will be moved.",
+    copy: "COPY",
+    copied: "COPIED!",
+    copyVaAria: "Copy virtual account number {number}",
+    genericInstruction:
+      "This is a demo payment simulation. No real charge will be made.",
+    noRealCharge: "Simulation only - no real money is charged.",
+    payNow: "PAY NOW (DEMO)",
+    payLater: "PAY LATER",
+    paying: "PROCESSING PAYMENT...",
+    successTitle: "Demo Payment",
+    successMsg:
+      "Payment for {invoice} simulated successfully. Your order is now being packed.",
+    failedTitle: "Demo Payment Failed",
+    failedMsg: "Failed to simulate payment",
   },
   status: {
     all: "All",
@@ -840,6 +882,7 @@ export const en = {
       colCustomer: "Customer",
       colAddress: "Shipping Address",
       colPayment: "Payment & Courier",
+      colTracking: "Tracking Number",
       colGrandTotal: "Grand Total",
       colStatus: "Status",
       colActions: "Actions",
@@ -848,6 +891,17 @@ export const en = {
       noTransactions: "No transactions match the current filter.",
       updateTitle: "UPDATE ORDER STATUS",
       selectStatus: "Select Status",
+      trackingNumberLabel: "Tracking Number / Nomor Resi",
+      auto: "AUTO",
+      autoAria: "Generate tracking number preview for this courier",
+      autoTrackingHint:
+        "Leave empty to auto-generate on the server based on the order courier.",
+      shippedTrackingBadge: "SHIPPED",
+      trackingPlaceholder: "e.g. JP1234567890 or JNE-001 234",
+      trackingHint:
+        "Optional. Letters, numbers, single spaces, and hyphens, max 100 characters.",
+      trackingShippedHint:
+        "Shown to buyers once shipped. You can still edit it to correct the number.",
       saveStatus: "SAVE STATUS",
       detailTitle: "ORDER TICKET DETAIL",
       closeStatusAria: "Close status form",

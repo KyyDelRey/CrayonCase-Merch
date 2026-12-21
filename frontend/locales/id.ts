@@ -86,6 +86,13 @@ export const id: typeof en = {
   },
   errors: {
     generic: "Terjadi kesalahan. Silakan coba lagi.",
+    trackingNumberMax: "Nomor resi maksimal 100 karakter",
+    trackingNumberFormat:
+      "Nomor resi hanya boleh berisi huruf, angka, spasi tunggal, dan tanda hubung (-)",
+    trackingGenerateFailed: "Gagal membuat nomor resi otomatis",
+    demoPayNotPending: "Hanya pesanan berstatus pending yang dapat dibayar",
+    demoPayForbidden: "Anda tidak memiliki akses ke pesanan ini",
+    demoPayFailed: "Gagal memproses pembayaran pesanan",
     adminOnly: "Akses ditolak: Hanya admin yang diizinkan",
     reviewDuplicate:
       "Anda sudah mengulas produk ini. Hapus ulasan sebelumnya untuk menulis ulang.",
@@ -556,6 +563,10 @@ export const id: typeof en = {
     startShopping: "MULAI BELANJA →",
     qty: "JUMLAH",
     courier: "KURIR:",
+    trackingLabel: "NOMOR RESI:",
+    copy: "SALIN",
+    copied: "TERSALIN!",
+    copyTrackingAria: "Salin nomor resi {tracking}",
     payment: "PEMBAYARAN:",
     grandTotal: "TOTAL AKHIR",
     viewTicket: "LIHAT TIKET",
@@ -577,6 +588,37 @@ export const id: typeof en = {
     cancelSuccess:
       "Pesanan dibatalkan dan stok produk dikembalikan.",
     cancelFailed: "Gagal membatalkan pesanan",
+    payNow: "BAYAR SEKARANG",
+    payNowAria: "Bayar pesanan {invoice} dengan pembayaran demo",
+  },
+  demoPay: {
+    badge: "MODE SIMULASI DEMO",
+    title: "TERMINAL PEMBAYARAN DEMO",
+    closeAria: "Tutup pembayaran demo",
+    invoice: "INVOICE",
+    grandTotal: "TOTAL AKHIR",
+    method: "METODE PEMBAYARAN",
+    qrisTitle: "QRIS / E-WALLET",
+    qrisAlt: "Kode QR dummy untuk pembayaran demo",
+    qrisInstruction:
+      "Pindai kode QR dummy ini dengan aplikasi e-wallet apa pun untuk simulasi pembayaran. Tidak ada tagihan sungguhan.",
+    vaTitle: "VIRTUAL ACCOUNT",
+    vaInstruction:
+      "Gunakan nomor virtual account dummy ini untuk simulasi transfer. Tidak ada uang sungguhan yang dipindahkan.",
+    copy: "SALIN",
+    copied: "TERSALIN!",
+    copyVaAria: "Salin nomor virtual account {number}",
+    genericInstruction:
+      "Ini adalah simulasi pembayaran demo. Tidak ada tagihan sungguhan.",
+    noRealCharge: "Hanya simulasi - tidak ada uang sungguhan yang ditagih.",
+    payNow: "BAYAR SEKARANG (DEMO)",
+    payLater: "BAYAR NANTI",
+    paying: "MEMPROSES PEMBAYARAN...",
+    successTitle: "Pembayaran Demo",
+    successMsg:
+      "Pembayaran untuk {invoice} berhasil disimulasikan. Pesanan kamu sedang dikemas.",
+    failedTitle: "Pembayaran Demo Gagal",
+    failedMsg: "Gagal mensimulasikan pembayaran",
   },
   status: {
     all: "Semua",
@@ -851,6 +893,7 @@ export const id: typeof en = {
       colCustomer: "Pelanggan",
       colAddress: "Alamat Pengiriman",
       colPayment: "Pembayaran & Kurir",
+      colTracking: "Nomor Resi",
       colGrandTotal: "Total Akhir",
       colStatus: "Status",
       colActions: "Aksi",
@@ -859,6 +902,17 @@ export const id: typeof en = {
       noTransactions: "Tidak ada transaksi sesuai filter saat ini.",
       updateTitle: "PERBARUI STATUS PESANAN",
       selectStatus: "Pilih Status",
+      trackingNumberLabel: "Nomor Resi / Tracking Number",
+      auto: "AUTO",
+      autoAria: "Buat pratinjau nomor resi untuk kurir ini",
+      autoTrackingHint:
+        "Kosongkan untuk auto-generate otomatis dari server sesuai kurir.",
+      shippedTrackingBadge: "DIKIRIM",
+      trackingPlaceholder: "contoh: JP1234567890 atau JNE-001 234",
+      trackingHint:
+        "Opsional. Huruf, angka, spasi tunggal, dan tanda hubung, maks. 100 karakter.",
+      trackingShippedHint:
+        "Ditampilkan ke pembeli saat dikirim. Tetap bisa diedit untuk memperbaiki nomor resi.",
       saveStatus: "SIMPAN STATUS",
       detailTitle: "DETAIL TIKET PESANAN",
       closeStatusAria: "Tutup form status",

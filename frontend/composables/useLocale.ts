@@ -51,6 +51,14 @@ const ERROR_KEY_MAP: Record<string, string> = {
   "Transaksi tidak ditemukan": "errors.transactionNotFound",
   "Gagal memperbarui status dan stok pesanan": "errors.orderStatusStockFailed",
   "Gagal mengembalikan stok produk": "errors.restoreStockFailed",
+  "Nomor resi maksimal 100 karakter": "errors.trackingNumberMax",
+  "Nomor resi hanya boleh berisi huruf, angka, spasi tunggal, dan tanda -":
+    "errors.trackingNumberFormat",
+  "Gagal membuat nomor resi otomatis": "errors.trackingGenerateFailed",
+  "Hanya pesanan berstatus pending yang dapat dibayar":
+    "errors.demoPayNotPending",
+  "Anda tidak memiliki akses ke pesanan ini": "errors.demoPayForbidden",
+  "Gagal memproses pembayaran pesanan": "errors.demoPayFailed",
   // Cart
   "Gagal menambahkan produk ke keranjang": "errors.cartAddFailed",
   "ID produk wajib disertakan": "errors.productIdRequired",

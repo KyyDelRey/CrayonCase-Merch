@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"sort"
+	"strings"
 
 	"ecommerce-backend/internal/database"
 	"ecommerce-backend/internal/models"
@@ -18,6 +19,10 @@ var errCannotCancel = errors.New("Only pending orders can be cancelled")
 // Lock the order for every status change so concurrent user/admin requests
 // cannot restore inventory twice or reopen an order after its stock was returned.
 func changeOrderStatus(id string, ownerID *uint, status string) (models.Transaction, error) {
+	return changeOrderStatusWithTracking(id, ownerID, status, nil)
+}
+
+func changeOrderStatusWithTracking(id string, ownerID *uint, status string, trackingNumber *string) (models.Transaction, error) {
 	var order models.Transaction
 	err := database.DB.Transaction(func(tx *gorm.DB) error {
 		query := tx.Clauses(clause.Locking{Strength: "UPDATE"})
@@ -59,10 +64,31 @@ func changeOrderStatus(id string, ownerID *uint, status string) (models.Transact
 				}
 			}
 		}
-		if err := tx.Model(&order).Update("status", status).Error; err != nil {
+		// When shipping an order that still has no tracking number and the
+		// admin left the field empty, let the server generate one that matches
+		// the order's courier. Existing numbers are preserved, and a manual
+		// value from the admin always wins.
+		if status == "shipped" &&
+			strings.TrimSpace(order.TrackingNumber) == "" &&
+			(trackingNumber == nil || strings.TrimSpace(*trackingNumber) == "") {
+			generated, err := GenerateTrackingNumber(tx, order.ShippingMethod)
+			if err != nil {
+				return errTrackingNumberGenerate
+			}
+			trackingNumber = &generated
+		}
+
+		updates := map[string]interface{}{"status": status}
+		if trackingNumber != nil {
+			updates["tracking_number"] = *trackingNumber
+		}
+		if err := tx.Model(&order).Updates(updates).Error; err != nil {
 			return err
 		}
 		order.Status = status
+		if trackingNumber != nil {
+			order.TrackingNumber = *trackingNumber
+		}
 		return nil
 	})
 	return order, err
@@ -74,6 +100,8 @@ func respondOrderStatusError(c *gin.Context, err error) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "Transaksi tidak ditemukan"})
 	case errors.Is(err, errAlreadyCancelled), errors.Is(err, errCannotCancel):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+	case errors.Is(err, errTrackingNumberGenerate):
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal membuat nomor resi otomatis"})
 	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Gagal memperbarui status dan stok pesanan"})
 	}

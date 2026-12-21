@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http/httptest"
 	"os"
+	"regexp"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -46,6 +48,8 @@ func TestSizeCheckoutFlow(t *testing.T) {
 	}
 	user := models.User{Name: "Size test", Email: "sizes@example.test", Password: "test"}
 	testDB.Create(&user)
+	intruder := models.User{Name: "Intruder", Email: "intruder@example.test", Password: "test"}
+	testDB.Create(&intruder)
 	category := models.Category{Name: "Apparel & Tees", Slug: "apparel-tees"}
 	testDB.Create(&category)
 	gin.SetMode(gin.TestMode)
@@ -58,7 +62,11 @@ func TestSizeCheckoutFlow(t *testing.T) {
 	r.POST("/cart", cart.AddToCart)
 	r.POST("/checkout", NewTransactionHandler().Checkout)
 	r.POST("/orders/:id/cancel", NewTransactionHandler().Cancel)
+	r.POST("/transactions/:id/pay", NewTransactionHandler().Pay)
 	r.PUT("/admin/transactions/:id/status", NewAdminHandler().UpdateTransactionStatus)
+	other := r.Group("/other")
+	other.Use(func(c *gin.Context) { c.Set("userID", intruder.ID) })
+	other.POST("/transactions/:id/pay", NewTransactionHandler().Pay)
 	request := func(path, method string, body any, want int) map[string]json.RawMessage {
 		t.Helper()
 		raw, _ := json.Marshal(body)
@@ -117,7 +125,7 @@ func TestSizeCheckoutFlow(t *testing.T) {
 	testDB.First(&order)
 	path := fmt.Sprintf("/orders/%d/cancel", order.ID)
 	adminPath := fmt.Sprintf("/admin/transactions/%d/status", order.ID)
-	otherUser := user.ID + 1
+	otherUser := intruder.ID
 	if _, err := changeOrderStatus(fmt.Sprint(order.ID), &otherUser, "cancelled"); err != gorm.ErrRecordNotFound {
 		t.Fatalf("another user could cancel order: %v", err)
 	}
@@ -188,10 +196,82 @@ func TestSizeCheckoutFlow(t *testing.T) {
 	if err := testDB.Create(&models.TransactionItem{TransactionID: adminOrder.ID, ProductID: plain.ID, Quantity: 2}).Error; err != nil {
 		t.Fatal(err)
 	}
+	adminOrderPath := fmt.Sprintf("/admin/transactions/%d/status", adminOrder.ID)
+	request(adminOrderPath, "PUT", map[string]any{"status": "shipped", "tracking_number": "  JNE-001 234  "}, 200)
+	testDB.First(&adminOrder, adminOrder.ID)
+	if adminOrder.TrackingNumber != "JNE-001 234" {
+		t.Fatalf("tracking number not trimmed/persisted: %q", adminOrder.TrackingNumber)
+	}
+	request(adminOrderPath, "PUT", map[string]any{"status": "shipped", "tracking_number": "JP@123"}, 400)
+	request(adminOrderPath, "PUT", map[string]any{"status": "shipped", "tracking_number": strings.Repeat("A", 101)}, 400)
+	request(adminOrderPath, "PUT", map[string]string{"status": "shipped"}, 200)
+	testDB.First(&adminOrder, adminOrder.ID)
+	if adminOrder.TrackingNumber != "JNE-001 234" {
+		t.Fatalf("omitted tracking number erased saved value: %q", adminOrder.TrackingNumber)
+	}
 	testDB.Model(&plain).Updates(map[string]any{"stock": 8, "sold_count": 1})
-	request(fmt.Sprintf("/admin/transactions/%d/status", adminOrder.ID), "PUT", map[string]string{"status": "cancelled"}, 200)
+	request(adminOrderPath, "PUT", map[string]string{"status": "cancelled"}, 200)
 	testDB.First(&plain, plain.ID)
 	if plain.Stock != 10 || plain.SoldCount != 0 {
 		t.Fatalf("admin cancellation inventory incorrect: %+v", plain)
+	}
+
+	// Demo payment: only the owner can pay, only pending orders are accepted,
+	// and no inventory is touched by the simulated payment.
+	payOrder := models.Transaction{
+		InvoiceNumber:   "PAY-DEMO",
+		UserID:          user.ID,
+		CustomerName:    "Test",
+		CustomerPhone:   "0800000000",
+		ShippingAddress: "Test address",
+		ShippingMethod:  "Express Courier (J&T Express)",
+		PaymentMethod:   "E-Wallet / QRIS Instant Pay",
+		GrandTotal:      10000,
+		Status:          "pending",
+	}
+	if err := testDB.Create(&payOrder).Error; err != nil {
+		t.Fatal(err)
+	}
+	payPath := fmt.Sprintf("/transactions/%d/pay", payOrder.ID)
+	request("/other"+payPath, "POST", nil, 403)
+	request(payPath, "POST", nil, 200)
+	testDB.First(&payOrder, payOrder.ID)
+	if payOrder.Status != "processing" {
+		t.Fatalf("payment did not move order to processing: %q", payOrder.Status)
+	}
+	request(payPath, "POST", nil, 400)
+	testDB.First(&tee, tee.ID)
+	testDB.First(&plain, plain.ID)
+	if tee.Stock != 10 || plain.Stock != 10 {
+		t.Fatalf("demo payment changed inventory: tee=%+v plain=%+v", tee, plain)
+	}
+
+	// Auto-generate tracking when shipping an order without a saved number,
+	// and keep the first generated number on later shipped updates.
+	autoOrder := models.Transaction{
+		InvoiceNumber:   "AUTO-TRACK",
+		UserID:          user.ID,
+		CustomerName:    "Test",
+		CustomerPhone:   "0800000000",
+		ShippingAddress: "Test address",
+		ShippingMethod:  "Standard Saver (SiCepat Halo)",
+		PaymentMethod:   "Bank Transfer / Virtual Account (BCA)",
+		GrandTotal:      10000,
+		Status:          "pending",
+	}
+	if err := testDB.Create(&autoOrder).Error; err != nil {
+		t.Fatal(err)
+	}
+	autoPath := fmt.Sprintf("/admin/transactions/%d/status", autoOrder.ID)
+	request(autoPath, "PUT", map[string]string{"status": "shipped"}, 200)
+	testDB.First(&autoOrder, autoOrder.ID)
+	if !regexp.MustCompile(`^004\d{9}$`).MatchString(autoOrder.TrackingNumber) {
+		t.Fatalf("auto-generated SiCepat tracking invalid: %q", autoOrder.TrackingNumber)
+	}
+	firstTracking := autoOrder.TrackingNumber
+	request(autoPath, "PUT", map[string]string{"status": "shipped"}, 200)
+	testDB.First(&autoOrder, autoOrder.ID)
+	if autoOrder.TrackingNumber != firstTracking {
+		t.Fatalf("existing tracking number was overwritten: %q -> %q", firstTracking, autoOrder.TrackingNumber)
 	}
 }

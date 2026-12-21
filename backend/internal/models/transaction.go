@@ -11,6 +11,7 @@ type Transaction struct {
 	CustomerPhone     string            `gorm:"size:20;not null" json:"customer_phone"`
 	ShippingAddress   string            `gorm:"type:text;not null" json:"shipping_address"`
 	ShippingMethod    string            `gorm:"size:50;default:'Reguler'" json:"shipping_method"`
+	TrackingNumber    string            `gorm:"column:tracking_number;type:varchar(100);default:''" json:"tracking_number"`
 	ShippingCost      float64           `gorm:"default:0" json:"shipping_cost"`
 	PaymentMethod     string            `gorm:"size:50;not null" json:"payment_method"`
 	TotalProductPrice float64           `gorm:"not null" json:"total_product_price"`

@@ -313,6 +313,12 @@
         </div>
       </aside>
     </div>
+    <DemoPaymentModal
+      v-if="createdOrder"
+      :transaction="createdOrder"
+      @paid="handleDemoPaid"
+      @close="finishDemoPayment"
+    />
   </div>
 </template>
 
@@ -323,6 +329,7 @@ import { useFormat } from "~/composables/useFormat";
 import { useApi } from "~/composables/useApi";
 import { useToast } from "~/composables/useToast";
 import { useLocale } from "~/composables/useLocale";
+import type { Order } from "~/types/transaction";
 
 const authStore = useAuthStore();
 const cartStore = useCartStore();
@@ -339,6 +346,7 @@ const { phoneError, filterPhone, validatePhone } = usePhoneInput(customerPhone);
 const shippingAddress = ref("");
 const notes = ref("");
 const processingOrder = ref(false);
+const createdOrder = ref<Order | null>(null);
 
 const selectedCourier = ref("Express Courier (J&T Express)");
 const courierOptions = computed(() => [
@@ -493,7 +501,7 @@ const submitOrder = async () => {
         6000,
       );
       await cartStore.fetchCart();
-      navigateTo("/orders");
+      createdOrder.value = res.data as Order;
     } else {
       showToast(
         res?.message
@@ -513,5 +521,16 @@ const submitOrder = async () => {
   } finally {
     processingOrder.value = false;
   }
+};
+
+const handleDemoPaid = (updated: Order) => {
+  if (createdOrder.value && updated) {
+    createdOrder.value = { ...createdOrder.value, ...updated };
+  }
+};
+
+const finishDemoPayment = () => {
+  createdOrder.value = null;
+  navigateTo("/orders");
 };
 </script>

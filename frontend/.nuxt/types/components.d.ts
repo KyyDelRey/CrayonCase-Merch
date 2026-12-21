@@ -16,6 +16,7 @@ type LazyComponent<T> = DefineComponent<HydrationStrategies, {}, {}, {}, {}, {},
 interface _GlobalComponents {
   AdminSidebar: typeof import("../../components/AdminSidebar.vue")['default']
   CategoryGrid: typeof import("../../components/CategoryGrid.vue")['default']
+  DemoPaymentModal: typeof import("../../components/DemoPaymentModal.vue")['default']
   FanReviews: typeof import("../../components/FanReviews.vue")['default']
   FlashSaleSection: typeof import("../../components/FlashSaleSection.vue")['default']
   LanguageToggle: typeof import("../../components/LanguageToggle.vue")['default']
@@ -26,6 +27,7 @@ interface _GlobalComponents {
   TheHeader: typeof import("../../components/TheHeader.vue")['default']
   TheToast: typeof import("../../components/TheToast.vue")['default']
   ThemeToggle: typeof import("../../components/ThemeToggle.vue")['default']
+  TrackingNumberBox: typeof import("../../components/TrackingNumberBox.vue")['default']
   NuxtWelcome: typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']
   NuxtLayout: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
   NuxtErrorBoundary: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -51,6 +53,7 @@ interface _GlobalComponents {
   NuxtIsland: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-island")['default']
   LazyAdminSidebar: LazyComponent<typeof import("../../components/AdminSidebar.vue")['default']>
   LazyCategoryGrid: LazyComponent<typeof import("../../components/CategoryGrid.vue")['default']>
+  LazyDemoPaymentModal: LazyComponent<typeof import("../../components/DemoPaymentModal.vue")['default']>
   LazyFanReviews: LazyComponent<typeof import("../../components/FanReviews.vue")['default']>
   LazyFlashSaleSection: LazyComponent<typeof import("../../components/FlashSaleSection.vue")['default']>
   LazyLanguageToggle: LazyComponent<typeof import("../../components/LanguageToggle.vue")['default']>
@@ -61,6 +64,7 @@ interface _GlobalComponents {
   LazyTheHeader: LazyComponent<typeof import("../../components/TheHeader.vue")['default']>
   LazyTheToast: LazyComponent<typeof import("../../components/TheToast.vue")['default']>
   LazyThemeToggle: LazyComponent<typeof import("../../components/ThemeToggle.vue")['default']>
+  LazyTrackingNumberBox: LazyComponent<typeof import("../../components/TrackingNumberBox.vue")['default']>
   LazyNuxtWelcome: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
   LazyNuxtLayout: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
   LazyNuxtErrorBoundary: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>

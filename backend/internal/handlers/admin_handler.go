@@ -2,7 +2,10 @@ package handlers
 
 import (
 	"net/http"
+	"regexp"
+	"strings"
 	"time"
+	"unicode/utf8"
 
 	"ecommerce-backend/internal/database"
 	"ecommerce-backend/internal/models"
@@ -112,7 +115,27 @@ func (h *AdminHandler) GetAllTransactions(c *gin.Context) {
 }
 
 type UpdateStatusInput struct {
-	Status string `json:"status" binding:"required"` // pending, processing, shipped, completed, cancelled
+	Status         string  `json:"status" binding:"required"` // pending, processing, shipped, completed, cancelled
+	TrackingNumber *string `json:"tracking_number"`
+}
+
+var trackingNumberPattern = regexp.MustCompile(`^[A-Za-z0-9-]+(?: [A-Za-z0-9-]+)*$`)
+
+// normalizeTrackingNumber leaves nil untouched so omitted fields never erase a
+// saved tracking number. A non-nil value is trimmed and validated; an empty
+// string intentionally clears the saved number.
+func normalizeTrackingNumber(input *string) (*string, string) {
+	if input == nil {
+		return nil, ""
+	}
+	trimmed := strings.TrimSpace(*input)
+	if utf8.RuneCountInString(trimmed) > 100 {
+		return nil, "Nomor resi maksimal 100 karakter"
+	}
+	if trimmed != "" && !trackingNumberPattern.MatchString(trimmed) {
+		return nil, "Nomor resi hanya boleh berisi huruf, angka, spasi tunggal, dan tanda -"
+	}
+	return &trimmed, ""
 }
 
 // UpdateTransactionStatus memperbarui status suatu transaksi oleh admin
@@ -129,7 +152,14 @@ func (h *AdminHandler) UpdateTransactionStatus(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "Status transaksi tidak valid"})
 		return
 	}
-	transaction, err := changeOrderStatus(c.Param("id"), nil, input.Status)
+
+	trackingNumber, validationErr := normalizeTrackingNumber(input.TrackingNumber)
+	if validationErr != "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": validationErr})
+		return
+	}
+
+	transaction, err := changeOrderStatusWithTracking(c.Param("id"), nil, input.Status, trackingNumber)
 	if err != nil {
 		respondOrderStatusError(c, err)
 		return

@@ -85,6 +85,7 @@ func main() {
 			userGroup.GET("/orders", transactionHandler.GetUserTransactions)
 			userGroup.GET("/orders/:id", transactionHandler.GetTransactionDetail)
 			userGroup.POST("/orders/:id/cancel", transactionHandler.Cancel)
+			userGroup.POST("/transactions/:id/pay", transactionHandler.Pay)
 		}
 
 		// 6. Route Admin Panel

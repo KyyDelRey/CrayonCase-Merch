@@ -16,6 +16,7 @@ type LazyComponent<T> = DefineComponent<HydrationStrategies, {}, {}, {}, {}, {},
 
 export const AdminSidebar: typeof import("../components/AdminSidebar.vue")['default']
 export const CategoryGrid: typeof import("../components/CategoryGrid.vue")['default']
+export const DemoPaymentModal: typeof import("../components/DemoPaymentModal.vue")['default']
 export const FanReviews: typeof import("../components/FanReviews.vue")['default']
 export const FlashSaleSection: typeof import("../components/FlashSaleSection.vue")['default']
 export const LanguageToggle: typeof import("../components/LanguageToggle.vue")['default']
@@ -26,6 +27,7 @@ export const TheFooter: typeof import("../components/TheFooter.vue")['default']
 export const TheHeader: typeof import("../components/TheHeader.vue")['default']
 export const TheToast: typeof import("../components/TheToast.vue")['default']
 export const ThemeToggle: typeof import("../components/ThemeToggle.vue")['default']
+export const TrackingNumberBox: typeof import("../components/TrackingNumberBox.vue")['default']
 export const NuxtWelcome: typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
 export const NuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
 export const NuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -51,6 +53,7 @@ export const Body: typeof import("../node_modules/nuxt/dist/head/runtime/compone
 export const NuxtIsland: typeof import("../node_modules/nuxt/dist/app/components/nuxt-island")['default']
 export const LazyAdminSidebar: LazyComponent<typeof import("../components/AdminSidebar.vue")['default']>
 export const LazyCategoryGrid: LazyComponent<typeof import("../components/CategoryGrid.vue")['default']>
+export const LazyDemoPaymentModal: LazyComponent<typeof import("../components/DemoPaymentModal.vue")['default']>
 export const LazyFanReviews: LazyComponent<typeof import("../components/FanReviews.vue")['default']>
 export const LazyFlashSaleSection: LazyComponent<typeof import("../components/FlashSaleSection.vue")['default']>
 export const LazyLanguageToggle: LazyComponent<typeof import("../components/LanguageToggle.vue")['default']>
@@ -61,6 +64,7 @@ export const LazyTheFooter: LazyComponent<typeof import("../components/TheFooter
 export const LazyTheHeader: LazyComponent<typeof import("../components/TheHeader.vue")['default']>
 export const LazyTheToast: LazyComponent<typeof import("../components/TheToast.vue")['default']>
 export const LazyThemeToggle: LazyComponent<typeof import("../components/ThemeToggle.vue")['default']>
+export const LazyTrackingNumberBox: LazyComponent<typeof import("../components/TrackingNumberBox.vue")['default']>
 export const LazyNuxtWelcome: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
 export const LazyNuxtLayout: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
 export const LazyNuxtErrorBoundary: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>
